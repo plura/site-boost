@@ -1,0 +1,9 @@
+/* ===================================================================== TextText */
+/* two md-6 halves; the row gap is 0 on its own and the hero's 40 / 80 inside a hero (an empty heading column still adds it) */
+.bst-s-tt { row-gap: var(--bst-tt-gap, 0px); }
+.bst-s-tt-h4 { margin-bottom: 24px; }
+.bst-s-tt-dir > p { margin: 0 0 16px; }            /* rich text: 16 below the last paragraph (collapses into the CTA's 24) */
+.bst-s-tt-cta { margin-top: 24px; }
+@media (min-width: 1024px) {
+  .bst-s-tt-h4 { margin-bottom: 0; }
+}

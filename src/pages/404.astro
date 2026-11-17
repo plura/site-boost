@@ -1,0 +1,19 @@
+---
+/* Unknown addresses go to the home page, as the prototype's router did. Always noindex. */
+import { useUi } from '../i18n/ui';
+
+const ui = useUi();
+---
+
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content="0; url=/" />
+    <title>{ui.notFound}</title>
+  </head>
+  <body>
+    <p><a href="/">{ui.notFound}</a></p>
+  </body>
+</html>

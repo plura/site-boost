@@ -1,0 +1,35 @@
+---
+/**
+ * Uppercase underlined link. External links open in a new tab; a null href renders the label with the dotted
+ * "destination not decided" marker and no link.
+ */
+import { useUi } from '../../i18n/ui';
+import '../../styles/components/text-link.css';
+
+interface Props {
+  /** Visible label. */
+  label: string;
+  /** Destination; null = not decided yet. */
+  href: string | null;
+  /** Type size. */
+  size?: 'regular' | 'small';
+  /** Extra classes. */
+  class?: string;
+}
+
+const { label, href, size = 'regular', class: cls } = Astro.props;
+const external = href != null && /^https?:/.test(href);
+const classes = ['bst-link', `bst-link--${size}`, cls];
+---
+
+{
+  href == null ? (
+    <span class:list={[...classes, 'prov', 'v2-por-ligar']} title={useUi().pendingLink}>
+      <span>{label}</span>
+    </span>
+  ) : (
+    <a class:list={classes} href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
+      <span>{label}</span>
+    </a>
+  )
+}

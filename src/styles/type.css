@@ -1,0 +1,70 @@
+/* ===================================================================== type */
+h1, .h1, h2, .h2, h3, .h3 {
+  font-family: var(--f900-family);
+  font-weight: var(--f900-weight);
+  font-stretch: var(--f900-stretch);
+  font-variation-settings: var(--f900-fvs);
+  font-feature-settings: var(--f900-ffs);
+  letter-spacing: var(--f900-ls-upper);
+  word-spacing: var(--f900-ws);
+  text-transform: uppercase;
+}
+h1, .h1 { font-size: 32px; line-height: 1; }
+h2, .h2 { font-size: 32px; line-height: 1; }
+h3, .h3 { font-size: 20px; line-height: 1; }
+h4, .h4 {
+  font-family: var(--f500-family);
+  font-weight: var(--f500-weight);
+  font-stretch: var(--f500-stretch);
+  font-variation-settings: var(--f500-fvs);
+  font-feature-settings: var(--f500-ffs);
+  letter-spacing: var(--f500-ls);
+  word-spacing: var(--f500-ws);
+  font-size: 24px;
+  line-height: 1.1;
+}
+.b-1 { font-size: 18px; line-height: 1.3; }
+.b-2 { font-size: 18px; line-height: 1.3; }
+.b-3 { font-size: 16px; line-height: 1.3; }
+.cta-large { font-size: 16px; line-height: 1.3; text-transform: uppercase; letter-spacing: var(--f500-ls-upper); }
+.cta-small { font-size: 14px; line-height: 1.3; text-transform: uppercase; letter-spacing: var(--f500-ls-upper); }
+.light {
+  font-family: var(--f325-family);
+  font-weight: var(--f325-weight);
+  font-variation-settings: var(--f325-fvs);
+  font-feature-settings: var(--f325-ffs);
+  letter-spacing: var(--f325-ls);
+}
+.light.cta-small, .light.cta-large, .light.uppercase, .cta-small .light { letter-spacing: var(--f325-ls-upper); }
+:where(p, li) :is(b, strong) {
+  font-family: var(--f900-mixed-family);
+  font-weight: var(--f900-mixed-weight);
+  font-stretch: var(--f900-mixed-stretch);
+  font-variation-settings: var(--f900-mixed-fvs);
+  font-feature-settings: var(--f900-mixed-ffs);
+  letter-spacing: var(--f900-ls);
+}
+@media (min-width: 390px) {
+  h1, .h1 { font-size: clamp(2rem, -0.32rem + 9.52vw, 8.25rem); }
+  h2, .h2 { font-size: clamp(2rem, 0.7rem + 5.33vw, 5.5rem); }
+  h3, .h3 { font-size: clamp(1.25rem, 0.6rem + 2.67vw, 3rem); }
+  h4, .h4 { font-size: clamp(1.5rem, 0.94rem + 2.29vw, 3rem); }
+  .b-1 { font-size: clamp(1.13rem, 0.99rem + 0.57vw, 1.5rem); }
+  .b-2 { font-size: clamp(1.13rem, 1.17rem - 0.19vw, 1rem); }
+  .b-3 { font-size: clamp(1rem, 1.05rem - 0.19vw, 0.88rem); }
+  .cta-large { font-size: clamp(1rem, 0.95rem + 0.19vw, 1.13rem); }
+}
+@media (min-width: 1024px) {
+  h1, .h1 { line-height: .9; }
+  h3, .h3 { line-height: .95; }
+}
+@media (min-width: 1440px) {
+  h1, .h1 { font-size: 132px; }
+  h2, .h2 { font-size: 88px; }
+  h3, .h3 { font-size: 48px; }
+  h4, .h4 { font-size: 48px; }
+  .b-1 { font-size: 24px; }
+  .b-2 { font-size: 16px; }
+  .b-3 { font-size: 14px; }
+  .cta-large { font-size: 18px; }
+}

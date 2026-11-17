@@ -1,0 +1,26 @@
+---
+/**
+ * Two halves: heading on the left (h4, or the `heading` slot), text on the right (default slot: <p> elements)
+ * with an optional `cta` slot 24 px below.
+ */
+import '../../styles/components/text-text.css';
+
+interface Props {
+  /** Plain heading; the `heading` slot replaces it. */
+  heading?: string;
+  /** Extra classes on the row. */
+  class?: string;
+}
+
+const { heading, class: cls } = Astro.props;
+---
+
+<div class:list={['bst-row bst-s-tt', cls]}>
+  <div class="bst-col bst-col-12 bst-col-md-6 bst-s-tt-esq">
+    {Astro.slots.has('heading') ? <slot name="heading" /> : heading && <h4 class="bst-s-tt-h4">{heading}</h4>}
+  </div>
+  <div class="bst-col bst-col-12 bst-col-md-6 bst-s-tt-dir b-1">
+    <slot />
+    {Astro.slots.has('cta') && <div class="bst-s-tt-cta"><slot name="cta" /></div>}
+  </div>
+</div>

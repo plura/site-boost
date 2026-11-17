@@ -1,0 +1,16 @@
+---
+/** The "boost" wordmark, set in type. The empty lines column keeps the prototype's box (and hover area). */
+import { useUi } from '../../i18n/ui';
+import '../../styles/components/wordmark.css';
+
+interface Props {
+  /** Header or footer version. */
+  variant?: 'cabecalho' | 'rodape';
+}
+
+const { variant = 'cabecalho' } = Astro.props;
+---
+
+<span class={`bst-marca bst-marca--${variant}`} aria-hidden="true">
+  <span class="bst-marca-palavra">{useUi().wordmark}</span><span class="bst-marca-linhas"></span>
+</span>

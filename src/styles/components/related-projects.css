@@ -1,0 +1,5 @@
+/* ===================================================================== related projects */
+/* cards 1 and 2 on columns 1–2, card 3 under card 2 (offset-md-4); rows 40 apart; one column below 1024 */
+.pj-rel { row-gap: 40px; }
+/* project page: text block and the link back to the list */
+.pj-rel-todos { margin-top: 16px; }

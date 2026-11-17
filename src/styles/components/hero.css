@@ -1,0 +1,86 @@
+/* ===================================================================== 1. hero */
+/* 100svh, black, overflow hidden, z 1. Layers: photos (media), media ::after veil .3 (z 2), hero ::after top half (z 4), text (z 5). */
+.hm-heroi {
+  position: relative;
+  z-index: 1;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  background: #000;
+}
+.hm-heroi::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 50%;
+  z-index: 4;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .5), rgba(0, 0, 0, 0));
+  pointer-events: none;
+}
+
+.hm-heroi-media { position: absolute; inset: 0; overflow: hidden; }
+.hm-heroi-media::after { content: ''; position: absolute; inset: 0; z-index: 2; background: rgba(0, 0, 0, .3); pointer-events: none; }
+/* container of the five photos: carries the scroll-linked scale(1 + .05p) */
+.hm-heroi-fotos { position: absolute; inset: 0; }
+/* photo sequence: next photo fades in 1 s linear over the current one and scales 1 → 1.05 over 5 s linear; reset 1 s after the tick */
+.hm-heroi-foto {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  opacity: 0;
+  scale: 1;
+  z-index: 0;
+  transition: none;
+
+  will-change: opacity, scale;
+}
+.hm-heroi-foto.is-inicial { opacity: 1; }
+.hm-heroi-foto.is-visivel { opacity: 1; scale: 1.05; transition: opacity 1s linear, scale 5s linear; }
+.hm-heroi-foto.is-topo { z-index: 1; }
+
+/* text block: flex column, centred, 40 between the statement stack and the links */
+.hm-heroi-texto {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+}
+/* statement: one h1, lines revealed through masks */
+.hm-frases { position: relative; }
+.hm-frase {
+  font-size: clamp(1.5rem, 8.2vw, 7.5rem); /* two long lines: the size follows the width below 1100 px */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--fg);
+  text-align: center;
+  line-height: .9;
+  white-space: nowrap;
+  opacity: 0;
+}
+.hm-frase.is-activa { opacity: 1; }
+
+.hm-mascara { display: block; clip-path: inset(-.12em -.06em 0); transition: none; }
+.hm-linha { display: block; translate: 0 100%; opacity: 0; transition: none; }
+.hm-frase.is-activa .hm-linha { translate: 0 0; opacity: 1; transition: translate 1s var(--e-out-quint) .4s, opacity 0s linear .4s; }
+.hm-frase.is-activa .hm-mascara + .hm-mascara .hm-linha { transition-delay: .6s; }
+.hm-frase.is-activa .hm-mascara { clip-path: inset(-.12em -.06em -.2em); transition: clip-path .3s ease-out 1.1s; }
+.hm-frase.is-activa .hm-mascara + .hm-mascara { transition-delay: 1.3s; }
+.hm-heroi-ligacoes { display: flex; justify-content: center; gap: 32px; }
+/* without scripts: the statement as it rests after rising */
+html:not(.js) .hm-frase { opacity: 1; }
+html:not(.js) .hm-linha { translate: 0 0; opacity: 1; }

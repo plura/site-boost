@@ -1,0 +1,14 @@
+---
+/** Opening text: the motto across, the paragraph in the right half. */
+import { getSection } from '../../lib/content';
+import { render } from 'astro:content';
+import Section from '../sections/Section.astro';
+
+const opening = await getSection('opening');
+const { Content } = await render(opening);
+---
+
+<Section class="hm-intro">
+  <div class="bst-row"><div class="bst-col bst-col-12"><h4>{opening.data.motto}</h4></div></div>
+  <div class="bst-row"><div class="bst-col bst-col-12 bst-col-md-6 bst-offset-md-6 b-1"><Content /></div></div>
+</Section>

@@ -1,0 +1,38 @@
+/* ===================================================================== text link */
+.bst-link {
+  position: relative;
+  display: inline-flex;
+  padding: 4px 0 6px;
+  overflow: hidden;
+  color: var(--fg);
+  font-weight: var(--f500-weight);
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: var(--f500-ls-upper);
+  white-space: nowrap;
+}
+.bst-link--regular { font-size: 16px; }
+.bst-link--small { font-size: 14px; }
+@media (min-width: 390px) { .bst-link--regular { font-size: clamp(1rem, 0.95rem + 0.19vw, 1.13rem); } }
+@media (min-width: 1440px) { .bst-link--regular { font-size: 18px; } }
+.bst-link > span { transition: translate 1s var(--e-out-quint); }
+.bst-link::before, .bst-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--fg);
+}
+.bst-link::after { translate: 0 0; transition: translate .3s var(--e-in-out-cubic) .15s; }
+.bst-link::before { translate: calc(-100% - 2px) 0; transition: translate .4s var(--e-in-out-cubic); }
+.bst-link:hover::after { translate: calc(100% + 2px) 0; transition: translate .5s var(--e-in-out-cubic); }
+.bst-link:hover::before { translate: 0 0; transition: translate .5s var(--e-in-out-cubic) .25s; }
+
+.bst-link:focus-visible { outline: 3px dashed currentColor; outline-offset: 0; }
+button.bst-link:focus-visible { outline: auto; outline-offset: 0; }
+/* a link whose destination is not decided yet */
+.v2-por-ligar { cursor: help; text-decoration: none; }
+.v2-por-ligar::before { display: none; }
+.v2-por-ligar::after { background: none; border-bottom: 1px dotted currentColor; height: 0; translate: none !important; }

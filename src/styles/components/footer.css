@@ -1,0 +1,18 @@
+/* ===================================================================== footer */
+.bst-footer { background: #000; color: #f6f6f6; --link: #f6f6f6; --text-color: #f6f6f6; padding: 64px 0; }
+.bst-footer .bst-row { padding: 0 4px; }
+.bst-footer ul { list-style: none; margin: 0; padding: 0; }
+.bst-footer-nav { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; margin: 64px 0 !important; }
+.bst-footer-nav li { font-size: 16px; line-height: 24px; }
+
+.bst-footer-social { display: flex; flex-direction: column; align-items: stretch; gap: 20px; margin-bottom: 40px; }
+.bst-logo-rodape { display: block; line-height: 0; }
+.bst-footer-copy { display: flex; flex-direction: column-reverse; align-items: flex-start; row-gap: 12px; }
+.bst-footer .cta-small { color: #f6f6f6; }
+@media (min-width: 1024px) {
+  .bst-footer { padding: 40px 0; }
+  .bst-footer .bst-row { padding: 0 20px; }
+  .bst-footer-nav { align-items: flex-end; gap: 12px; margin: 0 0 346px !important; }
+  .bst-footer-social { margin-bottom: 0; }
+  .bst-footer-copy { flex-direction: row; justify-content: flex-end; align-items: flex-end; column-gap: 16px; }
+}

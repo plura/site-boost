@@ -39,6 +39,7 @@ src/
   content/              site.yaml, projects/, people/, sections/
   assets/photos/        original photos, one folder per project
   i18n/ui.ts            interface strings
+  lib/                  content access, navigation anchors, search normalisation, vocabularies
   layouts/Base.astro    head and page shell
   components/           layout/, ui/, sections/, home/, project/
   scripts/              shared client scripts (scroll, theme, transitions, reveal)

@@ -1,0 +1,40 @@
+---
+/**
+ * Four portrait slots. The script fills them one by one from the shuffled pool (the <template>s) on entering the
+ * viewport, then swaps one slot every 2 s. Without scripts the first four photos show as they are.
+ */
+import type { ImageMetadata } from 'astro';
+import Photo from '../ui/Photo.astro';
+import '../../styles/components/team-strip.css';
+
+interface Props {
+  /** Pool of photos (at least four). */
+  images: { src: ImageMetadata; alt: string }[];
+}
+
+const { images } = Astro.props;
+const sizes = '(min-width: 769px) 25vw, 50vw';
+---
+
+<div class="hm-equipa-faixa">
+  <div class="hm-equipa-area">
+    {
+      [0, 1, 2, 3].map(i => (
+        <div class="hm-equipa-slot">
+          <div class="hm-equipa-caixa">
+            <noscript>
+              <div class="hm-equipa-foto is-visivel"><Photo photo={images[i]!} sizes={sizes} /></div>
+            </noscript>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+  {
+    images.map(photo => (
+      <template class="hm-equipa-pool">
+        <Photo photo={photo} sizes={sizes} eager />
+      </template>
+    ))
+  }
+</div>

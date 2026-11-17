@@ -1,0 +1,23 @@
+/* ===================================================================== page transition */
+.bst-curtain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  z-index: 1000;
+  pointer-events: none;
+  overflow: hidden;
+}
+.bst-curtain > div { position: absolute; inset: 0; background: var(--g2); translate: 100% 0; transition: none; }
+html.isTransitioning { overflow: clip hidden; }
+
+html.isTransitioning body { overflow-x: clip; }
+html.isTransitioning .bst-curtain { pointer-events: auto; }
+html.isTransitioning .bst-wrap { translate: -25% 0; transition: translate .4s var(--e-in-out-cubic); }
+html.isTransitioning .bst-curtain > div { translate: 0 0; transition: translate .4s var(--e-in-out-cubic); }
+html.isTransitioning.midTransition .bst-wrap { translate: 20% 0; transition: none; }
+html.isTransitioning.midTransition .bst-curtain > div { translate: 0 0; transition: none; }
+html.isTransitioning.midTransition.hasTransitioned .bst-wrap { translate: 0 0; transition: translate .4s var(--e-in-out-cubic); }
+html.isTransitioning.midTransition.hasTransitioned .bst-curtain > div { translate: -100% 0; transition: translate .4s var(--e-in-out-cubic); }

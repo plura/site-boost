@@ -1,0 +1,31 @@
+---
+/** Small card: 40×40 square photo, title and one line. Used for search results. */
+import type { ImageMetadata } from 'astro';
+import ImageBox from './ImageBox.astro';
+import Icon from './Icon.astro';
+import '../../styles/components/card.css';
+
+interface Props {
+  /** Destination. */
+  href: string;
+  /** Square thumbnail. */
+  photo: { src: ImageMetadata; alt: string };
+  /** First line. */
+  title: string;
+  /** Second line. */
+  line: string;
+  /** Extra classes. */
+  class?: string;
+}
+
+const { href, photo, title, line, class: cls } = Astro.props;
+---
+
+<a class:list={['bst-cp', cls]} href={href}>
+  <ImageBox photo={photo} sizes="40px" widths={[80]} ratio={1} reveal={{ when: 'mount', gradient: 3 }} class="bst-cp-img" />
+  <div class="bst-cp-txt">
+    <h6 class="b-3 bst-cp-t">{title}</h6>
+    <p class="b-3 light bst-cp-l">{line}</p>
+    <span class="bst-disco" aria-hidden="true"><Icon name="seta" size={20} /></span>
+  </div>
+</a>

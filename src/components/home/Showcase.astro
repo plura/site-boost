@@ -1,0 +1,45 @@
+---
+/**
+ * Featured projects: a sticky heading, then one full-screen card per project stacked by sticky positioning;
+ * a fixed lilac backdrop fades with the scroll position.
+ */
+import { useUi } from '../../i18n/ui';
+import { getProjects, projectFacts, projectUrl } from '../../lib/content';
+import { ANCHORS } from '../../lib/nav';
+import Section from '../sections/Section.astro';
+import ImageBox from '../ui/ImageBox.astro';
+import '../../styles/components/text-link.css';
+import '../../styles/components/showcase.css';
+
+const ui = useUi();
+const projects = await getProjects(true);
+---
+
+<Section flush id={ANCHORS.projects} class="hm-destaque" style={`--n: ${projects.length}`}>
+  <div class="hm-destaque-gradiente" aria-hidden="true"></div>
+  <div class="hm-destaque-intro"><h2>{ui.projects.heading}</h2></div>
+  <div class="hm-destaque-cartoes">
+    {
+      projects.map(project => (
+        <div class="hm-item">
+          <a class="hm-cartao" href={projectUrl(project)} data-cursor={ui.projects.view} data-flight>
+            <div class="hm-cartao-img">
+              <ImageBox photo={project.data.cover} sizes="(min-width: 769px) 50vw, 100vw" ratio={false} class="hm-cartao-foto" />
+            </div>
+            <div class="hm-cartao-conteudo">
+              <span class="hm-cartao-espaco" aria-hidden="true" />
+              <div class="hm-cartao-titulo">
+                <p class="cta-large hm-cartao-nome">{project.data.name}</p>
+                <h3>{project.data.title}</h3>
+              </div>
+              <div class="hm-cartao-rodape">
+                <p class="cta-small">{projectFacts(project)}</p>
+                <span class="bst-link bst-link--small hm-cartao-ver"><span>{ui.projects.view}</span></span>
+              </div>
+            </div>
+          </a>
+        </div>
+      ))
+    }
+  </div>
+</Section>

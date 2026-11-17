@@ -1,0 +1,35 @@
+---
+/** Black footer: wordmark, every section link, e-mail and phone, address. */
+import { useUi } from '../../i18n/ui';
+import { getSite } from '../../lib/content';
+import { getNav } from '../../lib/nav';
+import Wordmark from '../ui/Wordmark.astro';
+import '../../styles/components/footer.css';
+
+const ui = useUi();
+const nav = await getNav();
+const { contact } = await getSite();
+const links = [nav.projects, nav.studio, nav.method, nav.areas, nav.contact];
+---
+
+<footer class="bst-footer">
+  <div class="bst-row">
+    <div class="bst-col bst-col-12 bst-col-md-6 bst-footer-marca">
+      <a href="/" class="bst-logo-rodape" aria-label={ui.aria.home}><Wordmark variant="rodape" /></a>
+    </div>
+    <div class="bst-col bst-col-12 bst-col-md-6">
+      <nav>
+        <ul class="bst-footer-nav">
+          {links.map(link => <li><a class="cta-small" href={link.href}>{link.label}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+    <div class="bst-col bst-col-12 bst-col-md-6 bst-footer-social">
+      <a class="cta-small" href={`mailto:${contact.email}`}>{contact.email}</a>
+      <a class="cta-small" href={`tel:${contact.phone.replace(/\s+/g, '')}`}>{contact.phone}</a>
+    </div>
+    <div class="bst-col bst-col-12 bst-col-md-6 bst-footer-copy">
+      <p class="cta-small">{contact.address}</p>
+    </div>
+  </div>
+</footer>

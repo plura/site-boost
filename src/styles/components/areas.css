@@ -1,0 +1,15 @@
+/* Áreas de trabalho: six rows separated by hairlines */
+.v2-areas-lista { display: flex; flex-direction: column; }
+.v2-area { padding-top: 24px; padding-bottom: 24px; position: relative; }
+.v2-area::before {
+  content: '';
+  position: absolute;
+  left: max(12px, var(--row-margin));
+  right: max(12px, var(--row-margin));
+  top: 0;
+  height: 1px;
+  background: currentColor;
+  opacity: .15;
+}
+.v2-area .bst-s-tt-dir > p:last-child { margin-bottom: 0; }
+@media (min-width: 1024px) { .v2-area { padding-top: 32px; padding-bottom: 32px; } }

@@ -1,0 +1,73 @@
+/* ===================================================================== page root */
+/* white, never visible; it is the INFO pill's sticky containing block, so the pill parks 32 above the footer */
+.pj { background: #fff; }
+
+/* ===================================================================== featured hero */
+/* lilac root with padding-top P (70 / 110); one 12-column cell: hero box, sticky description card, 100lvh spacer.
+   Section height = P + box + 100vh (1784 at 1440 × 900). */
+.pj-heroi { display: flex; flex-direction: column; background: var(--g3); padding-top: 70px; }
+.pj-heroi-cel::after { content: ''; display: block; height: 100vh; height: 100lvh; }
+
+.pj-heroi-caixa {
+  position: relative;
+  display: grid;
+  grid-template-areas: 'c';
+  grid-template-columns: minmax(0, 1fr);
+  background: #fff;
+  min-height: calc(100vh - 86px);
+  min-height: calc(100svh - 86px);
+}
+.pj-heroi-caixa::after { content: ''; grid-area: c; padding-top: 56.25%; }
+.pj-heroi-caixa::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--fg);
+  opacity: 0;
+  transition: opacity 1s linear;
+  pointer-events: none;
+}
+.pj-heroi-img { position: absolute; inset: 0; }
+.pj-heroi-titulo {
+  grid-area: c;
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(100vh - 86px);
+  height: calc(100svh - 86px);
+  text-align: center;
+  opacity: 0;
+  transition: opacity 1s linear .5s;
+}
+.pj-heroi-titulo > h1 { color: var(--bg); }
+
+/* isLoaded: 600 ms after a direct load, 150 ms after a client-side mount (curtain, flight, back/forward) */
+.pj-heroi.is-carregado .pj-heroi-caixa::before { opacity: .4; }
+.pj-heroi.is-carregado .pj-heroi-titulo { opacity: 1; }
+
+.pj-heroi-desc {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  margin-top: -100vh;
+  margin-top: -100lvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  color: var(--fg);
+}
+.pj-heroi-desc > p { font-size: 16px; line-height: 24px; }
+.pj-heroi-nome { margin-bottom: 4px; text-transform: uppercase; letter-spacing: var(--f500-ls-upper); }
+.pj-heroi-desc > h2 { margin-top: 40px; }
+@media (min-width: 1024px) {
+  .pj-heroi { padding-top: 110px; }
+  .pj-heroi-caixa { min-height: calc(100vh - 126px); min-height: calc(100svh - 126px); }
+  .pj-heroi-titulo { height: calc(100vh - 126px); height: calc(100svh - 126px); }
+}
+/* without scripts: the loaded state */
+html:not(.js) .pj-heroi-caixa::before { opacity: .4; }
+html:not(.js) .pj-heroi-titulo { opacity: 1; }

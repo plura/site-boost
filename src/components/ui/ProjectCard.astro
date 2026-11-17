@@ -1,0 +1,34 @@
+---
+/** Project card: photo with reveal, name, facts line and the hover disc. Used in search and related projects. */
+import { projectFacts, projectUrl, type Project } from '../../lib/content';
+import ImageBox from './ImageBox.astro';
+import Icon from './Icon.astro';
+import '../../styles/components/card.css';
+
+interface Props {
+  /** Project entry. */
+  project: Project;
+  /** Photo box ratio; omitted = the photo's own. */
+  ratio?: number;
+  /** The sizes attribute of the photo. */
+  sizes: string;
+  /** Load the photo immediately. */
+  eager?: boolean;
+  /** Reveal on mount or on entering the viewport. */
+  when?: 'mount' | 'view';
+}
+
+const { project, ratio, sizes, eager, when = 'mount' } = Astro.props;
+const { name, cover } = project.data;
+---
+
+<a class="bst-pcard bst-pcard--grande" href={projectUrl(project)}>
+  <article class="bst-pcard-art">
+    <ImageBox photo={cover} sizes={sizes} ratio={ratio} eager={eager} reveal={{ when, gradient: 3 }} class="bst-pcard-img" />
+    <div class="bst-pcard-txt">
+      <h6 class="b-3 bst-pcard-t">{name}</h6>
+      <p class="b-3 light bst-pcard-l">{projectFacts(project)}</p>
+      <span class="bst-disco" aria-hidden="true"><Icon name="seta" size={20} /></span>
+    </div>
+  </article>
+</a>

@@ -1,0 +1,91 @@
+/* ===================================================================== reset and globals */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  margin: 0;
+  background: #fff;
+  color: #212529;
+  font-family: var(--f500-family);
+  font-weight: var(--f500-weight);
+  font-stretch: var(--f500-stretch);
+  font-variation-settings: var(--f500-fvs);
+  font-feature-settings: var(--f500-ffs);
+  letter-spacing: var(--f500-ls);
+  word-spacing: var(--f500-ws);
+  font-optical-sizing: none;
+  font-kerning: normal;
+  font-size: 16px;
+  line-height: 1.5;
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: subpixel-antialiased;
+}
+h1, h2, h3, h4, h5, h6 { margin: 0; padding: 0; }
+h5, h6 { font-size: inherit; font-weight: inherit; line-height: inherit; }
+p { margin: 0; color: var(--text-color, #000); }
+a { color: var(--link, #000); text-decoration: none; }
+img, svg { vertical-align: middle; }
+/* <picture> from astro:assets must not add a box: image rules target the <img> inside */
+picture { display: contents; }
+button {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  cursor: pointer;
+  text-align: inherit;
+}
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  font-stretch: inherit;
+  font-variation-settings: inherit;
+  font-feature-settings: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
+}
+a, button, [role="button"], input, label, select, summary, textarea { touch-action: manipulation; }
+[hidden] { display: none !important; }
+
+/* focus */
+:focus, :focus-visible { outline: 1px dashed #000; outline-offset: 2px; }
+:focus:not(:focus-visible) { outline: 0; }
+button:focus-visible { outline: auto; outline-offset: 2px; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 1px solid var(--c-foco-input); outline-offset: -2px; }
+[tabindex="-1"]:focus { outline: 0 !important; }
+
+/* themed blocks (data-theme) and fixed overlays (.bst-claro / .bst-escuro) */
+[data-theme], .bst-claro, .bst-escuro { color: var(--fg); --text-color: var(--fg); --link: var(--fg); }
+[data-theme="claro"], .bst-claro { --fg: #000; --bg: #f6f6f6; }
+[data-theme="escuro"], .bst-escuro { --fg: #f6f6f6; --bg: #000; }
+
+/* placeholder marker */
+.prov {
+  text-decoration-line: underline;
+  text-decoration-style: dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  cursor: help;
+}
+html[data-marcas="0"] .prov { text-decoration: none; cursor: inherit; }
+
+/* ===================================================================== section */
+.bst-section { display: flex; flex-direction: column; padding: 64px 0; gap: 40px; background: var(--bg); }
+.bst-section--sem-padding { padding: 0 !important; }
+@media (min-width: 1024px) { .bst-section { padding: 100px 0; gap: 80px; } }
+
+/* ===================================================================== page skeleton */
+/* .bst-wrap carries no position, transform, filter or will-change at rest; only the transition classes translate it */
+#app { display: block; min-height: 100vh; }
+
+.bst-sem-transicao, .bst-sem-transicao *, .bst-sem-transicao *::before, .bst-sem-transicao *::after, .bst-sem-transicao::before { transition: none !important; }

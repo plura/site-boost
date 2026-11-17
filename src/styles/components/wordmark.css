@@ -1,0 +1,48 @@
+/* wordmark */
+.bst-logo { display: block; color: var(--fg); transition: color .3s ease; line-height: 0; }
+.bst-marca {
+  --mh: 28px;
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  height: var(--mh);
+  gap: calc(var(--mh) * .132);
+  transform-origin: 0 0;
+  transition: scale .8s var(--e-in-out-cubic);
+  line-height: 0;
+}
+.bst-marca-palavra {
+  display: block;
+  font-family: var(--f900-mixed-family);
+  font-weight: 900;
+  font-stretch: normal;
+  font-variation-settings: 'opsz' 14;
+  font-feature-settings: 'cv10' 1;
+  font-size: calc(var(--mh) * 1.3699);
+  line-height: calc(var(--mh) * .9725);
+  letter-spacing: -0.05em;
+  word-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.bst-marca-linhas {
+  display: flex;
+  flex-direction: column;
+  height: var(--mh);
+  overflow: hidden;
+  font-family: var(--f500-family);
+  font-weight: 550;
+  font-stretch: normal;
+  font-variation-settings: 'opsz' 20;
+  font-feature-settings: 'cv10' 1;
+  font-size: calc(var(--mh) * .3214);
+  line-height: calc(var(--mh) * .3571);
+  letter-spacing: -.02em;
+  word-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+}
+.bst-marca--rodape { color: var(--bg); }
+
+.bst-logo:hover .bst-marca { scale: 1.42857; }

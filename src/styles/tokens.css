@@ -1,0 +1,106 @@
+/* ===================================================================== tokens */
+:root {
+  --c-preto: #000;
+  --c-claro: #f6f6f6;
+  --c-branco: #fff;
+  --c-borda: #d5d5d5;
+  --c-tinta-4: rgba(0, 0, 0, .04);
+  --c-tinta-20: rgba(0, 0, 0, .2);
+  --c-tinta-40: rgba(0, 0, 0, .4);
+  --c-texto-base: #212529;
+  --c-foco-input: #c1b1a0;
+  --c-placeholder: #757575;
+  --fg: #000;
+  --bg: #f6f6f6;
+
+  --g1: linear-gradient(90deg, #c5e5e5 -6.14%, #ebf0f0 108.04%);
+  --g2: linear-gradient(90deg, #dfeea8 -4.05%, #fff2e0 106.71%);
+  --g3: linear-gradient(90deg, #d0d0f0 -6.61%, #f1eae0 102.48%);
+  --g1-diag: linear-gradient(144.41deg, #c5e5e5 -6.14%, #ebf0f0 108.04%);
+  --g2-diag: linear-gradient(145.54deg, #dfeea8 -4.05%, #fff2e0 106.71%);
+  --g3-diag: linear-gradient(136.88deg, #d0d0f0 -6.61%, #f1eae0 102.48%);
+  --g-cinza: linear-gradient(90deg, #c1d6d6, #e6eaea);
+
+  --ff-text: 'InterVariable', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --ff-display: 'Mona Sans', 'InterVariable', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --f325-family: var(--ff-text);
+  --f325-weight: 300;
+  --f325-stretch: normal;
+  --f325-fvs: 'opsz' 14;
+  --f325-ffs: 'cv10' 1;
+  --f325-ls: 0;
+  --f325-ls-upper: 0.028em;
+  --f325-ws: normal;
+  --f500-family: var(--ff-text);
+  --f500-weight: 550;
+  --f500-stretch: normal;
+  --f500-fvs: 'opsz' 20;
+  --f500-ffs: 'cv10' 1;
+  --f500-ls: 0;
+  --f500-ls-upper: 0.01em;
+  --f500-ws: normal;
+  --f900-family: var(--ff-display);
+  --f900-weight: 900;
+  --f900-stretch: 111%;
+  --f900-fvs: normal;
+  --f900-ffs: normal;
+  --f900-ls-upper: 0;
+  --f900-ws: 0.06em;
+  --f900-mixed-family: var(--ff-text);
+  --f900-mixed-weight: 900;
+  --f900-mixed-stretch: normal;
+  --f900-mixed-fvs: 'opsz' 14;
+  --f900-mixed-ffs: 'cv10' 1;
+  --f900-ls: 0.02em;
+
+  --font: var(--ff-text);
+  --w-light: 300;
+  --w-medium: 550;
+  --w-black: 900;
+
+  --s-2xs: 4px;
+  --s-xs: 8px;
+  --s-s: 12px;
+  --s-base: 16px;
+  --s-m: 24px;
+  --s-l: 32px;
+  --s-xl: 48px;
+  --s-2xl: 64px;
+  --header-h: 70px;
+  --row-margin: 0px;
+
+  /* utility steps 100–600 */
+  --s100: 12px;
+  --s200: 18px;
+  --s300: 24px;
+  --s400: 32px;
+  --s500: 40px;
+  --s600: 60px;
+
+  --e-out-quint: cubic-bezier(.22, 1, .36, 1);
+  --e-in-out-cubic: cubic-bezier(.65, 0, .35, 1);
+  --e-in-cubic: cubic-bezier(.32, 0, .67, 0);
+  --e-out-cubic: cubic-bezier(.33, 1, .68, 1);
+}
+@media (min-width: 390px) {
+  :root {
+    --s100: clamp(0.75rem, 0.59rem + 0.67vw, 1.13rem);
+    --s200: clamp(1.13rem, 0.96rem + 0.67vw, 1.5rem);
+    --s300: clamp(1.5rem, 1.34rem + 0.67vw, 1.88rem);
+    --s400: clamp(2rem, 1.78rem + 0.9vw, 2.5rem);
+    --s500: clamp(2.5rem, 2.17rem + 1.35vw, 3.25rem);
+    --s600: clamp(3.75rem, 2.93rem + 3.37vw, 5.63rem);
+  }
+}
+@media (min-width: 768px) { :root { --row-margin: 32px; } }
+@media (min-width: 1280px) {
+  :root {
+    --s100: 18px;
+    --s200: 24px;
+    --s300: 30px;
+    --s400: 40px;
+    --s500: clamp(3.25rem, -0.75rem + 5vw, 3.75rem);
+    --s600: clamp(5.63rem, 0.63rem + 6.25vw, 6.25rem);
+  }
+}
+@media (min-width: 1440px) { :root { --s500: 60px; --s600: 100px; } }

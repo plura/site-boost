@@ -1,0 +1,21 @@
+---
+/** The site's own icons (32×32 grid), drawn in currentColor. */
+const ARROW = '<path d="M6 15.2h18.95v1.48H6Z"/><path d="M18.06 8 26 15.94 18.06 23.88 17.013 22.833 23.907 15.94 17.013 9.047Z"/>';
+const PATHS = {
+  fechar: '<path d="M7.866 6 26 24.134 24.134 26 6 7.866Z"/><path d="M24.134 6 26 7.866 7.866 26 6 24.134Z"/>',
+  procurar: '<path fill-rule="evenodd" d="M22.06 14.03a8.03 8.03 0 1 1-16.06 0 8.03 8.03 0 0 1 16.06 0Zm-1.74 0a6.29 6.29 0 1 0-12.58 0 6.29 6.29 0 0 0 12.58 0Z"/><path d="M19.69 18.49 26 24.8 24.8 26 18.49 19.69Z"/>',
+  menu: '<path d="M4 6h24v2.5H4Z"/><path d="M4 14.75h24v2.5H4Z"/><path d="M4 23.5h24V26H4Z"/>',
+  seta: ARROW
+};
+
+interface Props {
+  /** Icon name. */
+  name: keyof typeof PATHS;
+  /** Rendered size in px. */
+  size?: number;
+}
+
+const { name, size = 32 } = Astro.props;
+---
+
+<svg class={`bst-ic bst-ic--${name}`} width={size} height={size} viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" focusable="false" set:html={PATHS[name]} />

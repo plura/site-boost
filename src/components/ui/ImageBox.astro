@@ -1,0 +1,38 @@
+---
+/**
+ * The .bst-img frame around a photo: crops to an aspect ratio and, with `reveal`, hides the photo behind a
+ * background and a gradient sweep until a script adds .is-visivel.
+ */
+import type { ImageMetadata } from 'astro';
+import Photo from './Photo.astro';
+
+interface Props {
+  /** Photo from a content collection. */
+  photo: { src: ImageMetadata; alt: string };
+  /** The sizes attribute. */
+  sizes: string;
+  /** Candidate widths. */
+  widths?: number[];
+  /** Box ratio (width / height); omitted = the photo's own, false = none (the CSS sizes the box). */
+  ratio?: number | false;
+  /** Load immediately. */
+  eager?: boolean;
+  /** Raise the fetch priority. */
+  priority?: boolean;
+  /** Reveal on mount or when scrolled into view, with gradient 1–3. */
+  reveal?: { when: 'mount' | 'view'; gradient: 1 | 2 | 3 };
+  /** Extra classes on the box. */
+  class?: string;
+}
+
+const { photo, sizes, widths, ratio, eager, priority, reveal, class: cls } = Astro.props;
+const r = ratio === false ? null : (ratio ?? photo.src.width / photo.src.height);
+const style = [
+  r ? `aspect-ratio: ${r}` : '',
+  reveal ? `--gradient: var(--g${reveal.gradient}); --rise: 1.2s; --rise-ease: var(--e-out-quint)` : ''
+].filter(Boolean).join('; ');
+---
+
+<div class:list={['bst-img', cls, reveal && 'bst-img--revela']} style={style || undefined} data-reveal={reveal?.when}>
+  <Photo photo={photo} sizes={sizes} widths={widths} eager={eager} priority={priority} />
+</div>

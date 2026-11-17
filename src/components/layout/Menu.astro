@@ -1,0 +1,48 @@
+---
+/** Menu overlay: dark panel from the right with a strip of project cards beside it, section links and the e-mail. */
+import { useUi } from '../../i18n/ui';
+import { getProjects, getSite, projectFacts, projectUrl } from '../../lib/content';
+import { getNav } from '../../lib/nav';
+import IconButton from '../ui/IconButton.astro';
+import Icon from '../ui/Icon.astro';
+import Photo from '../ui/Photo.astro';
+import '../../styles/components/menu.css';
+
+const ui = useUi();
+const nav = await getNav();
+const site = await getSite();
+const projects = await getProjects(true);
+---
+
+<div class="bst-menu bst-escuro is-fechado" aria-hidden="true" inert>
+  <IconButton icon="fechar" label={ui.aria.close} class="bst-menu-fechar" data-close="menu" />
+  <div class="bst-menu-painel">
+    <div class="bst-menu-faixa">
+      {
+        projects.map(project => (
+          <a class="bst-menu-cartao" href={projectUrl(project)}>
+            <span class="bst-img bst-menu-cartao-img">
+              <Photo photo={project.data.cover} sizes="268px" widths={[320, 640]} eager />
+            </span>
+            <span class="bst-menu-cartao-linha">
+              <span class="bst-menu-cartao-txt">
+                <span>{project.data.name}</span>
+                <span>{projectFacts(project)}</span>
+              </span>
+              <span class="bst-menu-cartao-seta"><Icon name="seta" size={16} /></span>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+    <nav class="bst-menu-ligacoes">
+      <div class="bst-menu-prim">
+        {[nav.projects, nav.studio, nav.method].map(link => <a class="bst-menu-lig" href={link.href}><h3>{link.label}</h3></a>)}
+      </div>
+      <div class="bst-menu-sec">
+        {[nav.areas, nav.contact].map(link => <a class="bst-menu-lig cta-small" href={link.href}><p>{link.label}</p></a>)}
+      </div>
+    </nav>
+    <a class="bst-menu-lig bst-menu-email" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+  </div>
+</div>

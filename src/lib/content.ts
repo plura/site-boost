@@ -83,3 +83,10 @@ export function projectDescription(project: Project, max = 160): string {
   if (sentence > max / 2) return cut.slice(0, sentence + 1);
   return cut.slice(0, cut.lastIndexOf(' ')) + '…';
 }
+
+/**
+ * Splits plain text into paragraphs on blank lines.
+ * @param text Text with paragraphs separated by blank lines.
+ * @returns Non-empty paragraphs.
+ */
+export const paragraphs = (text: string): string[] => text.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);

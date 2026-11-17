@@ -1,0 +1,9 @@
+/* ===================================================================== 5. "Do projecto à obra" */
+/* rises over the last card: relative, z 3, margin-top −100lvh */
+.hm-sobe { position: relative; z-index: 3; margin-top: -100vh; margin-top: -100lvh; }
+/* Estúdio: partner heading (name, then role) */
+.v2-socio { display: flex; flex-direction: column; gap: 4px; margin-bottom: 24px; }
+.v2-socio > p { opacity: .6; }
+@media (min-width: 1024px) { .v2-socio { margin-bottom: 0; } }
+/* a partner's links (LinkedIn, career) side by side */
+.v2-ligs { display: flex; flex-wrap: wrap; gap: 12px 32px; }

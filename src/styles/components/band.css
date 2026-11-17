@@ -1,0 +1,3 @@
+/* ===================================================================== over-scroll band */
+.bst-band { height: 100vh; height: calc(1px + 150vh); background: #000; overflow: hidden; pointer-events: none; }
+.bst-band > div { width: 100%; height: 200vh; background: var(--g2); }

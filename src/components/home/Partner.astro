@@ -1,0 +1,31 @@
+---
+/** A partner: name and role on the left, biography and links on the right. */
+import { render } from 'astro:content';
+import type { Person } from '../../lib/content';
+import TextText from '../sections/TextText.astro';
+import TextLink from '../ui/TextLink.astro';
+
+interface Props {
+  /** People entry. */
+  person: Person;
+}
+
+const { person } = Astro.props;
+const { Content } = await render(person);
+const { name, role, links } = person.data;
+---
+
+<TextText>
+  <div class="v2-socio" slot="heading">
+    <h4>{name}</h4>
+    <p class="b-1 light">{role}</p>
+  </div>
+  <Content />
+  {
+    links.length > 0 && (
+      <div class="v2-ligs" slot="cta">
+        {links.map(link => <TextLink label={link.label} href={link.href} />)}
+      </div>
+    )
+  }
+</TextText>

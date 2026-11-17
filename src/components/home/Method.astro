@@ -1,0 +1,19 @@
+---
+/** Method, dark: statement and lead, a 16:9 photo, two paragraphs. */
+import { render } from 'astro:content';
+import { getSection } from '../../lib/content';
+import { ANCHORS } from '../../lib/nav';
+import Section from '../sections/Section.astro';
+import FullWidthText from '../sections/FullWidthText.astro';
+import AssetRow from '../sections/AssetRow.astro';
+import TextText from '../sections/TextText.astro';
+
+const method = await getSection('method');
+const { Content } = await render(method);
+---
+
+<Section theme="escuro" id={ANCHORS.method} class="v2-metodo">
+  <FullWidthText heading={method.data.headingLines} lead={method.data.lead} />
+  <AssetRow layout="single" images={[method.data.image]} ratio={16 / 9} />
+  <TextText><Content /></TextText>
+</Section>

@@ -1,0 +1,21 @@
+---
+/** Themed page section. data-theme sets --fg/--bg and is what the header samples to match its colours. */
+interface Props {
+  /** Light or dark. */
+  theme?: 'claro' | 'escuro';
+  /** Drop the vertical padding. */
+  flush?: boolean;
+  /** Anchor id. */
+  id?: string;
+  /** Extra classes. */
+  class?: string;
+  /** Inline style (custom properties). */
+  style?: string;
+}
+
+const { theme = 'claro', flush = false, id, class: cls, style } = Astro.props;
+---
+
+<section id={id} class:list={['bst-section', { 'bst-section--sem-padding': flush }, cls]} data-theme={theme} style={style}>
+  <slot />
+</section>

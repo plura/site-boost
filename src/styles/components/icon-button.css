@@ -1,0 +1,28 @@
+/* icon button */
+.bst-icon-btn {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  overflow: hidden;
+  color: var(--fg);
+  -webkit-backdrop-filter: blur(0);
+  backdrop-filter: blur(0);
+  transition: backdrop-filter .3s ease, -webkit-backdrop-filter .3s ease;
+}
+.bst-icon-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--fg);
+  opacity: 0;
+  z-index: -1;
+  transition: opacity .3s ease;
+}
+.bst-icon-btn > svg { display: block; width: 100%; height: 100%; transition: scale 1s var(--e-out-quint), color 1s var(--e-out-quint); }
+.bst-icon-btn:hover { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.bst-icon-btn:hover::before { opacity: .1; }
+.bst-icon-btn:hover > svg { scale: .7; }

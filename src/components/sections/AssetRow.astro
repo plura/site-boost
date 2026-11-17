@@ -1,0 +1,29 @@
+---
+/** A row of photos: one full width, or two halves from 768 px. Content photos never animate. */
+import type { ImageMetadata } from 'astro';
+import ImageBox from '../ui/ImageBox.astro';
+import '../../styles/components/asset-row.css';
+
+interface Props {
+  /** 'single': 12 columns; 'two': sm-6 each. */
+  layout: 'single' | 'two';
+  /** Photos. */
+  images: { src: ImageMetadata; alt: string }[];
+  /** Box ratio; omitted = each photo's own. */
+  ratio?: number;
+}
+
+const { layout, images, ratio } = Astro.props;
+const col = layout === 'two' ? 'bst-col bst-col-12 bst-col-sm-6' : 'bst-col bst-col-12';
+const sizes = layout === 'two' ? '(min-width: 1440px) 708px, (min-width: 768px) 50vw, 100vw' : '(min-width: 1440px) 1416px, 100vw';
+---
+
+<div class={`bst-row bst-s-ar bst-s-ar--${layout}`}>
+  {
+    images.map(photo => (
+      <div class={col}>
+        <ImageBox photo={photo} sizes={sizes} ratio={ratio} class="bst-s-ar-img" />
+      </div>
+    ))
+  }
+</div>

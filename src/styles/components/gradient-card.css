@@ -1,0 +1,11 @@
+/* ===================================================================== FullWidthGradientCard */
+.bst-s-gc { background: var(--g2); padding: 32px 16px 16px; color: #000; --fg: #000; --text-color: #000; --link: #000; }
+.bst-s-gc-txt { display: flex; flex-direction: column; justify-content: space-between; }
+.bst-s-gc-cta { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 24px; }
+.bst-s-gc-media { display: flex; flex-direction: column; margin-top: 40px; padding: 0 16px; }
+.bst-s-gc-img { width: 100%; flex: 1 0 auto; }      /* 403:480, stretched when the text column is taller (1024) */
+@media (min-width: 1024px) {
+  .bst-s-gc { padding: 40px; }
+  .bst-s-gc-media { margin-top: 0; padding: 0; }
+}
+.v2-morada { margin-top: 12px; }

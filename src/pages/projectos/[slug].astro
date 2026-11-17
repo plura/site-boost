@@ -1,6 +1,9 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import Base from '../../layouts/Base.astro';
+import ProjectHero from '../../components/project/ProjectHero.astro';
+import ProjectText from '../../components/project/ProjectText.astro';
+import RelatedProjects from '../../components/project/RelatedProjects.astro';
 import { pageTitle } from '../../i18n/ui';
 import { getProjects, getSite, projectDescription, type Project } from '../../lib/content';
 
@@ -19,5 +22,9 @@ const { name, cover } = project.data;
 ---
 
 <Base title={pageTitle(name, site.name)} description={projectDescription(project)} image={cover.src} imageAlt={cover.alt}>
-  <main id="app"></main>
+  <div class="pj">
+    <ProjectHero project={project} />
+    <ProjectText project={project} />
+    <RelatedProjects current={project} />
+  </div>
 </Base>

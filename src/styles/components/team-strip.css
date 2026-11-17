@@ -1,0 +1,27 @@
+/* ===================================================================== 7. team strip */
+/* full width, not capped at 1440: padding 0 8 (≤ 768) / 0 (row margin − 6); area max(80vh, 100vw) 2 × 2, or 33.333vw 4 across */
+.hm-equipa-faixa { width: 100%; padding: 0 8px; }
+.hm-equipa-area { position: relative; height: max(80vh, 100vw); }
+.hm-equipa-slot { position: absolute; width: 50%; height: 50%; }
+.hm-equipa-slot:nth-child(1) { left: 0; top: 0; }
+.hm-equipa-slot:nth-child(2) { left: 50%; top: 0; }
+.hm-equipa-slot:nth-child(3) { left: 0; top: 50%; }
+.hm-equipa-slot:nth-child(4) { left: 50%; top: 50%; }
+/* photo box (slot − 12) × (height − 12): centred horizontally, top-aligned, overflow hidden */
+.hm-equipa-caixa { position: absolute; left: 6px; right: 6px; top: 0; bottom: 12px; overflow: hidden; }
+.hm-equipa-foto { position: absolute; inset: 0; opacity: 0; transition: opacity .5s ease; }
+.hm-equipa-foto img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; scale: 1.1; transition: scale 1s var(--e-out-quint); }
+.hm-equipa-foto.is-visivel { opacity: 1; }
+.hm-equipa-foto.is-visivel img { scale: 1; }
+/* outgoing: waits .5 s, fades .5 s and shrinks to .95 over 1 s */
+.hm-equipa-foto.is-saindo { opacity: 0; transition: opacity .5s ease .5s; }
+.hm-equipa-foto.is-saindo img { scale: .95; transition: scale 1s var(--e-out-quint) .5s; }
+@media (min-width: 769px) {
+  .hm-equipa-faixa { padding: 0 calc(var(--row-margin) - 6px); }
+  .hm-equipa-area { height: 33.3333vw; }
+  .hm-equipa-slot { width: 25%; height: 100%; }
+  .hm-equipa-slot:nth-child(1) { left: 0; top: 0; }
+  .hm-equipa-slot:nth-child(2) { left: 25%; top: 0; }
+  .hm-equipa-slot:nth-child(3) { left: 50%; top: 0; }
+  .hm-equipa-slot:nth-child(4) { left: 75%; top: 0; }
+}

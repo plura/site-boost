@@ -1,0 +1,20 @@
+---
+/** Round icon-only button; the label is for screen readers. */
+import Icon from './Icon.astro';
+import '../../styles/components/icon-button.css';
+
+interface Props {
+  /** Icon name. */
+  icon: 'fechar' | 'procurar' | 'menu';
+  /** Accessible label. */
+  label: string;
+  /** Extra classes. */
+  class?: string;
+  /** Extra attributes (data hooks). */
+  [attr: `data-${string}`]: string | undefined;
+}
+
+const { icon, label, class: cls, ...rest } = Astro.props;
+---
+
+<button type="button" class:list={['bst-icon-btn', cls]} aria-label={label} {...rest}><Icon name={icon} /></button>

@@ -1,0 +1,30 @@
+---
+/** Large heading (8/12 from 1024, one block per line when given lines) and an optional full-width h4 lead. */
+import '../../styles/components/full-width-text.css';
+
+interface Props {
+  /** Heading text, or its lines. */
+  heading?: string | string[];
+  /** Lead paragraph. */
+  lead?: string;
+}
+
+const { heading, lead } = Astro.props;
+---
+
+<div class="bst-row bst-s-fwt">
+  {
+    heading && (
+      <div class="bst-col bst-col-12 bst-col-md-8 bst-s-fwt-h">
+        <h2>{Array.isArray(heading) ? heading.map(line => <span class="v2-linha">{line}</span>) : heading}</h2>
+      </div>
+    )
+  }
+  {
+    lead && (
+      <div class="bst-col bst-col-12 bst-s-fwt-b">
+        <h4>{lead}</h4>
+      </div>
+    )
+  }
+</div>

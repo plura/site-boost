@@ -1,0 +1,114 @@
+/* ===================================================================== 4. project showcase */
+/* section (n + 2) × 100lvh, padding 0 (600lvh for 4 cards): fixed gradient, sticky intro (100lvh), sticky items container */
+.hm-destaque {
+  position: relative;
+  gap: 0;
+  height: calc((var(--n, 4) + 2) * 100vh);
+  height: calc((var(--n, 4) + 2) * 100lvh);
+}
+/* fixed lilac backdrop: z 1 in the root stacking context, so it tints everything below z 1; opacity from scroll */
+.hm-destaque-gradiente {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+}
+.hm-destaque-gradiente::after { content: ''; position: absolute; inset: 0; background: var(--g3); }
+/* intro: sticky top 0, 100lvh, max 1440 centred, z 2; padding 32 (≤ 768) / 64; eyebrow CTA-L, 24 / 40 below; opacity jumps to 0
+   at itemsTop */
+.hm-destaque-intro {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  flex: none;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  height: 100vh;
+  height: 100lvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  text-align: center;
+}
+/* items container: sticky top 0, (n + 1) × 100lvh, z 2: n cards plus the 100lvh the services section overlaps */
+.hm-destaque-cartoes {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  flex: none;
+  height: calc((var(--n, 4) + 1) * 100vh);
+  height: calc((var(--n, 4) + 1) * 100lvh);
+}
+/* item: sticky top 0, 100lvh, max 1440 centred, overflow hidden, z 4, no pointer events; padding 70 16 16 (≤ 768) / 70 32 32 */
+.hm-item {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  height: 100vh;
+  height: 100lvh;
+  max-width: 1440px;
+  margin: 0 auto;
+  overflow: hidden;
+  pointer-events: none;
+  padding: 70px 16px 16px;
+}
+/* card: one link, var(--bg), no radius or shadow; column below 769 (padding 16, gap 20), row from 769 (padding 24, gap 20).
+   Scale 1 − .15q and opacity 1 − q are written inline each frame (origin centre). */
+.hm-cartao {
+  pointer-events: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: 100%;
+  padding: 16px;
+  background-color: var(--bg);
+  color: var(--fg);
+  --text-color: var(--fg);
+  transition: background-color 1s var(--e-in-out-cubic);
+}
+/* phones: the image takes what it can up to a square (max-height 100vw − 64), the content column the rest */
+.hm-cartao-img { position: relative; z-index: 1; flex: 10 1 0; min-height: 0; max-height: calc(100vw - 64px); transition: translate 1s var(--e-in-out-cubic); }
+.hm-cartao-foto { width: 100%; height: 100%; }
+.hm-cartao-conteudo { flex: 1 1 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; }
+.hm-cartao-espaco { display: none; flex: none; width: 10px; height: 10px; }
+
+.hm-cartao-titulo { max-width: 500px; padding: 0 16px; text-align: center; }
+.hm-cartao-nome { margin-bottom: 16px; }
+/* footer row: margin-top = the card padding (16 ≤ 768, 24 above) */
+.hm-cartao-rodape { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-top: 16px; }
+/* the "Ver projecto" label is part of the card link */
+.hm-cartao-ver { flex: none; pointer-events: none; }
+
+@media (min-width: 769px) {
+  .hm-destaque-intro { padding: 64px; }
+  .hm-item { padding: 70px 32px 32px; }
+  .hm-cartao { flex-direction: row; padding: 24px; }
+  .hm-cartao-img { flex: 1 1 0; max-height: none; min-width: 0; }
+  .hm-cartao-espaco { display: block; }
+  .hm-cartao-titulo { padding: 0; text-align: left; }
+  .hm-cartao-rodape { margin-top: 24px; }
+}
+
+/* card click: background → transparent, image box translate, image absolute and growing, all 1 s in-out-cubic */
+.hm-cartao.is-a-voar { background-color: transparent; }
+.hm-cartao.is-a-voar .hm-cartao-img { translate: 0 -16px; }
+.hm-cartao.is-a-voar .hm-cartao-foto {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  translate: -50% 0;
+  max-width: none;
+  transition: width 1s var(--e-in-out-cubic), height 1s var(--e-in-out-cubic);
+}
+@media (min-width: 769px) {
+  .hm-cartao.is-a-voar .hm-cartao-img { translate: calc(50% + 10px) 16px; }
+}

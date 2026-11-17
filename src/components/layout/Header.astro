@@ -1,0 +1,25 @@
+---
+/** Fixed header: wordmark, three section pills (hidden ≤ 768), search and menu buttons. Colours follow the section below. */
+import { useUi } from '../../i18n/ui';
+import { getNav } from '../../lib/nav';
+import Wordmark from '../ui/Wordmark.astro';
+import IconButton from '../ui/IconButton.astro';
+import '../../styles/components/header.css';
+
+const ui = useUi();
+const nav = await getNav();
+const pills = [nav.projects, nav.studio, nav.contact];
+---
+
+<header class="bst-header">
+  <a class="bst-logo" href="/" aria-label={ui.aria.home}><Wordmark variant="cabecalho" /></a>
+  <div class="bst-header-dir">
+    <nav class="bst-pilulas">
+      {pills.map(link => <a class="bst-pilula" href={link.href}><span>{link.label}</span></a>)}
+    </nav>
+    <div class="bst-icones">
+      <IconButton icon="procurar" label={ui.aria.search} class="bst-cab-procurar" data-open="search" />
+      <IconButton icon="menu" label={ui.aria.menu} class="bst-cab-menu" data-open="menu" />
+    </div>
+  </div>
+</header>

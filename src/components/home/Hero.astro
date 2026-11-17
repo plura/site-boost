@@ -1,0 +1,32 @@
+---
+/** Opening: full-screen photo sequence under the two-line statement and the opening links. */
+import { getSection } from '../../lib/content';
+import Section from '../sections/Section.astro';
+import Photo from '../ui/Photo.astro';
+import TextLink from '../ui/TextLink.astro';
+import '../../styles/components/hero.css';
+
+const { data } = await getSection('opening');
+---
+
+<Section theme="escuro" flush class="hm-heroi">
+  <div class="hm-heroi-media">
+    <div class="hm-heroi-fotos">
+      {
+        data.images.map((photo, i) => (
+          <Photo photo={photo} sizes="100vw" eager={i === 0} priority={i === 0} class={i === 0 ? 'hm-heroi-foto is-inicial is-topo' : 'hm-heroi-foto'} />
+        ))
+      }
+    </div>
+  </div>
+  <div class="hm-heroi-texto">
+    <div class="hm-frases">
+      <h1 class="hm-frase">
+        {data.titleLines.map(line => <span class="hm-mascara"><span class="hm-linha">{line}</span></span>)}
+      </h1>
+    </div>
+    <div class="hm-heroi-ligacoes">
+      {data.links.map(link => <TextLink label={link.label} href={link.href} />)}
+    </div>
+  </div>
+</Section>

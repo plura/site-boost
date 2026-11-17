@@ -1,0 +1,50 @@
+/* ===================================================================== cards */
+/* project card (ProjectCard) and small card (SmallCard: search hits); both carry the hover disc */
+.bst-pcard { display: block; color: #000; --text-color: #000; }
+.bst-pcard-art { display: flex; flex-direction: column; gap: 12px; }
+:is(.bst-pcard-img, .bst-cp-img) img { transition: translate var(--rise, 1s) var(--rise-ease, ease), scale 1.2s var(--e-out-quint); }
+:is(.bst-pcard:hover .bst-pcard-img, .bst-cp:hover .bst-cp-img) img { scale: 1.05; }
+.bst-pcard-txt, .bst-cp-txt { position: relative; display: flex; flex-direction: column; gap: 4px; padding-right: 40px; color: #000; }
+.bst-pcard-t, .bst-cp-t { color: #000; }
+
+/* hover disc: 32 px, gradient-3, 20 px arrow */
+.bst-disco {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--g3);
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scale: .8;
+  pointer-events: none;
+}
+.bst-disco > svg { display: block; flex: none; }
+
+.bst-cp .bst-disco { top: auto; bottom: 0; }
+@media (min-width: 768px) {
+  .bst-disco {
+    top: 50%;
+    opacity: 0;
+    translate: -10px -50%;
+    transition: opacity .8s var(--e-out-quint), scale .8s var(--e-out-quint), translate .8s var(--e-out-quint);
+  }
+  .bst-disco > svg { translate: -5px 0; transition: translate 1.2s var(--e-out-quint); }
+  .bst-cp .bst-disco { top: 50%; bottom: auto; translate: -10px -50%; }
+  :is(.bst-pcard, .bst-cp):hover .bst-disco { opacity: 1; scale: 1; translate: 0 -50%; }
+  :is(.bst-pcard, .bst-cp):hover .bst-disco > svg { translate: 0 0; }
+}
+
+/* small card: 40×40 + two lines */
+.bst-cp { display: flex; align-items: flex-start; gap: 12px; color: #000; --text-color: #000; }
+.bst-cp-img { flex: none; width: 40px; height: 40px; }
+.bst-cp-txt { flex: 1 1 auto; min-width: 0; align-self: stretch; justify-content: flex-start; }
+
+/* caption fade-up */
+.bst-pcard-t { transition: opacity 1s ease .25s, translate 1s ease .25s; }
+.bst-pcard-l { transition: opacity 1s ease .5s, translate 1s ease .5s; }
+.is-escondida :is(.bst-pcard-t, .bst-pcard-l) { opacity: 0; translate: 0 20px; }

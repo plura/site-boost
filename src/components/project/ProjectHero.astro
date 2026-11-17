@@ -1,0 +1,35 @@
+---
+/**
+ * Project hero on lilac: the cover in a 16:9-or-taller box with the name over it, then a sticky card with the facts
+ * and title that the next section scrolls over. The veil and name fade in once the script adds .is-carregado.
+ */
+import { projectFacts, type Project } from '../../lib/content';
+import Section from '../sections/Section.astro';
+import ImageBox from '../ui/ImageBox.astro';
+import '../../styles/components/project-hero.css';
+
+interface Props {
+  /** Project entry. */
+  project: Project;
+}
+
+const { project } = Astro.props;
+const { name, title, cover } = project.data;
+---
+
+<Section flush class="pj-heroi-sec">
+  <div class="pj-heroi">
+    <div class="bst-row">
+      <div class="bst-col bst-col-12 pj-heroi-cel">
+        <div class="pj-heroi-caixa">
+          <ImageBox photo={cover} sizes="(min-width: 1440px) 1416px, 100vw" ratio={false} eager priority class="pj-heroi-img" />
+          <div class="pj-heroi-titulo"><h1>{name}</h1></div>
+        </div>
+        <div class="pj-heroi-desc">
+          <p class="pj-heroi-nome">{projectFacts(project)}</p>
+          <h2>{title}</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+</Section>

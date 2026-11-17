@@ -1,0 +1,32 @@
+---
+/** The other projects as 4:3 cards (revealed on entering the viewport) and the link back to the list. */
+import { useUi } from '../../i18n/ui';
+import { getProjects, type Project } from '../../lib/content';
+import { anchorHref } from '../../lib/nav';
+import Section from '../sections/Section.astro';
+import ProjectCard from '../ui/ProjectCard.astro';
+import TextLink from '../ui/TextLink.astro';
+import '../../styles/components/related-projects.css';
+
+interface Props {
+  /** The project on this page, left out of the list. */
+  current: Project;
+}
+
+const ui = useUi();
+const others = (await getProjects()).filter(p => p.id !== Astro.props.current.id);
+---
+
+<Section class="pj-rel-sec">
+  <div class="bst-row pj-rel">
+    <div class="bst-col bst-col-12"><h4>{ui.projects.heading}</h4></div>
+    {
+      others.map(project => (
+        <div class="bst-col bst-col-12 bst-col-md-4">
+          <ProjectCard project={project} ratio={4 / 3} sizes="(min-width: 1440px) 472px, (min-width: 1024px) 33vw, 100vw" when="view" />
+        </div>
+      ))
+    }
+    <div class="bst-col bst-col-12 pj-rel-todos"><TextLink label={ui.projects.viewAll} href={anchorHref('projects')} /></div>
+  </div>
+</Section>

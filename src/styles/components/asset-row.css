@@ -1,0 +1,4 @@
+/* ===================================================================== AssetRow */
+/* images never animate; 12 px row gap when stacked, also under the empty half */
+.bst-s-ar { row-gap: 12px; }
+.bst-s-ar-img { width: 100%; }

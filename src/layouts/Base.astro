@@ -1,10 +1,23 @@
 ---
 /**
- * Page shell shared by every route: head, fonts and the site chrome around the page content.
+ * Page shell shared by every route: head, global CSS and the site chrome around the page content.
+ * Global CSS is imported before any component so component rules win ties, as in the prototype's file order.
  */
 import type { ImageMetadata } from 'astro';
-import Seo from '../components/layout/Seo.astro';
 import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/type.css';
+import '../styles/grid.css';
+import '../styles/images.css';
+import Seo from '../components/layout/Seo.astro';
+import Header from '../components/layout/Header.astro';
+import Menu from '../components/layout/Menu.astro';
+import Search from '../components/layout/Search.astro';
+import Cursor from '../components/layout/Cursor.astro';
+import Footer from '../components/layout/Footer.astro';
+import Band from '../components/layout/Band.astro';
+import Curtain from '../components/layout/Curtain.astro';
 
 interface Props {
   /** Full document title. */
@@ -31,6 +44,15 @@ const { title, description, image, imageAlt } = Astro.props;
     <Seo title={title} description={description} image={image} imageAlt={imageAlt} />
   </head>
   <body>
-    <slot />
+    <div class="bst-wrap">
+      <Header />
+      <Menu />
+      <Search />
+      <main id="app"><slot /></main>
+      <Cursor />
+      <Footer />
+      <Band />
+    </div>
+    <Curtain />
   </body>
 </html>

@@ -1,0 +1,104 @@
+---
+/**
+ * Search overlay. Every possible hit (projects, then the home page sections) is rendered here at build time,
+ * hidden, with its words in data-words; the script only filters. With no query, or no hits, the featured
+ * projects show instead.
+ */
+import { useUi } from '../../i18n/ui';
+import { getPeople, getProjects, getSection, getSite, projectFacts, projectUrl } from '../../lib/content';
+import { getNav } from '../../lib/nav';
+import { searchWords } from '../../lib/search';
+import IconButton from '../ui/IconButton.astro';
+import ProjectCard from '../ui/ProjectCard.astro';
+import SmallCard from '../ui/SmallCard.astro';
+import '../../styles/components/search.css';
+
+const ui = useUi();
+const nav = await getNav();
+const site = await getSite();
+const projects = await getProjects();
+const featured = (await getProjects(true)).slice(0, 3);
+const people = await getPeople();
+const [studio, team, method, areas, contact] = await Promise.all([
+  getSection('studio'),
+  getSection('team'),
+  getSection('method'),
+  getSection('areas'),
+  getSection('contact')
+]);
+
+const projectHits = projects.map(project => ({
+  project,
+  words: searchWords(project.data.name, projectFacts(project), project.data.title, project.data.lead, project.body)
+}));
+const pageHits = [
+  {
+    ...nav.studio,
+    line: studio.data.headingLines.join(' '),
+    photo: studio.data.images[0],
+    words: searchWords(studio.data.title, studio.data.headingLines, studio.data.lead,
+      people.map(p => [p.data.name, p.data.role, p.body]), team.data.title, team.body)
+  },
+  {
+    ...nav.method,
+    line: method.data.headingLines.join(' '),
+    photo: method.data.image,
+    words: searchWords(method.data.title, method.data.headingLines, method.data.lead, method.body)
+  },
+  {
+    ...nav.areas,
+    line: areas.data.items.map(i => i.title).join(', '),
+    photo: studio.data.images[1],
+    words: searchWords(areas.data.title, areas.data.items.map(i => [i.title, i.text]))
+  },
+  {
+    ...nav.contact,
+    line: site.contact.email,
+    photo: contact.data.image,
+    words: searchWords(contact.data.title, site.contact.email, contact.data.lead, site.contact.phone, site.contact.address)
+  }
+];
+---
+
+<div class="bst-search bst-claro is-fechado" aria-hidden="true" inert>
+  <div class="bst-search-painel" data-lenis-prevent>
+    <div class="bst-search-cima">
+      <div class="bst-search-topo">
+        <form class="bst-search-form" role="search">
+          <input type="search" placeholder={ui.search.placeholder} aria-label={ui.search.placeholder} autocomplete="off" spellcheck="false" />
+          <button type="button" class="bst-search-limpar" hidden>{ui.search.clear}</button>
+        </form>
+        <IconButton icon="fechar" label={ui.aria.close} class="bst-search-fechar" data-close="search" />
+      </div>
+      <div class="bst-search-res" hidden>
+        {
+          projectHits.map(({ project, words }) => (
+            <div class="bst-search-hit" data-words={words} hidden>
+              <SmallCard href={projectUrl(project)} photo={project.data.cover} title={project.data.name} line={projectFacts(project)} class="bst-cp--projecto" />
+            </div>
+          ))
+        }
+        {
+          pageHits.map(hit => (
+            <div class="bst-search-hit" data-words={hit.words} hidden>
+              <SmallCard href={hit.href} photo={hit.photo} title={hit.label} line={hit.line} />
+            </div>
+          ))
+        }
+      </div>
+      <p class="bst-search-vazio" hidden>{ui.search.empty}</p>
+    </div>
+    <div class="bst-search-destaque">
+      <div class="bst-row"><div class="bst-col bst-col-12"><p class="b-1">{ui.search.featured}</p></div></div>
+      <div class="bst-row bst-search-cartoes">
+        {
+          featured.map(project => (
+            <div class="bst-col bst-col-12 bst-col-sm-4">
+              <ProjectCard project={project} ratio={16 / 9} sizes="(min-width: 768px) 30vw, 100vw" eager />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</div>
