@@ -47,8 +47,8 @@ astro.config.mjs        site URL, env schema
 public/fonts/           Mona Sans, Inter
 src/
   content.config.ts     collections and schemas
-  content/              <collection>/<entry>/pt.md + en.md (site/pt.yaml + en.yaml); a project folder also holds its photos
-  assets/photos/        photos not yet tied to a project page, one folder per project
+  content/              <collection>/<entry>/pt.md + en.md (site/pt.yaml + en.yaml); a project folder keeps its images in images/
+  assets/images/        images not yet tied to a project page, one folder per project
   i18n/                 ui.ts (interface strings per language), routes.ts (addresses, anchors)
   lib/                  content access, navigation anchors, search normalisation, vocabularies
   layouts/Base.astro    head and page shell

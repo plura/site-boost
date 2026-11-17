@@ -7,7 +7,7 @@ status: em-obra
 featured: true
 order: 1
 cover:
-  src: ./obra-vista-aerea.jpg
+  src: ./images/obra-vista-aerea.jpg
   alt: Vista aérea da obra da Casa em West Cliffs, com o mar ao fundo
 lead: >-
   O cliente aprecia arquitectura contemporânea e queria uma casa excepcional. O lugar já o era: um terreno amplo e verde, sobre a costa atlântica. Propusemos dividir a casa em volumes, cada um virado para uma vista sobre a costa de Peniche e as Berlengas, e erguê-los acima do terreno.

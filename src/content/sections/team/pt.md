@@ -2,17 +2,17 @@
 kind: team
 title: Equipa
 images:
-  - src: ../../../assets/photos/jungle-lofts/escada.jpg
+  - src: ../../../assets/images/jungle-lofts/escada.jpg
     alt: Escada de betão
-  - src: ../../../assets/photos/the-frame/varandas.jpg
+  - src: ../../../assets/images/the-frame/varandas.jpg
     alt: Varandas de betão com plantas
-  - src: ../../../assets/photos/alegro-sintra/corredor.jpg
+  - src: ../../../assets/images/alegro-sintra/corredor.jpg
     alt: Corredor branco e vermelho
-  - src: ../../../assets/photos/rsp91/sala-de-refeicoes.jpg
+  - src: ../../../assets/images/rsp91/sala-de-refeicoes.jpg
     alt: Sala de refeições
-  - src: ../../../assets/photos/ac60/escritorio.jpg
+  - src: ../../../assets/images/ac60/escritorio.jpg
     alt: Escritório com uma caixa amarela
-  - src: ../../../assets/photos/alegro-sintra/atrio.jpg
+  - src: ../../../assets/images/alegro-sintra/atrio.jpg
     alt: Átrio de um centro comercial
 ---
 
