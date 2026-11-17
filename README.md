@@ -15,9 +15,58 @@ npm run preview    # serve dist/ tal como vai ser publicado
 
 ## Editar o conteúdo
 
-Todo o texto está em `src/content/`, em ficheiros markdown com um cabeçalho (frontmatter) validado. Se um campo faltar ou estiver errado, `npm run dev` e `npm run build` mostram o erro e o ficheiro.
+Todo o texto está em `src/content/`, em ficheiros markdown: um cabeçalho entre `---` com os campos, seguido dos parágrafos. Os campos estão definidos em `src/content.config.ts`; se um faltar ou estiver errado, `npm run dev` e `npm run build` mostram o erro e o ficheiro.
 
-Os textos da interface (botões, rótulos, mensagens) estão em `src/i18n/ui.ts`.
+| Ficheiro | O que contém |
+|---|---|
+| `site.yaml` | nome, título e descrição da página inicial, e-mail, telefone, morada |
+| `projects/<slug>.md` | um projecto; o nome do ficheiro é o endereço (`/projectos/<slug>/`) |
+| `people/<nome>.md` | um sócio: nome, função, ligações; o texto é a biografia |
+| `sections/opening.md` | abertura: frase, lema, fotografias, ligações; o texto é o parágrafo de introdução |
+| `sections/studio.md` | estúdio: título, frase, introdução, duas fotografias |
+| `sections/team.md` | equipa: título, fotografias da faixa; o texto é o parágrafo |
+| `sections/method.md` | método: título, frase, introdução, fotografia; o texto são os parágrafos |
+| `sections/areas.md` | áreas de trabalho: título e lista |
+| `sections/contact.md` | contacto: título, texto, fotografia |
+
+**Projectos.** Campos: `name`, `title`, `typology` (`habitacao`, `turismo`, `escritorios`, `reabilitacao`, `cultura`), `location`, `status` (`em-projecto`, `em-licenciamento`, `em-obra`, `concluido`), `featured` (aparece na página inicial, no menu e na pesquisa), `order`, `cover`, `gallery`, `credits`, `lead` (o primeiro parágrafo, em letra grande) e, opcional, `description` (para motores de busca; sem ela usa-se o início do `lead`). Para acrescentar um projecto, copiar um ficheiro existente e mudar-lhe o nome.
+
+**Fotografias.** Ficam em `src/assets/photos/<projecto>/` e são referidas com o caminho relativo e um texto alternativo obrigatório:
+
+```yaml
+cover:
+  src: ../../assets/photos/casa-em-west-cliffs/obra-vista-aerea.jpg
+  alt: Vista aérea da obra da Casa em West Cliffs, com o mar ao fundo
+  credit: Nome do fotógrafo   # opcional
+```
+
+Basta guardar o original; o site gera as versões AVIF/WebP nos tamanhos necessários.
+
+**Ligações.** `href: null` mostra a ligação sublinhada a pontos e sem destino («por definir»).
+
+**Interface.** Os textos que não são conteúdo (botões, rótulos, mensagens, nomes das tipologias e dos estados) estão em `src/i18n/ui.ts`.
+
+### Fotografias do protótipo
+
+| Original | No site |
+|---|---|
+| `imgi_12_BOOST-WCD50_OBRA-12_COVER.jpg` | `casa-em-west-cliffs/obra-vista-aerea.jpg` |
+| `RAB10A-4.jpg` | `rua-alexandre-braga/edificio-entardecer.jpg` |
+| `imgi_21_BOOST-RSP91_23.jpg` | `rsp91/interior-laranja.jpg` |
+| `imgi_3_BOOST-RSP91_03.jpg` | `rsp91/fachada-azulejo.jpg` |
+| `imgi_31_BOOST-RSP91_33.jpg` | `rsp91/sala-de-refeicoes.jpg` |
+| `imgi_10_JungleLoftsARX_FN0729 (1).jpg` | `jungle-lofts/terracos.jpg` |
+| `imgi_23_JungleLoftsARX_FN1460.jpg` | `jungle-lofts/fachada-arcos.jpg` |
+| `imgi_14_JungleLoftsARX_FN0588.jpg` | `jungle-lofts/edificio-jardim.jpg` |
+| `imgi_21_JungleLoftsARX_FN1368.jpg` | `jungle-lofts/escada.jpg` |
+| `imgi_7_BOOST-PDP_20250729_ARX-THE-FRAME-011.jpg` | `the-frame/exterior.jpg` |
+| `imgi_25_BOOST-PDP_20250729_ARX-THE-FRAME-055.jpg` | `the-frame/varandas.jpg` |
+| `imgi_23_BOOST-PDP_20250729_ARX-THE-FRAME-057.jpg` | `the-frame/interior-madeira.jpg` |
+| `imgi_137_ALEGROSINTRA_011-1.jpg` | `alegro-sintra/estrutura.jpg` |
+| `imgi_30_ALEGROSINTRA_025.jpg` | `alegro-sintra/corredor.jpg` |
+| `imgi_9_ALEGROSINTRA_006.jpg` | `alegro-sintra/atrio.jpg` |
+| `imgi_6_BOOST-AC60_IMG_2179.jpg` | `ac60/escritorio.jpg` |
+| `imgi_3_BOOST-AAA23_001.jpg` | `aaa23/atrio-arcos.jpg` |
 
 ## Publicar
 

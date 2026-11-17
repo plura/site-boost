@@ -1,0 +1,23 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import { pageTitle } from '../../i18n/ui';
+import { getProjects, getSite, projectDescription, type Project } from '../../lib/content';
+
+export const getStaticPaths = (async () => {
+  const projects = await getProjects();
+  return projects.map(project => ({ params: { slug: project.id }, props: { project } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const site = await getSite();
+const { name, cover } = project.data;
+---
+
+<Base title={pageTitle(name, site.name)} description={projectDescription(project)} image={cover.src} imageAlt={cover.alt}>
+  <main id="app"></main>
+</Base>

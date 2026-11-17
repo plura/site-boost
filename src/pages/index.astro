@@ -1,10 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
+import { getSection, getSite } from '../lib/content';
+
+const site = await getSite();
+const opening = await getSection('opening');
+const [ogPhoto] = opening.data.images;
 ---
 
-<Base
-  title="BOOST – Arquitectura em Lisboa, do projecto à obra"
-  description="Estúdio de arquitectura em Lisboa, dirigido por João Dantas e João Bravo da Costa. Habitação, turismo, escritórios e reabilitação."
->
+<Base title={site.seo.title} description={site.seo.description} image={ogPhoto?.src} imageAlt={ogPhoto?.alt}>
   <main id="app"></main>
 </Base>
