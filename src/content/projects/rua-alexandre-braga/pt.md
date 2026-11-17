@@ -7,7 +7,7 @@ status: em-obra
 featured: true
 order: 2
 cover:
-  src: ../../assets/photos/rua-alexandre-braga/edificio-entardecer.jpg
+  src: ./edificio-entardecer.jpg
   alt: Imagem 3D do edifício da Rua Alexandre Braga ao entardecer
 lead: >-
   Quando o cliente procurou a BOOST, o licenciamento estava parado há três anos. Retomámos o processo, obtivemos a licença, concluímos o projecto e estamos a acompanhar a obra.

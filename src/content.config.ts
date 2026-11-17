@@ -6,6 +6,11 @@ import { STATUSES, TYPOLOGIES } from './lib/vocabulary';
 
 type Image = SchemaContext['image'];
 
+/* One folder per entry, one file per language: pt.md now, en.md beside it later (translated fields only, the rest
+   falls back to pt). The folder name is the entry's id and its URL slug; a project's photos sit in its folder. */
+const entries = (collection: string) =>
+  glob({ pattern: '*/pt.md', base: `./src/content/${collection}`, generateId: ({ entry }) => entry.split('/')[0]! });
+
 /* a photograph: alt text is required everywhere; credit is optional until the studio confirms them */
 const photo = (image: Image) =>
   z.object({
@@ -24,7 +29,7 @@ const link = z.object({
 const lines = z.array(z.string()).min(1);
 
 const site = defineCollection({
-  loader: glob({ pattern: 'site.yaml', base: './src/content' }),
+  loader: glob({ pattern: 'site/pt.yaml', base: './src/content', generateId: () => 'site' }),
   schema: z.object({
     name: z.string(),
     seo: z.object({ title: z.string(), description: z.string() }),
@@ -34,7 +39,7 @@ const site = defineCollection({
 
 /* body = paragraphs after the lead */
 const projects = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/projects' }),
+  loader: entries('projects'),
   schema: ({ image }) =>
     z.object({
       name: z.string(),
@@ -54,7 +59,7 @@ const projects = defineCollection({
 
 /* body = biography paragraphs */
 const people = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/people' }),
+  loader: entries('people'),
   schema: z.object({
     name: z.string(),
     role: z.string(),
@@ -63,9 +68,9 @@ const people = defineCollection({
   })
 });
 
-/* one file per home page section; `kind` picks the schema. body = paragraphs where the section has any */
+/* one folder per home page section; `kind` picks the schema. body = paragraphs where the section has any */
 const sections = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/sections' }),
+  loader: entries('sections'),
   schema: ({ image }) =>
     z.discriminatedUnion('kind', [
       z.object({

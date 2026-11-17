@@ -6,7 +6,7 @@ headingLines:
 lead: >-
   Cada projecto começa por cruzar o programa, o lugar, o orçamento e as regras urbanísticas. Seguem-se estudos de forma e de materiais. Comparamos as opções com o cliente. Decidimos em diálogo e registamos cada decisão.
 image:
-  src: ../../assets/photos/the-frame/interior-madeira.jpg
+  src: ../../../assets/photos/the-frame/interior-madeira.jpg
   alt: Interior revestido a madeira
 ---
 

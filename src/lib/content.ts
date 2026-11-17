@@ -11,11 +11,11 @@ export type Section<K extends SectionKind> = Omit<CollectionEntry<'sections'>, '
 /**
  * Site-wide settings (name, home SEO, contacts).
  * @returns The single site entry's data.
- * @throws When src/content/site.yaml is missing.
+ * @throws When src/content/site/pt.yaml is missing.
  */
 export async function getSite(): Promise<CollectionEntry<'site'>['data']> {
   const entry = await getEntry('site', 'site');
-  if (!entry) throw new Error('src/content/site.yaml is missing');
+  if (!entry) throw new Error('src/content/site/pt.yaml is missing');
   return entry.data;
 }
 
@@ -27,7 +27,7 @@ export async function getSite(): Promise<CollectionEntry<'site'>['data']> {
  */
 export async function getSection<K extends SectionKind>(kind: K): Promise<Section<K>> {
   const entry = await getEntry('sections', kind);
-  if (!entry || entry.data.kind !== kind) throw new Error(`src/content/sections/${kind}.md is missing or has the wrong kind`);
+  if (!entry || entry.data.kind !== kind) throw new Error(`src/content/sections/${kind}/pt.md is missing or has the wrong kind`);
   return entry as Section<K>;
 }
 

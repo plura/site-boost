@@ -15,27 +15,27 @@ npm run preview    # serve dist/ tal como vai ser publicado
 
 ## Editar o conteúdo
 
-Todo o texto está em `src/content/`, em ficheiros markdown: um cabeçalho entre `---` com os campos, seguido dos parágrafos. Os campos estão definidos em `src/content.config.ts`; se um faltar ou estiver errado, `npm run dev` e `npm run build` mostram o erro e o ficheiro.
+Todo o texto está em `src/content/`. Cada entrada é uma pasta com um ficheiro por língua: `pt.md` (no futuro, `en.md` ao lado, só com o que se traduz). O ficheiro tem um cabeçalho entre `---` com os campos, seguido dos parágrafos. Os campos estão definidos em `src/content.config.ts`; se um faltar ou estiver errado, `npm run dev` e `npm run build` mostram o erro e o ficheiro.
 
-| Ficheiro | O que contém |
+| Pasta | O que contém |
 |---|---|
-| `site.yaml` | nome, título e descrição da página inicial, e-mail, telefone, morada |
-| `projects/<slug>.md` | um projecto; o nome do ficheiro é o endereço (`/projectos/<slug>/`) |
-| `people/<nome>.md` | um sócio: nome, função, ligações; o texto é a biografia |
-| `sections/opening.md` | abertura: frase, lema, fotografias, ligações; o texto é o parágrafo de introdução |
-| `sections/studio.md` | estúdio: título, frase, introdução, duas fotografias |
-| `sections/team.md` | equipa: título, fotografias da faixa; o texto é o parágrafo |
-| `sections/method.md` | método: título, frase, introdução, fotografia; o texto são os parágrafos |
-| `sections/areas.md` | áreas de trabalho: título e lista |
-| `sections/contact.md` | contacto: título, texto, fotografia |
+| `site/` | nome, título e descrição da página inicial, e-mail, telefone, morada (`pt.yaml`) |
+| `projects/<slug>/` | um projecto e as suas fotografias; o nome da pasta é o endereço (`/projectos/<slug>/`) |
+| `people/<nome>/` | um sócio: nome, função, ligações; o texto é a biografia |
+| `sections/opening/` | abertura: frase, lema, fotografias, ligações; o texto é o parágrafo de introdução |
+| `sections/studio/` | estúdio: título, frase, introdução, duas fotografias |
+| `sections/team/` | equipa: título, fotografias da faixa; o texto é o parágrafo |
+| `sections/method/` | método: título, frase, introdução, fotografia; o texto são os parágrafos |
+| `sections/areas/` | áreas de trabalho: título e lista |
+| `sections/contact/` | contacto: título, texto, fotografia |
 
-**Projectos.** Campos: `name`, `title`, `typology` (`habitacao`, `turismo`, `escritorios`, `reabilitacao`, `cultura`), `location`, `status` (`em-projecto`, `em-licenciamento`, `em-obra`, `concluido`), `featured` (aparece na página inicial, no menu e na pesquisa), `order`, `cover`, `gallery`, `credits`, `lead` (o primeiro parágrafo, em letra grande) e, opcional, `description` (para motores de busca; sem ela usa-se o início do `lead`). Para acrescentar um projecto, copiar um ficheiro existente e mudar-lhe o nome.
+**Projectos.** Campos: `name`, `title`, `typology` (`habitacao`, `turismo`, `escritorios`, `reabilitacao`, `cultura`), `location`, `status` (`em-projecto`, `em-licenciamento`, `em-obra`, `concluido`), `featured` (aparece na página inicial, no menu e na pesquisa), `order`, `cover`, `gallery`, `credits`, `lead` (o primeiro parágrafo, em letra grande) e, opcional, `description` (para motores de busca; sem ela usa-se o início do `lead`). Para acrescentar um projecto, copiar uma pasta existente, mudar-lhe o nome e trocar as fotografias.
 
-**Fotografias.** Ficam em `src/assets/photos/<projecto>/` e são referidas com o caminho relativo e um texto alternativo obrigatório:
+**Fotografias.** As de um projecto ficam na pasta do projecto; as restantes (abertura, estúdio, equipa, método, contacto) em `src/assets/photos/<projecto>/`, até esse projecto ter página própria. São referidas com o caminho relativo ao ficheiro e um texto alternativo obrigatório:
 
 ```yaml
 cover:
-  src: ../../assets/photos/casa-em-west-cliffs/obra-vista-aerea.jpg
+  src: ./obra-vista-aerea.jpg
   alt: Vista aérea da obra da Casa em West Cliffs, com o mar ao fundo
   credit: Nome do fotógrafo   # opcional
 ```
@@ -48,10 +48,12 @@ Basta guardar o original; o site gera as versões AVIF/WebP nos tamanhos necess�
 
 ### Fotografias do protótipo
 
+Os caminhos sem pasta indicada são relativos a `src/assets/photos/`.
+
 | Original | No site |
 |---|---|
-| `imgi_12_BOOST-WCD50_OBRA-12_COVER.jpg` | `casa-em-west-cliffs/obra-vista-aerea.jpg` |
-| `RAB10A-4.jpg` | `rua-alexandre-braga/edificio-entardecer.jpg` |
+| `imgi_12_BOOST-WCD50_OBRA-12_COVER.jpg` | `src/content/projects/casa-em-west-cliffs/obra-vista-aerea.jpg` |
+| `RAB10A-4.jpg` | `src/content/projects/rua-alexandre-braga/edificio-entardecer.jpg` |
 | `imgi_21_BOOST-RSP91_23.jpg` | `rsp91/interior-laranja.jpg` |
 | `imgi_3_BOOST-RSP91_03.jpg` | `rsp91/fachada-azulejo.jpg` |
 | `imgi_31_BOOST-RSP91_33.jpg` | `rsp91/sala-de-refeicoes.jpg` |

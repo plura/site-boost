@@ -16,6 +16,7 @@ The port must be faithful. Do not change the design without asking.
 
 - Static output only. No UI framework unless truly needed. No SPA router: real pages, small component scripts.
 - Content lives in content collections (markdown + zod schemas in `src/content.config.ts`), never hard-coded in components.
+- One folder per entry, one file per language: `pt.md` now; `en.md` later holds only translated fields and falls back to `pt` for the rest. The folder name is the id and the URL slug.
 - Interface strings live in `src/i18n/ui.ts` only, ready for an English version.
 - Images go through `astro:assets` (AVIF/WebP, responsive sizes, lazy loading). Every image has alt text.
 - Fonts are self-hosted in `public/fonts/`. Lenis comes from npm.
@@ -44,8 +45,8 @@ astro.config.mjs        site URL, env schema
 public/fonts/           Mona Sans, Inter
 src/
   content.config.ts     collections and schemas
-  content/              site.yaml, projects/, people/, sections/
-  assets/photos/        original photos, one folder per project
+  content/              <collection>/<entry>/pt.md (site/pt.yaml); a project folder also holds its photos
+  assets/photos/        photos not yet tied to a project page, one folder per project
   i18n/ui.ts            interface strings
   lib/                  content access, navigation anchors, search normalisation, vocabularies
   layouts/Base.astro    head and page shell
