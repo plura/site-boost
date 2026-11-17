@@ -23,7 +23,6 @@ const pt = {
     view: 'Ver projecto',
     viewAll: 'Ver projectos'
   },
-  provisional: 'Provisório — confirmar',
   pendingLink: 'Destino por definir',
   notFound: 'Página não encontrada',
   typology: {
@@ -64,7 +63,6 @@ const en: UiStrings = {
     view: 'View project',
     viewAll: 'View projects'
   },
-  provisional: 'Provisional — to confirm',
   pendingLink: 'Destination to be defined',
   notFound: 'Page not found',
   typology: {

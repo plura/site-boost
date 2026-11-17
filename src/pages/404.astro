@@ -1,8 +1,7 @@
 ---
-/* Unknown addresses go to the home page, as the prototype's router did. Always noindex. */
+/* Unknown addresses go to the home page in their language, as the prototype's router sent them home. Always noindex. */
 import { useUi } from '../i18n/ui';
-
-const ui = useUi();
+import { homeUrl } from '../i18n/routes';
 ---
 
 <!doctype html>
@@ -10,10 +9,15 @@ const ui = useUi();
   <head>
     <meta charset="utf-8" />
     <meta name="robots" content="noindex" />
-    <meta http-equiv="refresh" content="0; url=/" />
-    <title>{ui.notFound}</title>
+    <title>{useUi('pt').notFound}</title>
+    <script is:inline>
+      location.replace(location.pathname.startsWith('/en/') ? '/en/' : '/');
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=/" /></noscript>
   </head>
   <body>
-    <p><a href="/">{ui.notFound}</a></p>
+    <p>
+      <a href={homeUrl('pt')}>{useUi('pt').notFound}</a> · <a href={homeUrl('en')} lang="en-GB">{useUi('en').notFound}</a>
+    </p>
   </body>
 </html>

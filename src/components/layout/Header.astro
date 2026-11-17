@@ -52,6 +52,8 @@ const anchorMap = Object.fromEntries(
 </header>
 
 <script>
+  import { onLayout, onScroll, whenActive } from '../../scripts/core';
+
   /* The language pill keeps the visitor on the same section: /#estudio becomes /en/#studio. It runs before the
      page-transition click handler (that one listens on the document), so the curtain leaves for the mapped address. */
   const languagePill = document.querySelector<HTMLAnchorElement>('.bst-lingua');
@@ -62,12 +64,8 @@ const anchorMap = Object.fromEntries(
     url.hash = target ?? '';
     languagePill.href = url.href;
   });
-</script>
 
-<script>
   /* The header takes --fg/--bg from the section under its 36 px line. */
-  import { onLayout, onScroll, whenActive } from '../../scripts/core';
-
   const header = document.querySelector<HTMLElement>('.bst-header');
   let fg = '';
   let bg = '';
