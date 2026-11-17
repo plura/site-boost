@@ -22,6 +22,13 @@ The port must be faithful. Do not change the design without asking.
 - CSS is the prototype's, split per component, keeping its class names (`bst-`, `hm-`, `pj-`, `v2-`) so rules can be compared with the reference.
 - `ROBOTS_NOINDEX` (default true) controls `<meta name="robots" content="noindex">`; `SITE_URL` sets canonical and OG URLs.
 
+## Client scripts
+
+- `scripts/core.ts` is the shared runtime (Lenis and the frame loop, scroll/layout subscribers, overlays). Component scripts import from it; never start a second Lenis or rAF loop.
+- Pages change with real navigations. `scripts/transitions.ts` plays the curtain (or the showcase "flight"), stores how the next page is reached in sessionStorage, and the inline head script in `Base.astro` starts that page covered.
+- Speculation rules prerender internal links. Anything timed (reveals, slideshows, delays) must start inside `whenActive()`, not at module load.
+- Elements that wait for a script have a `html:not(.js)` fallback so the page reads without scripts.
+
 ## Conventions
 
 - Commit as the repo's local git identity, short messages in English. No Co-Authored-By lines or any AI attribution.

@@ -88,3 +88,15 @@ Variáveis de ambiente (Settings → Variables and Secrets):
 | `ROBOTS_NOINDEX` | `true` enquanto o site não deve aparecer nos motores de busca; `false` para o abrir |
 
 Cada envio para `main` publica o site; os outros ramos ficam com um endereço de pré-visualização próprio.
+
+## Rever o texto
+
+Os textos ainda por confirmar e as ligações sem destino aparecem sublinhados a pontos. Para ver o site sem essas marcas, acrescentar `?marcas=0` ao endereço.
+
+## Antes de abrir o site ao público
+
+- Definir `SITE_URL` com o domínio definitivo e `ROBOTS_NOINDEX=false`.
+- Créditos das fotografias: os campos existem (`credit` em cada fotografia, `credits` em cada projecto), mas ainda não estão preenchidos nem aparecem no site.
+- Destino da ligação «Ver percurso» (João Bravo da Costa).
+- Morada nova em `src/content/site.yaml`.
+- Ícone do site (favicon): ainda não existe.
