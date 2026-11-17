@@ -1,6 +1,6 @@
 # BOOST site
 
-Website of BOOST, an architecture studio in Lisbon. European Portuguese (pt-PT). Astro, static output, deployed to Cloudflare Pages. It starts as the temporary site and will grow into the definitive one: build for the long term.
+Website of BOOST, an architecture studio in Lisbon. European Portuguese (pt-PT). Astro, static output, deployed as a Cloudflare Worker with static assets (`wrangler.jsonc`). It starts as the temporary site and will grow into the definitive one: build for the long term.
 
 ## Source of truth for the design
 

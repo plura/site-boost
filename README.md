@@ -74,24 +74,33 @@ Os caminhos sem pasta indicada são relativos a `src/assets/photos/`.
 
 ## Publicar
 
-O site é publicado no Cloudflare Pages a partir deste repositório.
+O site é publicado como Worker do Cloudflare (só ficheiros estáticos, plano gratuito), construído a partir deste repositório. A configuração está em `wrangler.jsonc`.
 
-Configuração do projecto no Cloudflare Pages (Workers & Pages → Create → Pages → Connect to Git):
+Criar o Worker (Workers & Pages → Create → Import a repository → este repositório):
 
 | Campo | Valor |
 |---|---|
-| Framework preset | Astro |
+| Project name | `site-boost` |
 | Build command | `npm run build` |
-| Build output directory | `dist` |
+| Deploy command | `npx wrangler deploy` |
 
-Variáveis de ambiente (Settings → Variables and Secrets):
+Variáveis de construção (Settings → Build → Variables and secrets):
 
 | Variável | Valor |
 |---|---|
-| `SITE_URL` | endereço público do site, por exemplo `https://booststudio.pt` (sem ele usa o endereço `*.pages.dev`) |
+| `SITE_URL` | endereço público: o `https://site-boost.<subdomínio>.workers.dev` até haver domínio, depois `https://booststudio.pt` |
 | `ROBOTS_NOINDEX` | `true` enquanto o site não deve aparecer nos motores de busca; `false` para o abrir |
+| `NODE_VERSION` | `24`, se a construção não ler o `.nvmrc` |
 
-Cada envio para `main` publica o site; os outros ramos ficam com um endereço de pré-visualização próprio.
+Cada envio para `main` publica o site. Mudar uma variável só tem efeito na construção seguinte.
+
+### Ligar o domínio
+
+1. Add a domain → o domínio, plano Free. O Cloudflare importa os registos DNS actuais.
+2. Antes de continuar, confirmar que estão lá os registos do e-mail (`MX`, `SPF`/`TXT`, `DKIM`, `mail`, `autodiscover`): o e-mail continua no alojamento actual e deixa de funcionar se faltarem.
+3. No registo do domínio (onde foi comprado), trocar os servidores de nomes pelos dois que o Cloudflare indicar.
+4. Com o domínio activo: Worker → Settings → Domains & Routes → Add → Custom domain, com o domínio e o `www`.
+5. Mudar `SITE_URL` para o domínio e voltar a construir.
 
 ## Rever o texto
 
@@ -102,5 +111,5 @@ Os textos ainda por confirmar e as ligações sem destino aparecem sublinhados a
 - Definir `SITE_URL` com o domínio definitivo e `ROBOTS_NOINDEX=false`.
 - Créditos das fotografias: os campos existem (`credit` em cada fotografia, `credits` em cada projecto), mas ainda não estão preenchidos nem aparecem no site.
 - Destino da ligação «Ver percurso» (João Bravo da Costa).
-- Morada nova em `src/content/site.yaml`.
+- Morada nova em `src/content/site/pt.yaml`.
 - Ícone do site (favicon): ainda não existe.

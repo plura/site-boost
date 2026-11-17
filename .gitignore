@@ -15,3 +15,6 @@ Thumbs.db
 
 # client prototype, reference only
 .reference/
+
+# Cloudflare local state
+.wrangler/

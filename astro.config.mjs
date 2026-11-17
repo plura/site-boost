@@ -3,9 +3,9 @@ import { defineConfig, envField } from 'astro/config';
 import { satteri } from '@astrojs/markdown-satteri';
 import { loadEnv } from 'vite';
 
-// The config can't read astro:env, so SITE_URL is loaded here. CF_PAGES_URL is set by Cloudflare Pages builds.
+// The config can't read astro:env, so SITE_URL is loaded here (a Cloudflare build variable in production).
 const env = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), '');
-const site = env.SITE_URL || process.env.CF_PAGES_URL || 'http://localhost:4321';
+const site = env.SITE_URL || 'http://localhost:4321';
 
 export default defineConfig({
   site,
