@@ -19,7 +19,7 @@ Todo o texto está em `src/content/`. Cada entrada é uma pasta com um ficheiro 
 
 | Pasta | O que contém |
 |---|---|
-| `site/` | nome, título e descrição da página inicial, e-mail, telefone, morada (`pt.yaml`) |
+| `site/` | nome, título e descrição da página inicial, e-mail, telefone, morada e ligação para o mapa (`mapUrl`, opcional) (`pt.yaml`) |
 | `projects/<slug>/` | um projecto e as suas imagens (em `images/`); o nome da pasta é o endereço (`/projectos/<slug>/`) |
 | `people/<nome>/` | um sócio: nome, função, ligações; o texto é a biografia |
 | `sections/opening/` | abertura: frase, lema, fotografias, ligações; o texto é o parágrafo de introdução |
@@ -111,5 +111,4 @@ Os textos ainda por confirmar e as ligações sem destino aparecem sublinhados a
 - Definir `SITE_URL` com o domínio definitivo e `ROBOTS_NOINDEX=false`.
 - Créditos das fotografias: os campos existem (`credit` em cada fotografia, `credits` em cada projecto), mas ainda não estão preenchidos nem aparecem no site.
 - Destino da ligação «Ver percurso» (João Bravo da Costa).
-- Morada nova em `src/content/site/pt.yaml`.
 - Ícone do site (favicon): ainda não existe.

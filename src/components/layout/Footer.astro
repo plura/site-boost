@@ -32,7 +32,13 @@ const links = [nav.projects, nav.studio, nav.method, nav.areas, nav.contact];
       <a class="cta-small" href={`tel:${contact.phone.replace(/\s+/g, '')}`}>{contact.phone}</a>
     </div>
     <div class="bst-col bst-col-12 bst-col-md-6 bst-footer-copy">
-      <p class="cta-small">{contact.address}</p>
+      {
+        contact.mapUrl ? (
+          <a class="cta-small" href={contact.mapUrl} target="_blank" rel="noopener noreferrer">{contact.address}</a>
+        ) : (
+          <p class="cta-small">{contact.address}</p>
+        )
+      }
     </div>
   </div>
 </footer>

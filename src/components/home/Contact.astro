@@ -1,5 +1,5 @@
 ---
-/** Contact: the lime card with the e-mail, phone and address. */
+/** Contact: the lime card with the e-mail, phone and address (a link to the map when the site has one). */
 import { langOf } from '../../i18n/ui';
 import { getSection, getSite } from '../../lib/content';
 import { ANCHORS } from '../../i18n/routes';
@@ -16,6 +16,12 @@ const { contact } = await getSite(lang);
   <Fragment slot="cta">
     <TextLink label={contact.email} href={`mailto:${contact.email}`} />
     <TextLink label={contact.phone} href={`tel:${contact.phone.replace(/\s+/g, '')}`} />
-    <p class="cta-large v2-morada">{contact.address}</p>
+    {
+      contact.mapUrl ? (
+        <TextLink label={contact.address} href={contact.mapUrl} class="v2-morada" />
+      ) : (
+        <p class="cta-large v2-morada">{contact.address}</p>
+      )
+    }
   </Fragment>
 </GradientCard>

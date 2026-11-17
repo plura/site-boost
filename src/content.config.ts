@@ -34,7 +34,8 @@ const site = defineCollection({
   schema: z.object({
     name: z.string(),
     seo: z.object({ title: z.string(), description: z.string() }),
-    contact: z.object({ email: z.email(), phone: z.string(), address: z.string() })
+    /* mapUrl: the address links to it (contact card and footer) */
+    contact: z.object({ email: z.email(), phone: z.string(), address: z.string(), mapUrl: z.url().optional() })
   })
 });
 
