@@ -33,6 +33,7 @@ The port must be faithful. Do not change the design without asking.
 
 ## Conventions
 
+- Before changing anything, `git fetch` and check `git status -sb`: the client may have committed content edits on GitHub. If behind, `git pull --ff-only` first; never work on a stale copy.
 - Commit as the repo's local git identity, short messages in English. No Co-Authored-By lines or any AI attribution.
 - No emojis in files.
 - README is in Portuguese (how to run, edit content, deploy); keep it current.
