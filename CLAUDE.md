@@ -1,0 +1,47 @@
+# BOOST site
+
+Website of BOOST, an architecture studio in Lisbon. European Portuguese (pt-PT). Astro, static output, deployed to Cloudflare Pages. It starts as the temporary site and will grow into the definitive one: build for the long term.
+
+## Source of truth for the design
+
+`.reference/` is a clone of the client's prototype (github.com/onenotzero/website). Reference only: never modify, commit or push it (it is gitignored).
+
+- Design and behaviour: `.reference/dist` (plain HTML/CSS/JS, hash routes).
+- Text: `.reference/_trabalho/site-v2/conteudo/texto-site-temporario.md`. Photos: `.../conteudo/imagens.md`.
+- Ignore `importar.py`, `empacotar.py`, the `.cmd` files and the Google Doc workflow.
+
+The port must be faithful. Do not change the design without asking.
+
+## Rules
+
+- Static output only. No UI framework unless truly needed. No SPA router: real pages, small component scripts.
+- Content lives in content collections (markdown + zod schemas in `src/content.config.ts`), never hard-coded in components.
+- Interface strings live in `src/i18n/ui.ts` only, ready for an English version.
+- Images go through `astro:assets` (AVIF/WebP, responsive sizes, lazy loading). Every image has alt text.
+- Fonts are self-hosted in `public/fonts/`. Lenis comes from npm.
+- CSS is the prototype's, split per component, keeping its class names (`bst-`, `hm-`, `pj-`, `v2-`) so rules can be compared with the reference.
+- `ROBOTS_NOINDEX` (default true) controls `<meta name="robots" content="noindex">`; `SITE_URL` sets canonical and OG URLs.
+
+## Conventions
+
+- Commit as the repo's local git identity, short messages in English. No Co-Authored-By lines or any AI attribution.
+- No emojis in files.
+- README is in Portuguese (how to run, edit content, deploy); keep it current.
+- Run `npm run build` (type check + build) with no errors before pushing.
+
+## Structure
+
+```
+astro.config.mjs        site URL, env schema
+public/fonts/           Mona Sans, Inter
+src/
+  content.config.ts     collections and schemas
+  content/              site.yaml, projects/, people/, sections/
+  assets/photos/        original photos, one folder per project
+  i18n/ui.ts            interface strings
+  layouts/Base.astro    head and page shell
+  components/           layout/, ui/, sections/, home/, project/
+  scripts/              shared client scripts (scroll, theme, transitions, reveal)
+  styles/               global CSS (tokens, fonts, reset, type, grid) and components/
+  pages/                index.astro, projectos/[slug].astro, 404.astro
+```

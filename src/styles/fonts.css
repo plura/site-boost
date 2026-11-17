@@ -1,0 +1,28 @@
+/* Self-hosted fonts, copied unchanged from the prototype. Mona Sans: display (900, two widths); Inter: text (variable). */
+@font-face {
+  font-family: 'Mona Sans';
+  font-style: normal;
+  font-weight: 900;
+  font-stretch: normal;
+  font-display: swap;
+  src: url('/fonts/MonaSans-900-normal.ttf') format('truetype');
+}
+@font-face {
+  font-family: 'Mona Sans';
+  font-style: normal;
+  font-weight: 900;
+  font-stretch: semi-expanded;
+  font-display: swap;
+  src: url('/fonts/MonaSans-900-semi-expanded.ttf') format('truetype');
+}
+/* the overrides match Inter's metrics to the design's line boxes */
+@font-face {
+  font-family: 'InterVariable';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/InterVariable-subset.woff2') format('woff2');
+  ascent-override: 111%;
+  descent-override: 36%;
+  line-gap-override: 0%;
+}
