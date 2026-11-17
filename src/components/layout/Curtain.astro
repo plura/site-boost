@@ -3,4 +3,8 @@
 import '../../styles/components/curtain.css';
 ---
 
-<div class="bst-curtain" aria-hidden="true"><div style="background: var(--g2)"></div></div>
+<div class="bst-curtain" aria-hidden="true"><div style="background: var(--curtain, var(--g2))"></div></div>
+
+<script>
+  import '../../scripts/transitions';
+</script>

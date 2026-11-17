@@ -23,3 +23,32 @@ const pills = [nav.projects, nav.studio, nav.contact];
     </div>
   </div>
 </header>
+
+<script>
+  /* The header takes --fg/--bg from the section under its 36 px line. */
+  import { onLayout, onScroll, whenActive } from '../../scripts/core';
+
+  const header = document.querySelector<HTMLElement>('.bst-header');
+  let fg = '';
+  let bg = '';
+  function sample(): void {
+    if (!header) return;
+    let target: Element | null = null;
+    for (const block of document.querySelectorAll('#app [data-theme]')) {
+      const r = block.getBoundingClientRect();
+      if (r.top <= 36 && r.bottom > 36) target = block;
+    }
+    if (!target) return;
+    const cs = getComputedStyle(target);
+    const f = cs.getPropertyValue('--fg').trim();
+    const b = cs.getPropertyValue('--bg').trim();
+    if (!f || !b || (f === fg && b === bg)) return;
+    fg = f;
+    bg = b;
+    header.style.setProperty('--fg', f);
+    header.style.setProperty('--bg', b);
+  }
+  onScroll(sample);
+  onLayout(sample);
+  whenActive(sample);
+</script>

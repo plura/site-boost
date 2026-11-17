@@ -102,3 +102,89 @@ const pageHits = [
     </div>
   </div>
 </div>
+
+<script>
+  /* Every query word must start a word of the entry (accent- and case-insensitive); at most 15 hits, in index order.
+     Featured projects show when the query is empty or finds nothing, replaying their reveal each time. */
+  import { registerOverlay, withoutTransition } from '../../scripts/core';
+  import { reveal } from '../../scripts/reveal';
+  import { wordsOf } from '../../lib/search';
+
+  const root = document.querySelector<HTMLElement>('.bst-search');
+  const panel = root?.querySelector<HTMLElement>('.bst-search-painel');
+  const input = root?.querySelector<HTMLInputElement>('input[type="search"]');
+  const clear = root?.querySelector<HTMLButtonElement>('.bst-search-limpar');
+  const list = root?.querySelector<HTMLElement>('.bst-search-res');
+  const empty = root?.querySelector<HTMLElement>('.bst-search-vazio');
+  const featured = root?.querySelector<HTMLElement>('.bst-search-destaque');
+
+  if (root && panel && input && clear && list && empty && featured) {
+    const hits = [...list.querySelectorAll<HTMLElement>('.bst-search-hit')].map(el => ({ el, words: (el.dataset.words ?? '').split(' ') }));
+    const playReveals = (scope: HTMLElement): (() => void)[] =>
+      [...scope.querySelectorAll<HTMLElement>('[data-reveal]')].map(box => reveal(box, 'mount'));
+    let open = false;
+    let featuredOn = false;
+    let hitCancels: (() => void)[] = [];
+    let featuredCancels: (() => void)[] = [];
+
+    const showFeatured = (): void => {
+      if (featuredOn) return;
+      featuredOn = true;
+      featured.hidden = false;
+      featuredCancels = playReveals(featured);
+    };
+    const hideFeatured = (): void => {
+      if (!featuredOn) return;
+      featuredOn = false;
+      featuredCancels.forEach(cancel => cancel());
+      featured.hidden = true;
+    };
+
+    function update(query: string): void {
+      clear!.hidden = !query;
+      hitCancels.forEach(cancel => cancel());
+      hitCancels = [];
+      hits.forEach(h => { h.el.hidden = true; });
+      const words = wordsOf(query);
+      const found = words.length ? hits.filter(h => words.every(w => h.words.some(v => v.startsWith(w)))).slice(0, 15) : [];
+      list!.hidden = !found.length;
+      empty!.hidden = !words.length || found.length > 0;
+      if (!found.length) return showFeatured();
+      hideFeatured();
+      found.forEach(h => {
+        h.el.hidden = false;
+        hitCancels.push(...playReveals(h.el));
+      });
+    }
+
+    const show = (): void => {
+      if (open) return;
+      open = true;
+      input.value = '';
+      hideFeatured();
+      update('');
+      panel.scrollTop = 0;
+      root.classList.remove('is-fechado');
+      root.removeAttribute('aria-hidden');
+      root.inert = false;
+    };
+    const hide = (immediate = false): void => {
+      if (!open) return;
+      open = false;
+      if (immediate) withoutTransition(root);
+      root.classList.add('is-fechado');
+      root.setAttribute('aria-hidden', 'true');
+      if (document.activeElement instanceof HTMLElement && root.contains(document.activeElement)) document.activeElement.blur();
+      root.inert = true;
+    };
+
+    featured.hidden = true;
+    document.querySelectorAll('[data-open="search"]').forEach(b => b.addEventListener('click', show));
+    root.querySelector('[data-close="search"]')?.addEventListener('click', () => hide());
+    input.addEventListener('input', () => update(input.value));
+    clear.addEventListener('click', () => { input.value = ''; input.focus(); update(''); });
+    root.querySelector('form')?.addEventListener('submit', e => e.preventDefault());
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && open) hide(); });
+    registerOverlay(hide);
+  }
+</script>

@@ -6,3 +6,67 @@ import '../../styles/components/cursor.css';
 <div class="bst-cursor" aria-hidden="true">
   <div class="bst-cursor-disco"><span class="bst-cursor-rotulo cta-small"></span></div>
 </div>
+
+<script>
+  /* Over a [data-cursor] host the pointer becomes the disc, which eases towards it (2/15 per frame) and shows the
+     host's label; it pops briefly when it appears or the label changes. Pointer devices only. */
+  import { noHover, onFrame } from '../../scripts/core';
+
+  const el = document.querySelector<HTMLElement>('.bst-cursor');
+  const labelEl = el?.querySelector<HTMLElement>('.bst-cursor-rotulo');
+  if (el && labelEl) {
+    let x = 0, y = 0, tx = -200, ty = -200;
+    let host: HTMLElement | null = null;
+    let label: string | null = null;
+    let visible = false;
+    let stopLoop: (() => void) | null = null;
+    let tEnd = 0, tIntro = 0;
+
+    const place = (): void => { el.style.translate = `${x}px ${y}px`; };
+    const step = (): void => { x += (tx - x) * 2 / 15; y += (ty - y) * 2 / 15; place(); };
+    const intro = (): void => {
+      el.classList.add('is-intro');
+      clearTimeout(tIntro);
+      tIntro = window.setTimeout(() => el.classList.remove('is-intro'), 100);
+    };
+    function show(target: HTMLElement, text: string): void {
+      const hidden = !visible && !stopLoop;
+      clearTimeout(tEnd);
+      if (host !== target) {
+        host = target;
+        el!.style.setProperty('--fg', getComputedStyle(target).getPropertyValue('--fg').trim() || '#000');
+      }
+      if (hidden) { x = tx; y = ty; place(); }
+      if (!visible || label !== text) { label = text; labelEl!.textContent = text; intro(); }
+      visible = true;
+      el!.classList.add('is-visivel');
+      document.body.style.cursor = 'none';
+      if (!stopLoop) stopLoop = onFrame(step);
+    }
+    function hide(): void {
+      visible = false;
+      label = null;
+      host = null;
+      el!.classList.remove('is-visivel', 'is-intro');
+      if (document.body.style.cursor === 'none') document.body.style.cursor = 'auto';
+      clearTimeout(tEnd);
+      tEnd = window.setTimeout(() => { if (!visible && stopLoop) { stopLoop(); stopLoop = null; } }, 500);
+    }
+
+    document.addEventListener('pointermove', e => { if (e.pointerType !== 'touch') { tx = e.clientX; ty = e.clientY; } }, { passive: true });
+    document.querySelectorAll<HTMLElement>('[data-cursor]').forEach(target => {
+      const text = target.dataset.cursor ?? '';
+      let inside = false;
+      const update = (e: PointerEvent): void => {
+        if (noHover() || e.pointerType === 'touch') return;
+        tx = e.clientX;
+        ty = e.clientY;
+        show(target, text);
+      };
+      if (!noHover()) target.style.cursor = 'none';
+      target.addEventListener('pointerenter', e => { inside = true; update(e); });
+      target.addEventListener('pointermove', e => { if (inside) update(e); });
+      target.addEventListener('pointerleave', () => { inside = false; if (host === target) hide(); });
+    });
+  }
+</script>

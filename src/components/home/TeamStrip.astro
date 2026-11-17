@@ -38,3 +38,57 @@ const sizes = '(min-width: 769px) 25vw, 50vw';
     ))
   }
 </div>
+
+<script>
+  /* On entering the viewport the four slots fill one every 200 ms, then a random slot takes a photo not on show
+     every 2 s; the outgoing photo fades and shrinks under the incoming one. */
+  import { nextPaint } from '../../scripts/core';
+
+  const strip = document.querySelector<HTMLElement>('.hm-equipa-faixa');
+  const area = strip?.querySelector<HTMLElement>('.hm-equipa-area');
+  if (strip && area) {
+    const slots = [...area.querySelectorAll<HTMLElement>('.hm-equipa-caixa')];
+    const pool = [...strip.querySelectorAll<HTMLTemplateElement>('template.hm-equipa-pool')];
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j]!, pool[i]!];
+    }
+    const shown: (HTMLTemplateElement | null)[] = [null, null, null, null];
+
+    const put = (i: number, tpl: HTMLTemplateElement): void => {
+      const slot = slots[i]!;
+      slot.querySelectorAll('.hm-equipa-foto:not(.is-saindo)').forEach(old => old.classList.add('is-saindo'));
+      const photo = document.createElement('div');
+      photo.className = 'hm-equipa-foto';
+      photo.append(tpl.content.cloneNode(true));
+      slot.append(photo);
+      shown[i] = tpl;
+      const img = photo.querySelector('img');
+      const appear = (): void => nextPaint(() => photo.classList.add('is-visivel'));
+      if (!img || (img.complete && img.naturalWidth)) appear();
+      else {
+        img.addEventListener('load', appear, { once: true });
+        img.addEventListener('error', appear, { once: true });
+      }
+    };
+    const tick = (): void => {
+      area.querySelectorAll('.hm-equipa-foto.is-saindo').forEach(el => el.remove());
+      const free = pool.filter(tpl => !shown.includes(tpl));
+      if (!free.length) return;
+      put(Math.floor(Math.random() * slots.length), free[Math.floor(Math.random() * free.length)]!);
+    };
+
+    let filled = 0;
+    const io = new IntersectionObserver(entries => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      io.disconnect();
+      const fill = window.setInterval(() => {
+        put(filled, pool[filled]!);
+        if (++filled < slots.length) return;
+        clearInterval(fill);
+        setInterval(tick, 2000);
+      }, 200);
+    });
+    io.observe(area);
+  }
+</script>

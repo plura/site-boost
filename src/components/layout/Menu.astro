@@ -46,3 +46,49 @@ const projects = await getProjects(true);
     <a class="bst-menu-lig bst-menu-email" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
   </div>
 </div>
+
+<script>
+  /* Opens from the header button; closes on ×, Escape, a click beside the panel, or navigation.
+     Up to 768 px the card strip first slides in on tap; tapping the panel slice brings the panel back. */
+  import { maxWidth, registerOverlay, withoutTransition } from '../../scripts/core';
+
+  const root = document.querySelector<HTMLElement>('.bst-menu');
+  const strip = root?.querySelector<HTMLElement>('.bst-menu-faixa');
+  const panel = root?.querySelector<HTMLElement>('.bst-menu-painel');
+  if (root && strip && panel) {
+    let open = false;
+    const show = (): void => {
+      if (open) return;
+      open = true;
+      root.classList.remove('is-fechado', 'is-sub');
+      root.removeAttribute('aria-hidden');
+      root.inert = false;
+    };
+    const hide = (immediate = false): void => {
+      if (!open) return;
+      open = false;
+      if (immediate) withoutTransition(root);
+      root.classList.add('is-fechado');
+      root.classList.remove('is-sub');
+      root.setAttribute('aria-hidden', 'true');
+      root.inert = true;
+    };
+    document.querySelectorAll('[data-open="menu"]').forEach(b => b.addEventListener('click', show));
+    root.querySelector('[data-close="menu"]')?.addEventListener('click', () => hide());
+    root.addEventListener('click', e => { if (e.target === root) hide(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && open) hide(); });
+    strip.addEventListener('click', e => {
+      if (!maxWidth(768) || root.classList.contains('is-sub')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      root.classList.add('is-sub');
+    }, true);
+    panel.addEventListener('click', e => {
+      if (!root.classList.contains('is-sub') || strip.contains(e.target as Node)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      root.classList.remove('is-sub');
+    }, true);
+    registerOverlay(hide);
+  }
+</script>

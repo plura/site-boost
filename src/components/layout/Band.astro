@@ -4,3 +4,46 @@ import '../../styles/components/band.css';
 ---
 
 <div class="bst-band" aria-hidden="true"><div></div></div>
+
+<script>
+  /* The band's gradient changes each time it comes into view. With Lenis, scrolling into it springs back to the
+     page end once the scroll slows (< 5 px/frame, > 10 px in); more than a screen in returns locked. */
+  import { lenis, onScroll, type ScrollInfo } from '../../scripts/core';
+
+  const band = document.querySelector<HTMLElement>('.bst-band');
+  const fill = band?.firstElementChild as HTMLElement | null;
+  if (band && fill) {
+    let index = Math.floor(Math.random() * 3);
+    let inside = false;
+    let returning = false;
+    fill.style.background = `var(--g${index + 1})`;
+    new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting && !inside) {
+          index = (index + 1) % 3;
+          fill.style.background = `var(--g${index + 1})`;
+        }
+        inside = e.isIntersecting;
+      });
+    }).observe(band);
+
+    /* Lenis declares the setter private; a locked scrollTo must be released before the next one */
+    const unlock = (l: NonNullable<typeof lenis>): void => {
+      if (l.isLocked) (l as unknown as { isLocked: boolean }).isLocked = false;
+    };
+    const pageEnd = (): number => Math.ceil(scrollY + band.getBoundingClientRect().top + 0.01) - innerHeight;
+
+    onScroll((info: ScrollInfo) => {
+      if (!lenis) return;
+      const end = pageEnd();
+      const over = scrollY - end;
+      if (over <= 0.5) returning = false;
+      if (info.velocity < 5 && over > 10) returning = true;
+      else if (info.velocity > 5) returning = false;
+      if (over < 5) unlock(lenis);
+      if (over <= 0.5) return;
+      if (over > innerHeight) lenis.scrollTo(end, { lock: true });
+      else if (returning) lenis.scrollTo(end);
+    });
+  }
+</script>

@@ -43,3 +43,92 @@ const projects = await getProjects(true);
     }
   </div>
 </Section>
+
+<script>
+  /* Scroll: the lilac backdrop's opacity follows the section ± one screen, the heading disappears once the cards
+     start, and each card shrinks (1 − .15q) and fades as the next one covers it. Click: the photo grows to the
+     project hero's size (1 s) and the page changes at 740 ms. */
+  import { clamp, currentScroll, maxWidth, onLayout, onScroll } from '../../scripts/core';
+  import { go } from '../../scripts/transitions';
+
+  /* a quartic that rises fast and flattens, rounded to 2 decimals */
+  const curve = (u: number): number => {
+    const x = clamp(u, 0, 1);
+    return Math.round(clamp(x * (1.1986 + x * (0.0813 + x * (-0.0147 - 0.2617 * x))), 0, 1) * 100) / 100;
+  };
+
+  const sec = document.querySelector<HTMLElement>('.hm-destaque');
+  const backdrop = sec?.querySelector<HTMLElement>('.hm-destaque-gradiente');
+  const intro = sec?.querySelector<HTMLElement>('.hm-destaque-intro');
+  if (sec && backdrop && intro) {
+    const items = [...sec.querySelectorAll<HTMLElement>('.hm-item')];
+    const cards = items.map(item => item.querySelector<HTMLAnchorElement>('.hm-cartao')!);
+    const G = { vh: innerHeight, secTop: 0, secH: 0, itemsTop: 0, itemH: 0 };
+    const last: { g: number | null; i: boolean | null; c: number[] } = { g: null, i: null, c: [] };
+
+    const apply = (s: number): void => {
+      const P = G.secH ? clamp((s - (G.secTop - G.vh)) / G.secH, 0, 1) : 0;
+      const g = curve(1 - Math.abs(2 * P - 1));
+      if (g !== last.g) { last.g = g; backdrop.style.opacity = String(g); }
+      const past = s >= G.itemsTop;
+      if (past !== last.i) { last.i = past; intro.style.opacity = past ? '0' : ''; }
+      cards.forEach((card, k) => {
+        const q = G.itemH ? clamp((s - G.itemsTop - k * G.itemH) / G.itemH, 0, 1) : 0;
+        if (q === last.c[k]) return;
+        last.c[k] = q;
+        card.style.scale = q ? String(1 - 0.15 * q) : '';
+        card.style.opacity = q ? String(1 - q) : '';
+      });
+    };
+    /* read every measure before writing */
+    const measure = (): void => {
+      const y = scrollY;
+      G.vh = innerHeight;
+      const r = sec.getBoundingClientRect();
+      G.secTop = r.top + y;
+      G.secH = r.height;
+      G.itemsTop = G.secTop + intro.offsetHeight;
+      G.itemH = items[0]?.offsetHeight ?? G.vh;
+      apply(currentScroll());
+    };
+    onScroll(info => apply(info.scroll));
+    onLayout(measure);
+    measure();
+
+    const hero = document.querySelector<HTMLElement>('.hm-heroi');
+    const fly = (card: HTMLAnchorElement): void => {
+      const photo = card.querySelector<HTMLElement>('.hm-cartao-foto');
+      if (!photo || card.classList.contains('is-a-voar')) return;
+      const w0 = photo.offsetWidth;
+      const h0 = photo.offsetHeight;
+      const width = Math.min(innerWidth, 1440);
+      const W = width - (maxWidth(768) ? 24 : 64);
+      const H = Math.max((width - 64) * 9 / 16, (hero?.offsetHeight || innerHeight) - 86);
+      photo.style.width = `${w0}px`;
+      photo.style.height = `${h0}px`;
+      card.classList.add('is-a-voar');
+      void photo.offsetWidth;
+      photo.style.width = `${W.toFixed(2)}px`;
+      photo.style.height = `${H.toFixed(2)}px`;
+      if (!go(new URL(card.href), 'flight', 740)) {
+        card.classList.remove('is-a-voar');
+        photo.style.width = photo.style.height = '';
+      }
+    };
+    cards.forEach(card => card.addEventListener('click', e => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      fly(card);
+    }));
+
+    /* back from the project page (back/forward cache): put the card back */
+    addEventListener('pageshow', e => {
+      if (!e.persisted) return;
+      cards.forEach(card => {
+        card.classList.remove('is-a-voar');
+        const photo = card.querySelector<HTMLElement>('.hm-cartao-foto');
+        if (photo) photo.style.width = photo.style.height = '';
+      });
+    });
+  }
+</script>
