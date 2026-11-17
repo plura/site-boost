@@ -83,7 +83,7 @@ const ui = useUi(langOf(Astro.currentLocale));
   </head>
   <body>
     <div class="bst-wrap">
-      <Header />
+      <Header alternates={alternates} />
       <Menu />
       <Search />
       <main id="app"><slot /></main>

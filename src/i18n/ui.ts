@@ -3,6 +3,8 @@ import type { Status, Typology } from '../lib/vocabulary';
 
 const pt = {
   meta: { htmlLang: 'pt-PT', ogLocale: 'pt_PT' },
+  /* how this language is offered in the header pill (on pages in the other language) */
+  language: { code: 'PT', name: 'Versão em português' },
   wordmark: 'boost',
   aria: {
     search: 'Procurar',
@@ -43,6 +45,7 @@ export type UiStrings = typeof pt;
 
 const en: UiStrings = {
   meta: { htmlLang: 'en-GB', ogLocale: 'en_GB' },
+  language: { code: 'EN', name: 'English version' },
   wordmark: 'boost',
   aria: {
     search: 'Search',

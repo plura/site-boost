@@ -46,7 +46,7 @@ Basta guardar o original; o site gera as versões AVIF/WebP nos tamanhos necess�
 
 **Interface.** Os textos que não são conteúdo (botões, rótulos, mensagens, nomes das tipologias e dos estados) estão em `src/i18n/ui.ts`.
 
-**Versão inglesa.** Está em `/en/` (`/en/projects/<slug>/`). Cada `en.md` tem só os campos traduzidos (nomes, títulos, textos, textos alternativos das fotografias, rótulos das ligações) e o texto; o resto (tipologia, estado, ordem, fotografias, endereços das ligações) vem do `pt.md`. As listas correspondem às do `pt.md` pela ordem: a terceira fotografia do `en.md` é a terceira do `pt.md`. Um campo do `pt.md` que não exista no `en.md` aparece em português. As traduções actuais são provisórias. Ainda não há selector de língua no site.
+**Versão inglesa.** Está em `/en/` (`/en/projects/<slug>/`). Cada `en.md` tem só os campos traduzidos (nomes, títulos, textos, textos alternativos das fotografias, rótulos das ligações) e o texto; o resto (tipologia, estado, ordem, fotografias, endereços das ligações) vem do `pt.md`. As listas correspondem às do `pt.md` pela ordem: a terceira fotografia do `en.md` é a terceira do `pt.md`. Um campo do `pt.md` que não exista no `en.md` aparece em português. As traduções actuais são provisórias. O botão EN/PT no cabeçalho leva à mesma página (e à mesma secção) na outra língua.
 
 ### Fotografias do protótipo
 
