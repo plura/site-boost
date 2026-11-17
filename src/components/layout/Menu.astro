@@ -1,6 +1,6 @@
 ---
 /** Menu overlay: dark panel from the right with a strip of project cards beside it, section links and the e-mail. */
-import { useUi } from '../../i18n/ui';
+import { langOf, useUi } from '../../i18n/ui';
 import { getProjects, getSite, projectFacts, projectUrl } from '../../lib/content';
 import { getNav } from '../../lib/nav';
 import IconButton from '../ui/IconButton.astro';
@@ -8,10 +8,12 @@ import Icon from '../ui/Icon.astro';
 import Photo from '../ui/Photo.astro';
 import '../../styles/components/menu.css';
 
-const ui = useUi();
-const nav = await getNav();
-const site = await getSite();
-const projects = await getProjects(true);
+const lang = langOf(Astro.currentLocale);
+
+const ui = useUi(lang);
+const nav = await getNav(lang);
+const site = await getSite(lang);
+const projects = await getProjects(lang, true);
 ---
 
 <div class="bst-menu bst-escuro is-fechado" aria-hidden="true" inert>

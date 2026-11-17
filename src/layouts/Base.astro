@@ -10,6 +10,7 @@ import '../styles/base.css';
 import '../styles/type.css';
 import '../styles/grid.css';
 import '../styles/images.css';
+import { langOf, useUi, type Lang } from '../i18n/ui';
 import Seo from '../components/layout/Seo.astro';
 import Header from '../components/layout/Header.astro';
 import Menu from '../components/layout/Menu.astro';
@@ -28,20 +29,23 @@ interface Props {
   image?: ImageMetadata;
   /** Alt text of the Open Graph photo. */
   imageAlt?: string;
+  /** This page in every language (root-relative paths), for hreflang links. */
+  alternates?: Record<Lang, string>;
 }
 
-const { title, description, image, imageAlt } = Astro.props;
+const { title, description, image, imageAlt, alternates } = Astro.props;
+const ui = useUi(langOf(Astro.currentLocale));
 ---
 
 <!doctype html>
-<html lang="pt-PT">
+<html lang={ui.meta.htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f6f6f6" />
     <link rel="icon" href="data:," />
     <link rel="preload" href="/fonts/InterVariable-subset.woff2" as="font" type="font/woff2" crossorigin />
-    <Seo title={title} description={description} image={image} imageAlt={imageAlt} />
+    <Seo title={title} description={description} image={image} imageAlt={imageAlt} alternates={alternates} />
     <script is:inline>
       /* Runs before first paint. js: scripts are on (no-JS fallbacks off). marcas=0 hides the provisional markers.
          Old prototype links (#/estudio, #/projectos/slug) move to the real addresses. via: how the page was reached;

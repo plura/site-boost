@@ -1,16 +1,19 @@
 ---
 /** Areas of work: heading, then one row per area separated by hairlines. */
+import { langOf } from '../../i18n/ui';
 import { getSection, paragraphs } from '../../lib/content';
-import { ANCHORS } from '../../lib/nav';
+import { ANCHORS } from '../../i18n/routes';
 import Section from '../sections/Section.astro';
 import FullWidthText from '../sections/FullWidthText.astro';
 import TextText from '../sections/TextText.astro';
 import '../../styles/components/areas.css';
 
-const { data } = await getSection('areas');
+const lang = langOf(Astro.currentLocale);
+
+const { data } = await getSection('areas', lang);
 ---
 
-<Section id={ANCHORS.areas} class="v2-areas">
+<Section id={ANCHORS[lang].areas} class="v2-areas">
   <FullWidthText heading={data.title} />
   <div class="v2-areas-lista">
     {

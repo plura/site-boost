@@ -3,8 +3,10 @@
  * Uppercase underlined link. External links open in a new tab; a null href renders the label with the dotted
  * "destination not decided" marker and no link.
  */
-import { useUi } from '../../i18n/ui';
+import { langOf, useUi } from '../../i18n/ui';
 import '../../styles/components/text-link.css';
+
+const lang = langOf(Astro.currentLocale);
 
 interface Props {
   /** Visible label. */
@@ -24,7 +26,7 @@ const classes = ['bst-link', `bst-link--${size}`, cls];
 
 {
   href == null ? (
-    <span class:list={[...classes, 'prov', 'v2-por-ligar']} title={useUi().pendingLink}>
+    <span class:list={[...classes, 'prov', 'v2-por-ligar']} title={useUi(lang).pendingLink}>
       <span>{label}</span>
     </span>
   ) : (

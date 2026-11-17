@@ -1,18 +1,21 @@
 ---
 /** Fixed header: wordmark, three section pills (hidden ≤ 768), search and menu buttons. Colours follow the section below. */
-import { useUi } from '../../i18n/ui';
+import { langOf, useUi } from '../../i18n/ui';
+import { homeUrl } from '../../i18n/routes';
 import { getNav } from '../../lib/nav';
 import Wordmark from '../ui/Wordmark.astro';
 import IconButton from '../ui/IconButton.astro';
 import '../../styles/components/header.css';
 
-const ui = useUi();
-const nav = await getNav();
+const lang = langOf(Astro.currentLocale);
+
+const ui = useUi(lang);
+const nav = await getNav(lang);
 const pills = [nav.projects, nav.studio, nav.contact];
 ---
 
 <header class="bst-header">
-  <a class="bst-logo" href="/" aria-label={ui.aria.home}><Wordmark variant="cabecalho" /></a>
+  <a class="bst-logo" href={homeUrl(lang)} aria-label={ui.aria.home}><Wordmark variant="cabecalho" /></a>
   <div class="bst-header-dir">
     <nav class="bst-pilulas">
       {pills.map(link => <a class="bst-pilula" href={link.href}><span>{link.label}</span></a>)}

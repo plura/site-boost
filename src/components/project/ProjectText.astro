@@ -1,7 +1,6 @@
 ---
 /** Project text: the lead across in h4, the remaining paragraphs in the right half. */
-import { render } from 'astro:content';
-import type { Project } from '../../lib/content';
+import { renderText, type Project } from '../../lib/content';
 import Section from '../sections/Section.astro';
 import TextText from '../sections/TextText.astro';
 
@@ -11,10 +10,10 @@ interface Props {
 }
 
 const { project } = Astro.props;
-const { Content } = await render(project);
+const { Content } = await renderText(project);
 ---
 
 <Section class="pj-texto-sec">
   <div class="bst-row"><div class="bst-col bst-col-12"><h4 class="pj-intro">{project.data.lead}</h4></div></div>
-  {project.body?.trim() && <TextText><Content /></TextText>}
+  {project.text.body?.trim() && <TextText><Content /></TextText>}
 </Section>

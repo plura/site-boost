@@ -1,41 +1,26 @@
-/* Home page anchors and the navigation built from them; labels come from the section titles. */
+/* Navigation to the home page sections; labels come from the section titles, anchors from i18n/routes.ts. */
 import { useUi, type Lang } from '../i18n/ui';
+import { anchorHref, type AnchorKey } from '../i18n/routes';
 import { getSection } from './content';
 
-export const ANCHORS = {
-  projects: 'projectos',
-  studio: 'estudio',
-  method: 'metodo',
-  areas: 'areas-de-trabalho',
-  contact: 'contacto'
-} as const;
-
-export type NavKey = keyof typeof ANCHORS;
 export interface NavLink {
   label: string;
   href: string;
 }
 
 /**
- * Link to a home page section.
- * @param key Section key.
- * @returns Root-relative URL with the anchor.
- */
-export const anchorHref = (key: NavKey): string => `/#${ANCHORS[key]}`;
-
-/**
  * Every navigation link, labelled with its section title.
- * @param lang Language of the interface strings.
+ * @param lang Language.
  * @returns One link per home page section.
  */
-export async function getNav(lang?: Lang): Promise<Record<NavKey, NavLink>> {
+export async function getNav(lang: Lang): Promise<Record<AnchorKey, NavLink>> {
   const [studio, method, areas, contact] = await Promise.all([
-    getSection('studio'),
-    getSection('method'),
-    getSection('areas'),
-    getSection('contact')
+    getSection('studio', lang),
+    getSection('method', lang),
+    getSection('areas', lang),
+    getSection('contact', lang)
   ]);
-  const link = (key: NavKey, label: string): NavLink => ({ label, href: anchorHref(key) });
+  const link = (key: AnchorKey, label: string): NavLink => ({ label, href: anchorHref(key, lang) });
   return {
     projects: link('projects', useUi(lang).projects.heading),
     studio: link('studio', studio.data.title),
@@ -44,4 +29,3 @@ export async function getNav(lang?: Lang): Promise<Record<NavKey, NavLink>> {
     contact: link('contact', contact.data.title)
   };
 }
-

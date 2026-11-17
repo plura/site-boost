@@ -4,7 +4,7 @@
  * hidden, with its words in data-words; the script only filters. With no query, or no hits, the featured
  * projects show instead.
  */
-import { useUi } from '../../i18n/ui';
+import { langOf, useUi } from '../../i18n/ui';
 import { getPeople, getProjects, getSection, getSite, projectFacts, projectUrl } from '../../lib/content';
 import { getNav } from '../../lib/nav';
 import { searchWords } from '../../lib/search';
@@ -13,23 +13,25 @@ import ProjectCard from '../ui/ProjectCard.astro';
 import SmallCard from '../ui/SmallCard.astro';
 import '../../styles/components/search.css';
 
-const ui = useUi();
-const nav = await getNav();
-const site = await getSite();
-const projects = await getProjects();
-const featured = (await getProjects(true)).slice(0, 3);
-const people = await getPeople();
+const lang = langOf(Astro.currentLocale);
+
+const ui = useUi(lang);
+const nav = await getNav(lang);
+const site = await getSite(lang);
+const projects = await getProjects(lang);
+const featured = (await getProjects(lang, true)).slice(0, 3);
+const people = await getPeople(lang);
 const [studio, team, method, areas, contact] = await Promise.all([
-  getSection('studio'),
-  getSection('team'),
-  getSection('method'),
-  getSection('areas'),
-  getSection('contact')
+  getSection('studio', lang),
+  getSection('team', lang),
+  getSection('method', lang),
+  getSection('areas', lang),
+  getSection('contact', lang)
 ]);
 
 const projectHits = projects.map(project => ({
   project,
-  words: searchWords(project.data.name, projectFacts(project), project.data.title, project.data.lead, project.body)
+  words: searchWords(project.data.name, projectFacts(project), project.data.title, project.data.lead, project.text.body)
 }));
 const pageHits = [
   {
@@ -37,13 +39,13 @@ const pageHits = [
     line: studio.data.headingLines.join(' '),
     photo: studio.data.images[0],
     words: searchWords(studio.data.title, studio.data.headingLines, studio.data.lead,
-      people.map(p => [p.data.name, p.data.role, p.body]), team.data.title, team.body)
+      people.map(p => [p.data.name, p.data.role, p.text.body]), team.data.title, team.text.body)
   },
   {
     ...nav.method,
     line: method.data.headingLines.join(' '),
     photo: method.data.image,
-    words: searchWords(method.data.title, method.data.headingLines, method.data.lead, method.body)
+    words: searchWords(method.data.title, method.data.headingLines, method.data.lead, method.text.body)
   },
   {
     ...nav.areas,

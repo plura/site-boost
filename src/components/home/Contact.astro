@@ -1,15 +1,18 @@
 ---
 /** Contact: the lime card with the e-mail, phone and address. */
+import { langOf } from '../../i18n/ui';
 import { getSection, getSite } from '../../lib/content';
-import { ANCHORS } from '../../lib/nav';
+import { ANCHORS } from '../../i18n/routes';
 import GradientCard from '../sections/GradientCard.astro';
 import TextLink from '../ui/TextLink.astro';
 
-const { data } = await getSection('contact');
-const { contact } = await getSite();
+const lang = langOf(Astro.currentLocale);
+
+const { data } = await getSection('contact', lang);
+const { contact } = await getSite(lang);
 ---
 
-<GradientCard id={ANCHORS.contact} lead={data.lead} image={data.image}>
+<GradientCard id={ANCHORS[lang].contact} lead={data.lead} image={data.image}>
   <Fragment slot="cta">
     <TextLink label={contact.email} href={`mailto:${contact.email}`} />
     <TextLink label={contact.phone} href={`tel:${contact.phone.replace(/\s+/g, '')}`} />

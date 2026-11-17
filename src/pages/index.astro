@@ -1,25 +1,5 @@
 ---
-import Base from '../layouts/Base.astro';
-import Hero from '../components/home/Hero.astro';
-import Intro from '../components/home/Intro.astro';
-import Showcase from '../components/home/Showcase.astro';
-import Studio from '../components/home/Studio.astro';
-import Method from '../components/home/Method.astro';
-import Areas from '../components/home/Areas.astro';
-import Contact from '../components/home/Contact.astro';
-import { getSection, getSite } from '../lib/content';
-
-const site = await getSite();
-const opening = await getSection('opening');
-const [ogPhoto] = opening.data.images;
+import HomeView from '../views/HomeView.astro';
 ---
 
-<Base title={site.seo.title} description={site.seo.description} image={ogPhoto?.src} imageAlt={ogPhoto?.alt}>
-  <Hero />
-  <Intro />
-  <Showcase />
-  <Studio />
-  <Method />
-  <Areas />
-  <Contact />
-</Base>
+<HomeView />

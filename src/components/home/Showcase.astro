@@ -3,19 +3,21 @@
  * Featured projects: a sticky heading, then one full-screen card per project stacked by sticky positioning;
  * a fixed lilac backdrop fades with the scroll position.
  */
-import { useUi } from '../../i18n/ui';
+import { langOf, useUi } from '../../i18n/ui';
 import { getProjects, projectFacts, projectUrl } from '../../lib/content';
-import { ANCHORS } from '../../lib/nav';
+import { ANCHORS } from '../../i18n/routes';
 import Section from '../sections/Section.astro';
 import ImageBox from '../ui/ImageBox.astro';
 import '../../styles/components/text-link.css';
 import '../../styles/components/showcase.css';
 
-const ui = useUi();
-const projects = await getProjects(true);
+const lang = langOf(Astro.currentLocale);
+
+const ui = useUi(lang);
+const projects = await getProjects(lang, true);
 ---
 
-<Section flush id={ANCHORS.projects} class="hm-destaque" style={`--n: ${projects.length}`}>
+<Section flush id={ANCHORS[lang].projects} class="hm-destaque" style={`--n: ${projects.length}`}>
   <div class="hm-destaque-gradiente" aria-hidden="true"></div>
   <div class="hm-destaque-intro"><h2>{ui.projects.heading}</h2></div>
   <div class="hm-destaque-cartoes">

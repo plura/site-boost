@@ -1,11 +1,13 @@
 ---
 /** Opening text: the motto across, the paragraph in the right half. */
-import { getSection } from '../../lib/content';
-import { render } from 'astro:content';
+import { langOf } from '../../i18n/ui';
+import { getSection, renderText } from '../../lib/content';
 import Section from '../sections/Section.astro';
 
-const opening = await getSection('opening');
-const { Content } = await render(opening);
+const lang = langOf(Astro.currentLocale);
+
+const opening = await getSection('opening', lang);
+const { Content } = await renderText(opening);
 ---
 
 <Section class="hm-intro">

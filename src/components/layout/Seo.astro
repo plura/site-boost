@@ -1,11 +1,12 @@
 ---
 /**
- * Document title, description, canonical, Open Graph and robots tags for one page.
+ * Document title, description, canonical, hreflang, Open Graph and robots tags for one page.
  * The OG image is cropped to 1200×630 at build time.
  */
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
 import { ROBOTS_NOINDEX } from 'astro:env/server';
+import { defaultLang, langOf, useUi, languages, type Lang } from '../../i18n/ui';
 
 interface Props {
   /** Full document title, already formatted. */
@@ -18,22 +19,35 @@ interface Props {
   imageAlt?: string;
   /** og:type. */
   type?: 'website' | 'article';
+  /** This page in every language (root-relative paths). */
+  alternates?: Record<Lang, string>;
 }
 
-const { title, description, image, imageAlt, type = 'website' } = Astro.props;
+const { title, description, image, imageAlt, type = 'website', alternates } = Astro.props;
+const lang = langOf(Astro.currentLocale);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = image ? await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg' }) : null;
 const ogUrl = og ? new URL(og.src, Astro.site).href : null;
+const others = (Object.keys(languages) as Lang[]).filter(l => l !== lang);
+const absolute = (path: string): string => new URL(path, Astro.site).href;
 ---
 
 <title>{title}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical.href} />
+{
+  alternates &&
+    (Object.entries(alternates) as [Lang, string][]).map(([l, path]) => (
+      <link rel="alternate" hreflang={useUi(l).meta.htmlLang} href={absolute(path)} />
+    ))
+}
+{alternates && <link rel="alternate" hreflang="x-default" href={absolute(alternates[defaultLang])} />}
 {ROBOTS_NOINDEX && <meta name="robots" content="noindex, nofollow" />}
 
 <meta property="og:type" content={type} />
 <meta property="og:site_name" content="BOOST" />
-<meta property="og:locale" content="pt_PT" />
+<meta property="og:locale" content={useUi(lang).meta.ogLocale} />
+{alternates && others.map(l => <meta property="og:locale:alternate" content={useUi(l).meta.ogLocale} />)}
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical.href} />

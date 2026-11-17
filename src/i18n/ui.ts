@@ -2,6 +2,7 @@
 import type { Status, Typology } from '../lib/vocabulary';
 
 const pt = {
+  meta: { htmlLang: 'pt-PT', ogLocale: 'pt_PT' },
   wordmark: 'boost',
   aria: {
     search: 'Procurar',
@@ -39,9 +40,55 @@ const pt = {
 };
 
 export type UiStrings = typeof pt;
-export const languages = { pt } satisfies Record<string, UiStrings>;
+
+const en: UiStrings = {
+  meta: { htmlLang: 'en-GB', ogLocale: 'en_GB' },
+  wordmark: 'boost',
+  aria: {
+    search: 'Search',
+    menu: 'Open menu',
+    close: 'Close',
+    home: 'BOOST, home page'
+  },
+  search: {
+    placeholder: 'Search',
+    clear: 'Clear',
+    empty: 'No results.',
+    featured: 'Projects'
+  },
+  projects: {
+    heading: 'Projects',
+    view: 'View project',
+    viewAll: 'View projects'
+  },
+  provisional: 'Provisional — to confirm',
+  pendingLink: 'Destination to be defined',
+  notFound: 'Page not found',
+  typology: {
+    habitacao: 'Housing',
+    turismo: 'Tourism',
+    escritorios: 'Offices',
+    reabilitacao: 'Refurbishment',
+    cultura: 'Culture'
+  },
+  status: {
+    'em-projecto': 'In design',
+    'em-licenciamento': 'In planning',
+    'em-obra': 'Under construction',
+    concluido: 'Completed'
+  }
+};
+
+export const languages = { pt, en } satisfies Record<string, UiStrings>;
 export type Lang = keyof typeof languages;
 export const defaultLang: Lang = 'pt';
+
+/**
+ * The page's language from Astro.currentLocale.
+ * @param locale Astro.currentLocale.
+ * @returns A supported language, the default when unknown.
+ */
+export const langOf = (locale: string | undefined): Lang => (locale && locale in languages ? (locale as Lang) : defaultLang);
 
 /**
  * Interface strings for a language.

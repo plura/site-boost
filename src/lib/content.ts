@@ -1,69 +1,137 @@
-/* Typed access to the content collections, shared by pages and components. */
-import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
-import { useUi, type Lang } from '../i18n/ui';
+/* Typed, language-aware access to the content collections, shared by pages and components. */
+import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
+import { defaultLang, useUi, type Lang } from '../i18n/ui';
+import { localizeHref, projectPath } from '../i18n/routes';
 
-export type Project = CollectionEntry<'projects'>;
-export type Person = CollectionEntry<'people'>;
+type Base = 'projects' | 'people' | 'sections';
+/* the translation collection of each base collection; a new language adds its own map here and in content.config.ts */
+const TRANSLATIONS = { projects: 'projectsEn', people: 'peopleEn', sections: 'sectionsEn' } as const;
+type Translation<C extends Base> = CollectionEntry<(typeof TRANSLATIONS)[C]>;
+
+/** An entry in one language: pt data with the translation laid over it; `text` is the entry whose body is shown. */
+export type Localized<C extends Base> = CollectionEntry<C> & { lang: Lang; text: CollectionEntry<C> | Translation<C> };
+export type Project = Localized<'projects'>;
+export type Person = Localized<'people'>;
 type SectionData = CollectionEntry<'sections'>['data'];
 export type SectionKind = SectionData['kind'];
-export type Section<K extends SectionKind> = Omit<CollectionEntry<'sections'>, 'data'> & { data: Extract<SectionData, { kind: K }> };
+export type Section<K extends SectionKind> = Omit<Localized<'sections'>, 'data'> & { data: Extract<SectionData, { kind: K }> };
+
+const isPlainObject = (x: unknown): x is Record<string, unknown> =>
+  typeof x === 'object' && x !== null && Object.getPrototypeOf(x) === Object.prototype;
+
+/**
+ * Lays a translation over the original: objects merge key by key, lists item by item, values replace.
+ * Whatever the translation leaves out keeps the original.
+ * @param base Original data (pt).
+ * @param over Translated data, a partial copy of the same shape.
+ * @returns The merged data, typed as the original.
+ */
+function overlay<T>(base: T, over: unknown): T {
+  if (over === undefined || over === null) return base;
+  if (Array.isArray(base) && Array.isArray(over)) return base.map((item, i) => overlay(item, over[i])) as T;
+  if (isPlainObject(base) && isPlainObject(over)) {
+    const out: Record<string, unknown> = { ...base };
+    for (const key of Object.keys(over)) out[key] = overlay(base[key], over[key]);
+    return out as T;
+  }
+  return over as T;
+}
+
+/**
+ * Rewrites internal links written in pt.md for the target language.
+ * @param data Entry data.
+ * @param lang Target language.
+ * @returns The data with every `links[].href` localised.
+ */
+function localizeLinks<T>(data: T, lang: Lang): T {
+  if (!isPlainObject(data) || !Array.isArray(data.links)) return data;
+  const links = (data.links as { href: string | null }[]).map(l => ({ ...l, href: l.href && localizeHref(l.href, lang) }));
+  return { ...data, links } as T;
+}
+
+/**
+ * One entry in a language.
+ * @param entry The pt entry.
+ * @param collection Its collection.
+ * @param lang Target language.
+ * @returns The localised entry.
+ */
+async function localize<C extends Base>(entry: CollectionEntry<C>, collection: C, lang: Lang): Promise<Localized<C>> {
+  const tr = lang === defaultLang ? undefined : ((await getEntry(TRANSLATIONS[collection], entry.id)) as Translation<C> | undefined);
+  const data = localizeLinks(overlay(entry.data, tr?.data), lang);
+  // TS can't follow the generic through the spread; the shape is Localized<C> by construction
+  return { ...entry, data, lang, text: tr?.body?.trim() ? tr : entry } as Localized<C>;
+}
+
+/**
+ * Renders an entry's body in its language (the translation's, else the original's).
+ * @param entry A localised entry.
+ * @returns Astro's render result (`Content`).
+ */
+export const renderText = (entry: { text: CollectionEntry<Base | (typeof TRANSLATIONS)[Base]> }) => render(entry.text);
 
 /**
  * Site-wide settings (name, home SEO, contacts).
- * @returns The single site entry's data.
+ * @param lang Language.
+ * @returns The site data in that language.
  * @throws When src/content/site/pt.yaml is missing.
  */
-export async function getSite(): Promise<CollectionEntry<'site'>['data']> {
+export async function getSite(lang: Lang = defaultLang): Promise<CollectionEntry<'site'>['data']> {
   const entry = await getEntry('site', 'site');
   if (!entry) throw new Error('src/content/site/pt.yaml is missing');
-  return entry.data;
+  const tr = lang === defaultLang ? undefined : await getEntry('siteEn', 'site');
+  return overlay(entry.data, tr?.data);
 }
 
 /**
  * One home page section, narrowed to its schema.
- * @param kind Section kind, which is also its file name.
+ * @param kind Section kind, which is also its folder name.
+ * @param lang Language.
  * @returns The section entry.
- * @throws When the file is missing or its `kind` does not match the file name.
+ * @throws When the file is missing or its `kind` does not match the folder name.
  */
-export async function getSection<K extends SectionKind>(kind: K): Promise<Section<K>> {
+export async function getSection<K extends SectionKind>(kind: K, lang: Lang = defaultLang): Promise<Section<K>> {
   const entry = await getEntry('sections', kind);
   if (!entry || entry.data.kind !== kind) throw new Error(`src/content/sections/${kind}/pt.md is missing or has the wrong kind`);
-  return entry as Section<K>;
+  return (await localize(entry, 'sections', lang)) as Section<K>;
 }
 
 /**
  * Projects in display order.
+ * @param lang Language.
  * @param featuredOnly Only the projects marked `featured`.
  * @returns Sorted project entries.
  */
-export async function getProjects(featuredOnly = false): Promise<Project[]> {
+export async function getProjects(lang: Lang = defaultLang, featuredOnly = false): Promise<Project[]> {
   const all = await getCollection('projects', p => !featuredOnly || p.data.featured);
-  return all.sort((a, b) => a.data.order - b.data.order);
+  const sorted = all.sort((a, b) => a.data.order - b.data.order);
+  return Promise.all(sorted.map(p => localize(p, 'projects', lang)));
 }
 
 /**
  * Partners in display order.
+ * @param lang Language.
  * @returns Sorted people entries.
  */
-export async function getPeople(): Promise<Person[]> {
-  return (await getCollection('people')).sort((a, b) => a.data.order - b.data.order);
+export async function getPeople(lang: Lang = defaultLang): Promise<Person[]> {
+  const sorted = (await getCollection('people')).sort((a, b) => a.data.order - b.data.order);
+  return Promise.all(sorted.map(p => localize(p, 'people', lang)));
 }
 
 /**
- * Project page URL.
+ * Project page URL in the project's language.
  * @param project Project entry.
  * @returns Root-relative URL with trailing slash.
  */
-export const projectUrl = (project: Project): string => `/projectos/${project.id}/`;
+export const projectUrl = (project: Project): string => projectPath(project.id, project.lang);
 
 /**
  * The facts line, e.g. "Habitação · Óbidos · Em obra".
  * @param project Project entry.
- * @param lang Language of the labels.
- * @returns The joined line.
+ * @returns The joined line, in the project's language.
  */
-export function projectFacts(project: Project, lang?: Lang): string {
-  const ui = useUi(lang);
+export function projectFacts(project: Project): string {
+  const ui = useUi(project.lang);
   const { typology, location, status } = project.data;
   return [ui.typology[typology], location, ui.status[status]].join(' · ');
 }

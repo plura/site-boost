@@ -6,10 +6,11 @@ import { STATUSES, TYPOLOGIES } from './lib/vocabulary';
 
 type Image = SchemaContext['image'];
 
-/* One folder per entry, one file per language: pt.md now, en.md beside it later (translated fields only, the rest
-   falls back to pt). The folder name is the entry's id and its URL slug; a project's photos sit in its folder. */
-const entries = (collection: string) =>
-  glob({ pattern: '*/pt.md', base: `./src/content/${collection}`, generateId: ({ entry }) => entry.split('/')[0]! });
+/* One folder per entry, one file per language. pt.md holds every field; en.md (its own collection, *En) holds only
+   what is translated, and lib/content.ts falls back to pt for the rest. The folder name is the entry's id and its URL
+   slug; a project's photos sit in its folder. */
+const entries = (collection: string, lang = 'pt') =>
+  glob({ pattern: `*/${lang}.md`, base: `./src/content/${collection}`, generateId: ({ entry }) => entry.split('/')[0]! });
 
 /* a photograph: alt text is required everywhere; credit is optional until the studio confirms them */
 const photo = (image: Image) =>
@@ -113,4 +114,56 @@ const sections = defineCollection({
     ])
 });
 
-export const collections = { site, projects, people, sections };
+/* ------------------------------------------------------------------ translations (en.md / en.yaml)
+   Only translatable fields; strict, so a non-translatable field (typology, order, a photo's src) is an error rather
+   than silently ignored. Lists line up with the pt.md lists item by item. */
+const photoText = z.strictObject({ alt: z.string().min(1).optional(), credit: z.string().optional() });
+const linkText = z.strictObject({ label: z.string().optional() });
+
+const siteEn = defineCollection({
+  loader: glob({ pattern: 'site/en.yaml', base: './src/content', generateId: () => 'site' }),
+  schema: z.strictObject({
+    name: z.string().optional(),
+    seo: z.strictObject({ title: z.string().optional(), description: z.string().optional() }).optional()
+  })
+});
+
+const projectsEn = defineCollection({
+  loader: entries('projects', 'en'),
+  schema: z.strictObject({
+    name: z.string().optional(),
+    title: z.string().optional(),
+    location: z.string().optional(),
+    cover: photoText.optional(),
+    gallery: z.array(photoText).optional(),
+    credits: z.string().optional(),
+    lead: z.string().optional(),
+    description: z.string().optional()
+  })
+});
+
+const peopleEn = defineCollection({
+  loader: entries('people', 'en'),
+  schema: z.strictObject({
+    name: z.string().optional(),
+    role: z.string().optional(),
+    links: z.array(linkText).optional()
+  })
+});
+
+const sectionsEn = defineCollection({
+  loader: entries('sections', 'en'),
+  schema: z.strictObject({
+    title: z.string().optional(),
+    titleLines: lines.optional(),
+    headingLines: lines.optional(),
+    motto: z.string().optional(),
+    lead: z.string().optional(),
+    image: photoText.optional(),
+    images: z.array(photoText).optional(),
+    links: z.array(linkText).optional(),
+    items: z.array(z.strictObject({ title: z.string().optional(), text: z.string().optional() })).optional()
+  })
+});
+
+export const collections = { site, projects, people, sections, siteEn, projectsEn, peopleEn, sectionsEn };

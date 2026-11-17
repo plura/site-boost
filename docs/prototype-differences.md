@@ -12,6 +12,7 @@ The prototype (github.com/onenotzero/website) has been rebuilt with Astro as a s
 - **The site reads without JavaScript.** The prototype showed a blank page.
 - **Text is edited in markdown files** in the repository, not imported from the Google Doc.
 - **Photo files were renamed** and grouped by project; the README maps each new name to the original.
+- **An English version** at `/en/`, with every text, photo description and interface label translated. The translations are provisional, to be reviewed by the studio. There is no language switcher yet (see below).
 
 ## Kept as in the prototype
 
@@ -31,4 +32,4 @@ The prototype (github.com/onenotzero/website) has been rebuilt with Astro as a s
 
 - Reduced motion (honouring the "reduce motion" system setting: no smooth scroll, custom cursor or page transitions).
 - A photo gallery on project pages (needs a design).
-- The English version.
+- A language switcher: where it sits and how it looks is a design decision. Until then the English pages are reached by their address (`/en/`).

@@ -15,7 +15,7 @@ npm run preview    # serve dist/ tal como vai ser publicado
 
 ## Editar o conteúdo
 
-Todo o texto está em `src/content/`. Cada entrada é uma pasta com um ficheiro por língua: `pt.md` (no futuro, `en.md` ao lado, só com o que se traduz). O ficheiro tem um cabeçalho entre `---` com os campos, seguido dos parágrafos. Os campos estão definidos em `src/content.config.ts`; se um faltar ou estiver errado, `npm run dev` e `npm run build` mostram o erro e o ficheiro.
+Todo o texto está em `src/content/`. Cada entrada é uma pasta com um ficheiro por língua: `pt.md` e `en.md` (`site/` usa `pt.yaml` e `en.yaml`). O ficheiro tem um cabeçalho entre `---` com os campos, seguido dos parágrafos. Os campos estão definidos em `src/content.config.ts`; se um faltar ou estiver errado, `npm run dev` e `npm run build` mostram o erro e o ficheiro.
 
 | Pasta | O que contém |
 |---|---|
@@ -45,6 +45,8 @@ Basta guardar o original; o site gera as versões AVIF/WebP nos tamanhos necess�
 **Ligações.** `href: null` mostra a ligação sublinhada a pontos e sem destino («por definir»).
 
 **Interface.** Os textos que não são conteúdo (botões, rótulos, mensagens, nomes das tipologias e dos estados) estão em `src/i18n/ui.ts`.
+
+**Versão inglesa.** Está em `/en/` (`/en/projects/<slug>/`). Cada `en.md` tem só os campos traduzidos (nomes, títulos, textos, textos alternativos das fotografias, rótulos das ligações) e o texto; o resto (tipologia, estado, ordem, fotografias, endereços das ligações) vem do `pt.md`. As listas correspondem às do `pt.md` pela ordem: a terceira fotografia do `en.md` é a terceira do `pt.md`. Um campo do `pt.md` que não exista no `en.md` aparece em português. As traduções actuais são provisórias. Ainda não há selector de língua no site.
 
 ### Fotografias do protótipo
 

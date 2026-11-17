@@ -1,21 +1,24 @@
 ---
 /** Black footer: wordmark, every section link, e-mail and phone, address. */
-import { useUi } from '../../i18n/ui';
+import { langOf, useUi } from '../../i18n/ui';
+import { homeUrl } from '../../i18n/routes';
 import { getSite } from '../../lib/content';
 import { getNav } from '../../lib/nav';
 import Wordmark from '../ui/Wordmark.astro';
 import '../../styles/components/footer.css';
 
-const ui = useUi();
-const nav = await getNav();
-const { contact } = await getSite();
+const lang = langOf(Astro.currentLocale);
+
+const ui = useUi(lang);
+const nav = await getNav(lang);
+const { contact } = await getSite(lang);
 const links = [nav.projects, nav.studio, nav.method, nav.areas, nav.contact];
 ---
 
 <footer class="bst-footer">
   <div class="bst-row">
     <div class="bst-col bst-col-12 bst-col-md-6 bst-footer-marca">
-      <a href="/" class="bst-logo-rodape" aria-label={ui.aria.home}><Wordmark variant="rodape" /></a>
+      <a href={homeUrl(lang)} class="bst-logo-rodape" aria-label={ui.aria.home}><Wordmark variant="rodape" /></a>
     </div>
     <div class="bst-col bst-col-12 bst-col-md-6">
       <nav>

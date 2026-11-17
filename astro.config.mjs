@@ -14,6 +14,8 @@ export default defineConfig({
   build: { format: 'directory' },
   // the text is the client's, character for character: no automatic curly quotes or dashes
   markdown: { processor: satteri({ features: { smartPunctuation: false } }) },
+  // Portuguese at the root, English under /en/; components read the page's language from Astro.currentLocale
+  i18n: { locales: ['pt', 'en'], defaultLocale: 'pt', routing: { prefixDefaultLocale: false } },
   env: {
     schema: {
       ROBOTS_NOINDEX: envField.boolean({ context: 'server', access: 'public', default: true })

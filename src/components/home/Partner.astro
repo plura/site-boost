@@ -1,7 +1,6 @@
 ---
 /** A partner: name and role on the left, biography and links on the right. */
-import { render } from 'astro:content';
-import type { Person } from '../../lib/content';
+import { renderText, type Person } from '../../lib/content';
 import TextText from '../sections/TextText.astro';
 import TextLink from '../ui/TextLink.astro';
 
@@ -11,7 +10,7 @@ interface Props {
 }
 
 const { person } = Astro.props;
-const { Content } = await render(person);
+const { Content } = await renderText(person);
 const { name, role, links } = person.data;
 ---
 

@@ -1,12 +1,15 @@
 ---
 /** Opening: full-screen photo sequence under the two-line statement and the opening links. */
+import { langOf } from '../../i18n/ui';
 import { getSection } from '../../lib/content';
 import Section from '../sections/Section.astro';
 import Photo from '../ui/Photo.astro';
 import TextLink from '../ui/TextLink.astro';
 import '../../styles/components/hero.css';
 
-const { data } = await getSection('opening');
+const lang = langOf(Astro.currentLocale);
+
+const { data } = await getSection('opening', lang);
 ---
 
 <Section theme="escuro" flush class="hm-heroi">

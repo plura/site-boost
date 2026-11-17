@@ -1,8 +1,8 @@
 ---
 /** Studio: statement and lead, two photos, the partners, then the team text and photo strip. Rises over the last project card. */
-import { render } from 'astro:content';
-import { getPeople, getSection } from '../../lib/content';
-import { ANCHORS } from '../../lib/nav';
+import { langOf } from '../../i18n/ui';
+import { getPeople, getSection, renderText } from '../../lib/content';
+import { ANCHORS } from '../../i18n/routes';
 import Section from '../sections/Section.astro';
 import FullWidthText from '../sections/FullWidthText.astro';
 import AssetRow from '../sections/AssetRow.astro';
@@ -11,13 +11,15 @@ import Partner from './Partner.astro';
 import TeamStrip from './TeamStrip.astro';
 import '../../styles/components/studio.css';
 
-const studio = await getSection('studio');
-const team = await getSection('team');
-const people = await getPeople();
-const { Content: TeamText } = await render(team);
+const lang = langOf(Astro.currentLocale);
+
+const studio = await getSection('studio', lang);
+const team = await getSection('team', lang);
+const people = await getPeople(lang);
+const { Content: TeamText } = await renderText(team);
 ---
 
-<Section id={ANCHORS.studio} class="hm-sobe v2-estudio">
+<Section id={ANCHORS[lang].studio} class="hm-sobe v2-estudio">
   <FullWidthText heading={studio.data.headingLines} lead={studio.data.lead} />
   <AssetRow layout="two" images={studio.data.images} ratio={1} />
   {people.map(person => <Partner person={person} />)}
