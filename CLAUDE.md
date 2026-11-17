@@ -34,6 +34,7 @@ The port must be faithful. Do not change the design without asking.
 - Commit as the repo's local git identity, short messages in English. No Co-Authored-By lines or any AI attribution.
 - No emojis in files.
 - README is in Portuguese (how to run, edit content, deploy); keep it current.
+- Record every deliberate difference from the prototype in `docs/prototype-differences.md` (written for the client).
 - Run `npm run build` (type check + build) with no errors before pushing.
 
 ## Structure
