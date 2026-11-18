@@ -20,7 +20,7 @@ O protótipo (github.com/onenotzero/website) foi reconstruído em Astro como sit
 - **Cada página tem título, descrição e imagem de pré-visualização próprios.** A descrição de um projecto vem do primeiro parágrafo, salvo se for escrita uma à parte.
 - **O site lê-se sem JavaScript.** O protótipo mostrava uma página em branco.
 - **Os textos editam-se em ficheiros markdown** no repositório, em vez de serem importados do Google Doc.
-- **Os ficheiros das fotografias mudaram de nome** e estão agrupados por projecto; o README faz a correspondência entre cada nome novo e o original.
+- **Os ficheiros das fotografias mudaram de nome** e estão agrupados por projecto; o ficheiro `docs/photo-names.md` faz a correspondência entre cada nome novo e o original.
 
 ## Mantido como no protótipo
 
