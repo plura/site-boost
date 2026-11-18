@@ -14,8 +14,7 @@ O protótipo (github.com/onenotzero/website) foi reconstruído em Astro como sit
 
 ## Como foi reconstruído, e porquê
 
-- **Endereços reais.** Cada projecto tem o seu endereço (`/projectos/casa-em-west-cliffs/`) e as secções passam a `/#estudio` em vez de `#/estudio`. Os links partilhados mostram o título e a fotografia certos no WhatsApp, no LinkedIn e afins, e os motores de pesquisa podem indexar cada página quando for permitido. Os links antigos `#/…` redireccionam para os novos.
-- **Abrir um projecto carrega uma página nova.** A cortina ou a fotografia que cresce continuam a tapar a mudança. O Chrome e o Edge carregam a página seguinte antecipadamente, por isso é instantâneo; no Safari e no Firefox a cortina pode ficar um momento mais.
+- **Endereços reais.** Cada projecto tem o seu endereço (`/projectos/casa-em-west-cliffs/`) e as secções passam a `/#estudio` em vez de `#/estudio`. Os links partilhados mostram o título e a fotografia certos no WhatsApp, no LinkedIn e afins, e os motores de pesquisa podem indexar cada página quando for permitido.- **Abrir um projecto carrega uma página nova.** A cortina ou a fotografia que cresce continuam a tapar a mudança. O Chrome e o Edge carregam a página seguinte antecipadamente, por isso é instantâneo; no Safari e no Firefox a cortina pode ficar um momento mais.
 - **As fotografias são optimizadas automaticamente.** Os originais ficam guardados; o site serve AVIF/WebP no tamanho que cada ecrã precisa, em vez dos 11 MB de JPEG.
 - **Todas as fotografias têm descrição** (para leitores de ecrã e motores de pesquisa), escrita a partir do inventário de fotografias.
 - **Cada página tem título, descrição e imagem de pré-visualização próprios.** A descrição de um projecto vem do primeiro parágrafo, salvo se for escrita uma à parte.

@@ -52,18 +52,12 @@ const ui = useUi(langOf(Astro.currentLocale));
     <Seo title={title} description={description} image={image} imageAlt={imageAlt} alternates={alternates} />
     <script is:inline>
       /* Runs before first paint. js: scripts are on (no-JS fallbacks off). marcas=0 hides the provisional markers.
-         Old prototype links (#/estudio, #/projectos/slug) move to the real addresses. via: how the page was reached;
-         after a curtain exit the page starts covered. A prerendered page decides that only when shown. */
+         via: how the page was reached; after a curtain exit the page starts covered. A prerendered page decides that
+         only when shown. */
       (function () {
         var html = document.documentElement;
         html.classList.add('js');
         if (new URLSearchParams(location.search).get('marcas') === '0') html.dataset.marcas = '0';
-        var legacy = location.hash.match(/^#\/([\w/-]*)$/);
-        if (legacy) {
-          var path = legacy[1].replace(/\/$/, '');
-          var to = /^projectos\/[\w-]+$/.test(path) ? '/' + path + '/' : path ? '/#' + path : '/';
-          location.replace(to);
-        }
         function arrive() {
           var state = null;
           try {

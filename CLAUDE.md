@@ -2,15 +2,11 @@
 
 Website of BOOST, an architecture studio in Lisbon. European Portuguese (pt-PT). Astro, static output, deployed as a Cloudflare Worker with static assets (`wrangler.jsonc`). It starts as the temporary site and will grow into the definitive one: build for the long term.
 
-## Source of truth for the design
+## Design
 
-`.reference/` is a clone of the client's prototype (github.com/onenotzero/website). Reference only: never modify, commit or push it (it is gitignored).
+The site is the source of truth. The design is the client's: do not change it without asking.
 
-- Design and behaviour: `.reference/dist` (plain HTML/CSS/JS, hash routes).
-- Text: `.reference/_trabalho/site-v2/conteudo/texto-site-temporario.md`. Photos: `.../conteudo/imagens.md`.
-- Ignore `importar.py`, `empacotar.py`, the `.cmd` files and the Google Doc workflow.
-
-The port must be faithful. Do not change the design without asking.
+`.reference/` is a local clone of the prototype (github.com/onenotzero/website, private) that João made only as the brief for building this site. It was never public, so there are no old links or behaviours to keep supporting. Consult it only for the original intent of a detail (`.reference/dist`, and the texts and photo inventory in `.reference/_trabalho/site-v2/conteudo/`). Never modify, commit or push it (it is gitignored).
 
 ## Rules
 
@@ -21,7 +17,7 @@ The port must be faithful. Do not change the design without asking.
 - Interface strings live in `src/i18n/ui.ts` only, one dictionary per language.
 - Images go through `astro:assets` (AVIF/WebP, responsive sizes, lazy loading). Every image has alt text.
 - Fonts are self-hosted in `public/fonts/`. Lenis comes from npm.
-- CSS is the prototype's, split per component, keeping its class names (`bst-`, `hm-`, `pj-`, `v2-`) so rules can be compared with the reference.
+- CSS is split per component and keeps the prototype's class prefixes: `bst-` site-wide, `hm-` home, `pj-` project (`v2-` marks the prototype's second-round additions).
 - `ROBOTS_NOINDEX` (default true) controls `<meta name="robots" content="noindex">`; `SITE_URL` sets canonical and OG URLs.
 
 ## Client scripts
