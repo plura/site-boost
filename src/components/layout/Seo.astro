@@ -7,6 +7,8 @@ import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
 import { ROBOTS_NOINDEX } from 'astro:env/server';
 import { defaultLang, langOf, useUi, languages, type Lang } from '../../i18n/ui';
+import { homeUrl } from '../../i18n/routes';
+import { getSite } from '../../lib/content';
 
 interface Props {
   /** Full document title, already formatted. */
@@ -30,6 +32,26 @@ const og = image ? await getImage({ src: image, width: 1200, height: 630, fit: '
 const ogUrl = og ? new URL(og.src, Astro.site).href : null;
 const others = (Object.keys(languages) as Lang[]).filter(l => l !== lang);
 const absolute = (path: string): string => new URL(path, Astro.site).href;
+
+/* The studio as structured data, on the home pages only (where Google looks for it). */
+const site = Astro.url.pathname === homeUrl(lang) ? await getSite(lang) : null;
+const postal = site?.contact.address.match(/^(.+),\s*(\d{4}-\d{3})\s+(.+)$/);
+const studio = site && {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: site.name,
+  description: site.seo.description,
+  url: absolute(homeUrl(lang)),
+  logo: absolute('/apple-touch-icon.png'),
+  image: ogUrl ?? undefined,
+  email: site.contact.email,
+  telephone: site.contact.phone.replace(/\s+/g, ''),
+  address: postal
+    ? { '@type': 'PostalAddress', streetAddress: postal[1], postalCode: postal[2], addressLocality: postal[3], addressCountry: 'PT' }
+    : site.contact.address,
+  hasMap: site.contact.mapUrl,
+  sameAs: site.social.map(profile => profile.href)
+};
 ---
 
 <title>{title}</title>
@@ -56,3 +78,4 @@ const absolute = (path: string): string => new URL(path, Astro.site).href;
 {ogUrl && <meta property="og:image:height" content="630" />}
 {ogUrl && imageAlt && <meta property="og:image:alt" content={imageAlt} />}
 <meta name="twitter:card" content={ogUrl ? 'summary_large_image' : 'summary'} />
+{studio && <script type="application/ld+json" is:inline set:html={JSON.stringify(studio).replace(/</g, '\\u003c')} />}

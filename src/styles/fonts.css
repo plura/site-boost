@@ -1,12 +1,5 @@
-/* Self-hosted fonts from the prototype (Mona Sans converted losslessly from its TTFs to WOFF2). Mona Sans: display (900, two widths); Inter: text (variable). */
-@font-face {
-  font-family: 'Mona Sans';
-  font-style: normal;
-  font-weight: 900;
-  font-stretch: normal;
-  font-display: swap;
-  src: url('/fonts/MonaSans-900-normal.woff2') format('woff2');
-}
+/* Self-hosted fonts from the prototype (Mona Sans converted losslessly from its TTF to WOFF2). Mona Sans: display
+   (900, only ever set at 111% width, so the prototype's normal-width file was dropped); Inter: text (variable). */
 @font-face {
   font-family: 'Mona Sans';
   font-style: normal;

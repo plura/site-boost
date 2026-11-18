@@ -35,7 +35,9 @@ const site = defineCollection({
     name: z.string(),
     seo: z.object({ title: z.string(), description: z.string() }),
     /* mapUrl: the address links to it (contact card and footer) */
-    contact: z.object({ email: z.email(), phone: z.string(), address: z.string(), mapUrl: z.url().optional() })
+    contact: z.object({ email: z.email(), phone: z.string(), address: z.string(), mapUrl: z.url().optional() }),
+    /* studio profiles: footer links and the structured data's sameAs */
+    social: z.array(z.object({ label: z.string(), href: z.url() })).default([])
   })
 });
 

@@ -8,3 +8,8 @@ contact:
   phone: +351 213 514 018
   address: Rua do Centro Cultural 15A, 1700-106 Lisboa
   mapUrl: https://maps.app.goo.gl/rYrZ71b7H77vz2m49
+social:
+  - label: Instagram
+    href: https://www.instagram.com/booststudio/
+  - label: LinkedIn
+    href: https://www.linkedin.com/company/booststudio/
