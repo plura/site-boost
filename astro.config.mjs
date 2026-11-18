@@ -7,13 +7,28 @@ import { loadEnv } from 'vite';
 const env = loadEnv(process.env.NODE_ENV ?? 'production', process.cwd(), '');
 const site = env.SITE_URL || 'http://localhost:4321';
 
+/* links to other sites in markdown text open in a new tab, like TextLink and inlineLinks() */
+/** @type {import('satteri').HastPluginDefinition} */
+const externalLinks = {
+  name: 'external-links',
+  element: {
+    filter: ['a'],
+    visit(node, ctx) {
+      const href = node.properties?.href;
+      if (typeof href !== 'string' || !/^https?:/.test(href)) return;
+      ctx.setProperty(node, 'target', '_blank');
+      ctx.setProperty(node, 'rel', 'noopener noreferrer');
+    }
+  }
+};
+
 export default defineConfig({
   site,
   output: 'static',
   trailingSlash: 'always',
   build: { format: 'directory' },
   // the text is the client's, character for character: no automatic curly quotes or dashes
-  markdown: { processor: satteri({ features: { smartPunctuation: false } }) },
+  markdown: { processor: satteri({ hastPlugins: [externalLinks], features: { smartPunctuation: false } }) },
   // Portuguese at the root, English under /en/; components read the page's language from Astro.currentLocale
   i18n: { locales: ['pt', 'en'], defaultLocale: 'pt', routing: { prefixDefaultLocale: false } },
   env: {

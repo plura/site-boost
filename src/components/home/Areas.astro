@@ -1,7 +1,7 @@
 ---
 /** Areas of work: heading, then one row per area separated by hairlines. */
 import { langOf } from '../../i18n/ui';
-import { getSection, paragraphs } from '../../lib/content';
+import { getSection, inlineLinks, paragraphs } from '../../lib/content';
 import { ANCHORS } from '../../i18n/routes';
 import Section from '../sections/Section.astro';
 import FullWidthText from '../sections/FullWidthText.astro';
@@ -19,7 +19,7 @@ const { data } = await getSection('areas', lang);
     {
       data.items.map(item => (
         <TextText heading={item.title} class="v2-area">
-          {paragraphs(item.text).map(p => <p class="b-1">{p}</p>)}
+          {paragraphs(item.text).map(p => <p class="b-1" set:html={inlineLinks(p)} />)}
         </TextText>
       ))
     }

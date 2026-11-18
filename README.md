@@ -42,7 +42,7 @@ cover:
 
 Basta guardar o original; o site gera as versões AVIF/WebP nos tamanhos necessários.
 
-**Ligações.** `href: null` mostra a ligação sublinhada a pontos e sem destino («por definir»).
+**Ligações.** `href: null` mostra a ligação sublinhada a pontos e sem destino («por definir»). Dentro do texto corrido (o texto depois do cabeçalho e o `text` das áreas de trabalho), uma ligação escreve-se `[texto](https://…)`; as que levam a outros sites abrem num separador novo. No `en.md` repete-se a ligação com o texto traduzido.
 
 **Interface.** Os textos que não são conteúdo (botões, rótulos, mensagens, nomes das tipologias e dos estados) estão em `src/i18n/ui.ts`.
 

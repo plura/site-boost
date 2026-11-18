@@ -6,7 +6,8 @@
  * @returns The words, unique, joined by single spaces.
  */
 export function searchWords(...parts: unknown[]): string {
-  const text = parts.flat(Infinity).filter(p => typeof p === 'string').join(' ');
+  /* a markdown link keeps its label; its address is not searchable text */
+  const text = parts.flat(Infinity).filter(p => typeof p === 'string').join(' ').replace(/\]\([^)]*\)/g, ']');
   return [...new Set(wordsOf(text))].join(' ');
 }
 

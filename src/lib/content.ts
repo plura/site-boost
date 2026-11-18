@@ -158,3 +158,23 @@ export function projectDescription(project: Project, max = 160): string {
  * @returns Non-empty paragraphs.
  */
 export const paragraphs = (text: string): string[] => text.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
+
+const escapeHtml = (text: string) => text.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+
+/**
+ * HTML for a plain-text field that may hold markdown links (`[label](https://...)`); the rest is escaped.
+ * Markdown bodies don't need this: the markdown processor renders their links.
+ * @param text Plain text with optional links.
+ * @returns Escaped HTML; links to other sites open in a new tab.
+ */
+export const inlineLinks = (text: string): string => {
+  let html = '';
+  let last = 0;
+  for (const { 0: whole, 1: label, 2: href, index } of text.matchAll(LINK)) {
+    const external = /^https?:/.test(href!) ? ' target="_blank" rel="noopener noreferrer"' : '';
+    html += `${escapeHtml(text.slice(last, index))}<a href="${escapeHtml(href!)}"${external}>${escapeHtml(label!)}</a>`;
+    last = index + whole.length;
+  }
+  return html + escapeHtml(text.slice(last));
+};

@@ -10,6 +10,7 @@ O protótipo (github.com/onenotzero/website) foi reconstruído em Astro como sit
 - **O ícone do site** (favicon e ícone do ecrã principal do telemóvel), o mesmo do site actual, refeito a partir do logótipo.
 - **Instagram e LinkedIn do estúdio** no rodapé, por baixo do email e do telefone, como texto no mesmo estilo (abrem num separador novo).
 - **A morada abre o Google Maps** (num separador novo). No cartão de contacto está sublinhada como o email e o telefone acima dela; no rodapé mantém o aspecto anterior.
+- **Ligações dentro do texto**, como no Google Doc: na biografia de João Bravo da Costa (RIBA Europe Chapter, Architectural Association, os projectos e as publicações) e em Cultura, nas áreas de trabalho (Television Cultural Centre). Aparecem sublinhadas a cheio, num traço fino, e abrem num separador novo. O protótipo não tinha ligações no texto corrido.
 
 ## Como foi reconstruído, e porquê
 
