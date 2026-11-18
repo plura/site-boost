@@ -1,7 +1,7 @@
 ---
 /**
  * Page shell shared by every route: head, global CSS and the site chrome around the page content.
- * Global CSS is imported before any component so component rules win ties, as in the prototype's file order.
+ * Global CSS is imported before any component so component rules win ties.
  */
 import type { ImageMetadata } from 'astro';
 import '../styles/fonts.css';
@@ -51,13 +51,11 @@ const ui = useUi(langOf(Astro.currentLocale));
     <link rel="preload" href="/fonts/MonaSans-900-semi-expanded.woff2" as="font" type="font/woff2" crossorigin />
     <Seo title={title} description={description} image={image} imageAlt={imageAlt} alternates={alternates} />
     <script is:inline>
-      /* Runs before first paint. js: scripts are on (no-JS fallbacks off). marcas=0 hides the provisional markers.
-         via: how the page was reached; after a curtain exit the page starts covered. A prerendered page decides that
-         only when shown. */
+      /* Runs before first paint. js: scripts are on (no-JS fallbacks off). via: how the page was reached; after a
+         curtain exit the page starts covered. A prerendered page decides that only when shown. */
       (function () {
         var html = document.documentElement;
         html.classList.add('js');
-        if (new URLSearchParams(location.search).get('marcas') === '0') html.dataset.marcas = '0';
         function arrive() {
           var state = null;
           try {

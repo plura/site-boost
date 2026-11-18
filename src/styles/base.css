@@ -71,7 +71,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 1px
 [data-theme="claro"], .bst-claro { --fg: #000; --bg: #f6f6f6; }
 [data-theme="escuro"], .bst-escuro { --fg: #f6f6f6; --bg: #000; }
 
-/* placeholder marker */
+/* a link whose destination is not decided yet (href: null in the content) */
 .prov {
   text-decoration-line: underline;
   text-decoration-style: dotted;
@@ -80,7 +80,6 @@ input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 1px
   text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
   cursor: help;
 }
-html[data-marcas="0"] .prov { text-decoration: none; cursor: inherit; }
 
 /* ===================================================================== section */
 .bst-section { display: flex; flex-direction: column; padding: 64px 0; gap: 40px; background: var(--bg); }

@@ -14,7 +14,7 @@
 .bst-row--snap::-webkit-scrollbar { display: none; }
 .bst-row--snap > * { scroll-snap-align: center; }
 .bst-col { position: relative; width: 100%; flex: 0 0 auto; padding: 0 12px; }
-/* GRELHA-GERADA (gen_grid.py) */
+/* generated column and offset classes */
 /* columns: base, xs (<= 580), sm (>= 768), md (>= 1024), lg (>= 1280), xl (>= 1440); -0 = display none */
 .bst-col-0 { display: none; }
 .bst-col-1 { display: block; flex: 0 0 8.333333%; max-width: 8.333333%; }

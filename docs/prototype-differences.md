@@ -24,7 +24,7 @@ O protótipo (github.com/onenotzero/website) foi reconstruído em Astro como sit
 
 ## Mantido como no protótipo
 
-- O texto por confirmar aparece com sublinhado pontilhado; `?marcas=0` esconde as marcas.
+- As ligações ainda sem destino (como «Ver percurso») aparecem com sublinhado pontilhado e não são clicáveis.
 - A caixa de pesquisa não recebe o foco quando a pesquisa abre.
 
 ## Pedido ao estúdio

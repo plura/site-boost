@@ -1,9 +1,6 @@
 /* ===================================================================== images and reveal */
 .bst-img { display: flex; position: relative; overflow: hidden; z-index: 1; }
 .bst-img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
-.bst-img--contain { background: #fff; }
-.bst-img--contain img { object-fit: contain; }
-.bst-img--vazia { background: var(--g3); }
 .bst-img--revela img { translate: 0 25%; transition: translate var(--rise, 1s) var(--rise-ease, ease), scale 1.2s var(--e-out-quint); }
 .bst-img--revela::before {
   content: '';

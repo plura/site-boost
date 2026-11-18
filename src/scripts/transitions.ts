@@ -12,7 +12,7 @@ const CURTAIN_ORDER = [3, 1, 2]; /* lilac, mint, lime: one step per navigation *
 const TRANSITION_CLASSES = ['isTransitioning', 'midTransition', 'hasTransitioned'];
 let navigating = false;
 
-/* back/forward and in-page history jump to the target, as the prototype's router did */
+/* back/forward and in-page history jump to the target instead of the browser's restored position */
 try { history.scrollRestoration = 'manual'; } catch { /* ignore */ }
 
 /**

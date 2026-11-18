@@ -1,9 +1,5 @@
 /* ===================================================================== FullWidthText */
-/* h2 in 8/12 from 1024 with 24 below; h4 full width; CTA column 32 / 40 below (kept even when empty) */
+/* h2 in 8/12 from 1024 with 24 below; h4 full width */
 .bst-s-fwt-h { margin-bottom: 24px; }
-.bst-s-fwt-cta { margin-top: 32px; }
-@media (min-width: 1024px) {
-  .bst-s-fwt-cta { margin-top: 40px; }
-}
 /* a statement set on several lines (consecutive Título 1 paragraphs in the document) */
 .v2-linha { display: block; }

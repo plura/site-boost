@@ -47,4 +47,3 @@
 /* caption fade-up */
 .bst-pcard-t { transition: opacity 1s ease .25s, translate 1s ease .25s; }
 .bst-pcard-l { transition: opacity 1s ease .5s, translate 1s ease .5s; }
-.is-escondida :is(.bst-pcard-t, .bst-pcard-l) { opacity: 0; translate: 0 20px; }

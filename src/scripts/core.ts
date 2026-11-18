@@ -104,9 +104,9 @@ export function startScroll(): void {
 /**
  * Scrolls to an element or position.
  * @param target Element, or y in px.
- * @param smooth Animate (1.4 s, as the prototype's section links) or jump.
+ * @param smooth Animate (1.4 s) or jump.
  */
-export function scrollToTarget(target: HTMLElement | number, smooth: boolean): void {
+function scrollToTarget(target: HTMLElement | number, smooth: boolean): void {
   if (lenis) {
     lenis.scrollTo(target, smooth ? { duration: 1.4 } : { immediate: true, force: true });
     return;

@@ -104,7 +104,7 @@ Cada envio para `main` publica o site. Mudar uma variável só tem efeito na con
 
 ## Rever o texto
 
-Os textos ainda por confirmar e as ligações sem destino aparecem sublinhados a pontos. Para ver o site sem essas marcas, acrescentar `?marcas=0` ao endereço.
+As ligações ainda sem destino (`href: null`, como «Ver percurso») aparecem sublinhadas a pontos e não são clicáveis.
 
 ## Antes de abrir o site ao público
 
