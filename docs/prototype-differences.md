@@ -1,39 +1,39 @@
-# BOOST site: changes from the prototype
+# Site da BOOST: alterações em relação ao protótipo
 
-The prototype (github.com/onenotzero/website) has been rebuilt with Astro as a static site, hosted on Cloudflare. The design, layout and animations are the prototype's: element positions and sizes were measured against it on desktop and phone and match.
+O protótipo (github.com/onenotzero/website) foi reconstruído em Astro como site estático, alojado na Cloudflare. O design, a paginação e as animações são os do protótipo: as posições e os tamanhos dos elementos foram medidos contra ele no computador e no telemóvel e coincidem.
 
-## Added to the prototype
+## Acrescentado ao protótipo
 
-- **An English version** at `/en/`, with every text, photo description and interface label translated. The translations are provisional, to be reviewed by the studio.
-- **A language switcher** (new to the design): a pill in the header, styled like the section pills and placed before the search icon, showing the other language ("EN" on Portuguese pages, "PT" on English ones). It leads to the same page, and the same section, in the other language, and stays visible on phones.
-- **The new address**, Rua do Centro Cultural 15A, 1700-106 Lisboa, in the contact card and the footer.
-- **The address links to Google Maps** (opens in a new tab). In the contact card it is underlined like the e-mail and phone above it; in the footer it looks as before.
+- **Versão em inglês** em `/en/`, com todos os textos, descrições das fotografias e textos da interface traduzidos. As traduções são provisórias e ficam para o estúdio rever.
+- **Botão de língua** (novo no design): uma pílula no cabeçalho, igual às pílulas das secções e colocada antes do ícone de pesquisa, que mostra a outra língua ("EN" nas páginas em português, "PT" nas páginas em inglês). Leva à mesma página, e à mesma secção, na outra língua, e continua visível no telemóvel.
+- **A morada nova**, Rua do Centro Cultural 15A, 1700-106 Lisboa, no cartão de contacto e no rodapé.
+- **A morada abre o Google Maps** (num separador novo). No cartão de contacto está sublinhada como o email e o telefone acima dela; no rodapé mantém o aspecto anterior.
 
-## How it was rebuilt, and why
+## Como foi reconstruído, e porquê
 
-- **Real page addresses.** Each project has its own address (`/projectos/casa-em-west-cliffs/`) and sections are `/#estudio` instead of `#/estudio`. Shared links now show the right title and photo in WhatsApp, LinkedIn and so on, and search engines can index each page once allowed. Old `#/…` links redirect to the new ones.
-- **Opening a project loads a new page.** The curtain or the growing photo still plays and covers the change. Chrome and Edge load the next page in advance, so it is instant; in Safari and Firefox the curtain may stay a moment longer.
-- **Photos are optimised automatically.** The originals are kept; the site serves AVIF/WebP at the size each screen needs instead of the full 11 MB of JPEGs.
-- **Every photo has a description** (for screen readers and search engines), written from the photo inventory.
-- **Each page has its own title, description and preview image.** A project's description is taken from its first paragraph unless one is written for it.
-- **The site reads without JavaScript.** The prototype showed a blank page.
-- **Text is edited in markdown files** in the repository, not imported from the Google Doc.
-- **Photo files were renamed** and grouped by project; the README maps each new name to the original.
+- **Endereços reais.** Cada projecto tem o seu endereço (`/projectos/casa-em-west-cliffs/`) e as secções passam a `/#estudio` em vez de `#/estudio`. Os links partilhados mostram o título e a fotografia certos no WhatsApp, no LinkedIn e afins, e os motores de pesquisa podem indexar cada página quando for permitido. Os links antigos `#/…` redireccionam para os novos.
+- **Abrir um projecto carrega uma página nova.** A cortina ou a fotografia que cresce continuam a tapar a mudança. O Chrome e o Edge carregam a página seguinte antecipadamente, por isso é instantâneo; no Safari e no Firefox a cortina pode ficar um momento mais.
+- **As fotografias são optimizadas automaticamente.** Os originais ficam guardados; o site serve AVIF/WebP no tamanho que cada ecrã precisa, em vez dos 11 MB de JPEG.
+- **Todas as fotografias têm descrição** (para leitores de ecrã e motores de pesquisa), escrita a partir do inventário de fotografias.
+- **Cada página tem título, descrição e imagem de pré-visualização próprios.** A descrição de um projecto vem do primeiro parágrafo, salvo se for escrita uma à parte.
+- **O site lê-se sem JavaScript.** O protótipo mostrava uma página em branco.
+- **Os textos editam-se em ficheiros markdown** no repositório, em vez de serem importados do Google Doc.
+- **Os ficheiros das fotografias mudaram de nome** e estão agrupados por projecto; o README faz a correspondência entre cada nome novo e o original.
 
-## Kept as in the prototype
+## Mantido como no protótipo
 
-- Text still to confirm shows with a dotted underline; `?marcas=0` hides the markers.
-- The search box does not take focus when the search opens.
-- No favicon.
+- O texto por confirmar aparece com sublinhado pontilhado; `?marcas=0` esconde as marcas.
+- A caixa de pesquisa não recebe o foco quando a pesquisa abre.
 
-## Needed from the studio
+## Pedido ao estúdio
 
-- Photo credits, and where they should appear.
-- The destination of "Ver percurso" (João Bravo da Costa).
-- The site's domain.
-- A favicon.
+- Os créditos das fotografias, e onde devem aparecer.
+- O destino de "Ver percurso" (João Bravo da Costa). Sugestão: uma página própria, como as dos projectos, com a biografia completa.
+- O domínio do site.
 
-## Not done yet
+## Ainda por fazer
 
-- Reduced motion (honouring the "reduce motion" system setting: no smooth scroll, custom cursor or page transitions).
-- A photo gallery on project pages (needs a design).
+- A página do percurso, quando houver texto.
+- O favicon.
+- Movimento reduzido (respeitar a opção "reduzir movimento" do sistema: sem scroll suave, cursor próprio nem transições de página).
+- Uma galeria de fotografias nas páginas de projecto (precisa de design).
