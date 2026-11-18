@@ -7,6 +7,7 @@ O protótipo (github.com/onenotzero/website) foi reconstruído em Astro como sit
 - **Versão em inglês** em `/en/`, com todos os textos, descrições das fotografias e textos da interface traduzidos. As traduções são provisórias e ficam para o estúdio rever.
 - **Botão de língua** (novo no design): uma pílula no cabeçalho, igual às pílulas das secções e colocada antes do ícone de pesquisa, que mostra a outra língua ("EN" nas páginas em português, "PT" nas páginas em inglês). Leva à mesma página, e à mesma secção, na outra língua, e continua visível no telemóvel.
 - **A morada nova**, Rua do Centro Cultural 15A, 1700-106 Lisboa, no cartão de contacto e no rodapé.
+- **O ícone do site** (favicon e ícone do ecrã principal do telemóvel), o mesmo do site actual, refeito a partir do logótipo.
 - **A morada abre o Google Maps** (num separador novo). No cartão de contacto está sublinhada como o email e o telefone acima dela; no rodapé mantém o aspecto anterior.
 
 ## Como foi reconstruído, e porquê
@@ -34,6 +35,5 @@ O protótipo (github.com/onenotzero/website) foi reconstruído em Astro como sit
 ## Ainda por fazer
 
 - A página do percurso, quando houver texto.
-- O favicon.
 - Movimento reduzido (respeitar a opção "reduzir movimento" do sistema: sem scroll suave, cursor próprio nem transições de página).
 - Uma galeria de fotografias nas páginas de projecto (precisa de design).

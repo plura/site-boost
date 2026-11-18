@@ -111,4 +111,3 @@ Os textos ainda por confirmar e as ligações sem destino aparecem sublinhados a
 - Definir `SITE_URL` com o domínio definitivo e `ROBOTS_NOINDEX=false`.
 - Créditos das fotografias: os campos existem (`credit` em cada fotografia, `credits` em cada projecto), mas ainda não estão preenchidos nem aparecem no site.
 - Destino da ligação «Ver percurso» (João Bravo da Costa).
-- Ícone do site (favicon): ainda não existe.
