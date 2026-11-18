@@ -1,5 +1,5 @@
 ---
-/** Black footer: wordmark, every section link, e-mail and phone, address. */
+/** Black footer: wordmark, every section link, e-mail, phone and the studio's profiles, address. */
 import { langOf, useUi } from '../../i18n/ui';
 import { homeUrl } from '../../i18n/routes';
 import { getSite } from '../../lib/content';
@@ -11,7 +11,7 @@ const lang = langOf(Astro.currentLocale);
 
 const ui = useUi(lang);
 const nav = await getNav(lang);
-const { contact } = await getSite(lang);
+const { contact, social } = await getSite(lang);
 const links = [nav.projects, nav.studio, nav.method, nav.areas, nav.contact];
 ---
 
@@ -30,6 +30,13 @@ const links = [nav.projects, nav.studio, nav.method, nav.areas, nav.contact];
     <div class="bst-col bst-col-12 bst-col-md-6 bst-footer-social">
       <a class="cta-small" href={`mailto:${contact.email}`}>{contact.email}</a>
       <a class="cta-small" href={`tel:${contact.phone.replace(/\s+/g, '')}`}>{contact.phone}</a>
+      {
+        social.map(profile => (
+          <a class="cta-small" href={profile.href} target="_blank" rel="noopener noreferrer">
+            {profile.label}
+          </a>
+        ))
+      }
     </div>
     <div class="bst-col bst-col-12 bst-col-md-6 bst-footer-copy">
       {
