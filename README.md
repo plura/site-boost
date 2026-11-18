@@ -1,6 +1,6 @@
 # BOOST — site
 
-Site da BOOST, estúdio de arquitectura em Lisboa. Feito com [Astro](https://astro.build), gera páginas estáticas e é publicado no Cloudflare Pages.
+Site da BOOST, estúdio de arquitectura em Lisboa. Feito com [Astro](https://astro.build), gera páginas estáticas e é publicado como Worker do Cloudflare.
 
 ## Correr localmente
 
@@ -48,9 +48,9 @@ Basta guardar o original; o site gera as versões AVIF/WebP nos tamanhos necess�
 
 **Versão inglesa.** Está em `/en/` (`/en/projects/<slug>/`). Cada `en.md` tem só os campos traduzidos (nomes, títulos, textos, textos alternativos das fotografias, rótulos das ligações) e o texto; o resto (tipologia, estado, ordem, fotografias, endereços das ligações) vem do `pt.md`. As listas correspondem às do `pt.md` pela ordem: a terceira fotografia do `en.md` é a terceira do `pt.md`. Um campo do `pt.md` que não exista no `en.md` aparece em português. As traduções actuais são provisórias. O botão EN/PT no cabeçalho leva à mesma página (e à mesma secção) na outra língua.
 
-### Fotografias do protótipo
+### Nomes originais das fotografias
 
-Os caminhos sem pasta indicada são relativos a `src/assets/images/`.
+As fotografias foram renomeadas; esta tabela ajuda a encontrar o original (por exemplo, para os créditos). Os caminhos sem pasta indicada são relativos a `src/assets/images/`.
 
 | Original | No site |
 |---|---|
@@ -89,10 +89,10 @@ Variáveis de construção (Settings → Build → Variables and secrets):
 | Variável | Valor |
 |---|---|
 | `SITE_URL` | endereço público: o `https://site-boost.<subdomínio>.workers.dev` até haver domínio, depois `https://booststudio.pt` |
-| `ROBOTS_NOINDEX` | `true` enquanto o site não deve aparecer nos motores de busca; `false` para o abrir |
+| `ROBOTS_NOINDEX` | `true` enquanto o site não deve aparecer nos motores de busca; `false` para o abrir (o `robots.txt` passa então a indicar o `sitemap.xml`) |
 | `NODE_VERSION` | `24`, se a construção não ler o `.nvmrc` |
 
-Cada envio para `main` publica o site. Mudar uma variável só tem efeito na construção seguinte.
+Cada envio para `main` publica o site; os outros ramos geram um endereço de pré-visualização (Worker → Deployments). Se a construção falhar, o site anterior continua online. Mudar uma variável só tem efeito na construção seguinte.
 
 ### Ligar o domínio
 
@@ -102,12 +102,9 @@ Cada envio para `main` publica o site. Mudar uma variável só tem efeito na con
 4. Com o domínio activo: Worker → Settings → Domains & Routes → Add → Custom domain, com o domínio e o `www`.
 5. Mudar `SITE_URL` para o domínio e voltar a construir.
 
-## Rever o texto
-
-As ligações ainda sem destino (`href: null`, como «Ver percurso») aparecem sublinhadas a pontos e não são clicáveis.
-
 ## Antes de abrir o site ao público
 
 - Definir `SITE_URL` com o domínio definitivo e `ROBOTS_NOINDEX=false`.
+- Registar o domínio no Google Search Console e submeter `https://booststudio.pt/sitemap.xml`.
 - Créditos das fotografias: os campos existem (`credit` em cada fotografia, `credits` em cada projecto), mas ainda não estão preenchidos nem aparecem no site.
 - Destino da ligação «Ver percurso» (João Bravo da Costa).
