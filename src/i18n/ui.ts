@@ -24,7 +24,7 @@ const pt = {
     viewAll: 'Ver projectos'
   },
   contactForm: {
-    open: 'Enviar mensagem',
+    open: 'Formulário de contacto',
     heading: 'Fale connosco',
     name: 'Nome',
     email: 'E-mail',
@@ -83,7 +83,7 @@ const en: UiStrings = {
     viewAll: 'View projects'
   },
   contactForm: {
-    open: 'Send a message',
+    open: 'Contact form',
     heading: 'Get in touch',
     name: 'Name',
     email: 'Email',
