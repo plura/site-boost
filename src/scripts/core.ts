@@ -125,16 +125,8 @@ export function scrollToHash(hash: string, smooth: boolean): void {
   scrollToTarget(el ?? 0, smooth);
 }
 
-/* ------------------------------------------------------------------ overlays (menu, search) */
+/* ------------------------------------------------------------------ overlays (menu, search, contact form) */
 const overlayClosers = new Set<(immediate: boolean) => void>();
-
-/**
- * Registers an overlay so navigation can close it.
- * @param close Closes the overlay; `immediate` skips its transition.
- */
-export function registerOverlay(close: (immediate: boolean) => void): void {
-  overlayClosers.add(close);
-}
 
 /**
  * Closes every open overlay.
@@ -144,13 +136,55 @@ export function closeOverlays(immediate = false): void {
   overlayClosers.forEach(close => close(immediate));
 }
 
+export interface Overlay {
+  /** Opens the overlay. */
+  show(): void;
+  /** Closes it; `immediate` skips the transition (navigation). */
+  hide(immediate?: boolean): void;
+}
+
 /**
- * Applies a class change with transitions off for that frame (an overlay closing as the page changes).
- * @param el Overlay root.
+ * Wires an overlay: `[data-open=name]` opens it (instead of following a link), `[data-close=name]`, Escape, a click
+ * on the backdrop (the root itself) and navigation close it. Opening closes any other overlay (the form opened from
+ * the menu). While open it is reachable and the page behind stops.
+ * @param root Overlay root, closed in the markup (`is-fechado`, `aria-hidden`, `inert`).
+ * @param name Name used by the data-open / data-close hooks.
+ * @param hooks Component work done on opening (before the transition starts) and on closing.
+ * @returns Controls to open and close it.
  */
-export function withoutTransition(el: HTMLElement): void {
-  el.classList.add('bst-sem-transicao');
-  nextPaint(() => el.classList.remove('bst-sem-transicao'));
+export function overlay(root: HTMLElement, name: string, hooks: { onShow?(): void; onHide?(): void } = {}): Overlay {
+  let open = false;
+  const show = (): void => {
+    if (open) return;
+    overlayClosers.forEach(close => close !== hide && close(false));
+    open = true;
+    hooks.onShow?.();
+    root.classList.remove('is-fechado');
+    root.removeAttribute('aria-hidden');
+    root.inert = false;
+    stopScroll();
+  };
+  const hide = (immediate = false): void => {
+    if (!open) return;
+    open = false;
+    // transitions off for that frame, so an overlay closing as the page changes is gone at once
+    if (immediate) {
+      root.classList.add('bst-sem-transicao');
+      nextPaint(() => root.classList.remove('bst-sem-transicao'));
+    }
+    root.classList.add('is-fechado');
+    root.setAttribute('aria-hidden', 'true');
+    if (document.activeElement instanceof HTMLElement && root.contains(document.activeElement)) document.activeElement.blur();
+    root.inert = true;
+    hooks.onHide?.();
+    startScroll();
+  };
+  document.querySelectorAll(`[data-open="${name}"]`).forEach(el => el.addEventListener('click', e => { e.preventDefault(); show(); }));
+  root.querySelectorAll(`[data-close="${name}"]`).forEach(el => el.addEventListener('click', () => hide()));
+  root.addEventListener('click', e => { if (e.target === root) hide(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && open) hide(); });
+  overlayClosers.add(hide);
+  return { show, hide };
 }
 
 /* ------------------------------------------------------------------ resize and late layout */

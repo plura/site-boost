@@ -25,6 +25,8 @@ const pt = {
   },
   contactForm: {
     open: 'Formulário de contacto',
+    /* beside "Contacto" in the menu and footer */
+    short: 'Formulário',
     heading: 'Fale connosco',
     name: 'Nome',
     email: 'E-mail',
@@ -84,6 +86,7 @@ const en: UiStrings = {
   },
   contactForm: {
     open: 'Contact form',
+    short: 'Form',
     heading: 'Get in touch',
     name: 'Name',
     email: 'Email',

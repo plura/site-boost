@@ -53,9 +53,9 @@ const messages = { sending: t.sending, ...t.errors, failed: t.errors.failed.repl
 </div>
 
 <script>
-  /* Opens from any [data-open="contact"] link instead of following its mailto:; closes on ×, Escape, a click beside
-     the panel, or navigation, keeping what was typed. Turnstile runs invisibly and only shows if it needs the visitor. */
-  import { noHover, nextPaint, registerOverlay, startScroll, stopScroll, withoutTransition } from '../../scripts/core';
+  /* Opening and closing come from overlay() (closing keeps what was typed). Turnstile runs invisibly and only shows
+     if it needs the visitor. */
+  import { noHover, nextPaint, overlay } from '../../scripts/core';
 
   interface Turnstile {
     render(el: HTMLElement, options: object): string;
@@ -73,7 +73,6 @@ const messages = { sending: t.sending, ...t.errors, failed: t.errors.failed.repl
   if (root && form && check && status && done && send) {
     const messages = JSON.parse(form.dataset.messages ?? '{}') as Messages;
     const w = window as Window & { turnstile?: Turnstile; bstTurnstileReady?: () => void };
-    let open = false;
     let sending = false;
     let widget = '';
     let token = '';
@@ -113,30 +112,16 @@ const messages = { sending: t.sending, ...t.errors, failed: t.errors.failed.repl
 
     const say = (text: string): void => { status.textContent = text; };
 
-    const show = (): void => {
-      if (open) return;
-      open = true;
-      form.hidden = false;
-      done.hidden = true;
-      say('');
-      root.classList.remove('is-fechado');
-      root.removeAttribute('aria-hidden');
-      root.inert = false;
-      stopScroll();
-      loadCheck();
-      // no focus on touch screens, where it would pop the keyboard over the panel
-      if (!noHover()) nextPaint(() => form.querySelector<HTMLInputElement>('input')?.focus());
-    };
-    const hide = (immediate = false): void => {
-      if (!open) return;
-      open = false;
-      if (immediate) withoutTransition(root);
-      root.classList.add('is-fechado');
-      root.setAttribute('aria-hidden', 'true');
-      if (document.activeElement instanceof HTMLElement && root.contains(document.activeElement)) document.activeElement.blur();
-      root.inert = true;
-      startScroll();
-    };
+    overlay(root, 'contact', {
+      onShow: () => {
+        form.hidden = false;
+        done.hidden = true;
+        say('');
+        loadCheck();
+        // no focus on touch screens, where it would pop the keyboard over the panel
+        if (!noHover()) nextPaint(() => form.querySelector<HTMLInputElement>('input')?.focus());
+      }
+    });
 
     form.addEventListener('submit', async e => {
       e.preventDefault();
@@ -169,13 +154,5 @@ const messages = { sending: t.sending, ...t.errors, failed: t.errors.failed.repl
       form.hidden = true;
       done.hidden = false;
     });
-
-    document.querySelectorAll('[data-open="contact"]').forEach(link =>
-      link.addEventListener('click', e => { e.preventDefault(); show(); })
-    );
-    root.querySelector('[data-close="contact"]')?.addEventListener('click', () => hide());
-    root.addEventListener('click', e => { if (e.target === root) hide(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && open) hide(); });
-    registerOverlay(hide);
   }
 </script>

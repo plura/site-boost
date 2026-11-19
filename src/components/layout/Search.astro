@@ -110,7 +110,7 @@ const pageHits = [
 <script>
   /* Every query word must start a word of the entry (accent- and case-insensitive); at most 15 hits, in index order.
      Featured projects show when the query is empty or finds nothing, replaying their reveal each time. */
-  import { registerOverlay, withoutTransition } from '../../scripts/core';
+  import { overlay } from '../../scripts/core';
   import { reveal } from '../../scripts/reveal';
   import { wordsOf } from '../../lib/search';
 
@@ -126,7 +126,6 @@ const pageHits = [
     const hits = [...list.querySelectorAll<HTMLElement>('.bst-search-hit')].map(el => ({ el, words: (el.dataset.words ?? '').split(' ') }));
     const playReveals = (scope: HTMLElement): (() => void)[] =>
       [...scope.querySelectorAll<HTMLElement>('[data-reveal]')].map(box => reveal(box, 'mount'));
-    let open = false;
     let featuredOn = false;
     let hitCancels: (() => void)[] = [];
     let featuredCancels: (() => void)[] = [];
@@ -161,34 +160,17 @@ const pageHits = [
       });
     }
 
-    const show = (): void => {
-      if (open) return;
-      open = true;
-      input.value = '';
-      hideFeatured();
-      update('');
-      panel.scrollTop = 0;
-      root.classList.remove('is-fechado');
-      root.removeAttribute('aria-hidden');
-      root.inert = false;
-    };
-    const hide = (immediate = false): void => {
-      if (!open) return;
-      open = false;
-      if (immediate) withoutTransition(root);
-      root.classList.add('is-fechado');
-      root.setAttribute('aria-hidden', 'true');
-      if (document.activeElement instanceof HTMLElement && root.contains(document.activeElement)) document.activeElement.blur();
-      root.inert = true;
-    };
-
     featured.hidden = true;
-    document.querySelectorAll('[data-open="search"]').forEach(b => b.addEventListener('click', show));
-    root.querySelector('[data-close="search"]')?.addEventListener('click', () => hide());
+    overlay(root, 'search', {
+      onShow: () => {
+        input.value = '';
+        hideFeatured();
+        update('');
+        panel.scrollTop = 0;
+      }
+    });
     input.addEventListener('input', () => update(input.value));
     clear.addEventListener('click', () => { input.value = ''; input.focus(); update(''); });
     root.querySelector('form')?.addEventListener('submit', e => e.preventDefault());
-    document.addEventListener('keydown', e => { if (e.key === 'Escape' && open) hide(); });
-    registerOverlay(hide);
   }
 </script>
