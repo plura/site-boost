@@ -21,3 +21,4 @@ As fotografias foram renomeadas ao montar o site; esta tabela ajuda a encontrar 
 | `imgi_9_ALEGROSINTRA_006.jpg` | `alegro-sintra/atrio.jpg` |
 | `imgi_6_BOOST-AC60_IMG_2179.jpg` | `ac60/escritorio.jpg` |
 | `imgi_3_BOOST-AAA23_001.jpg` | `aaa23/atrio-arcos.jpg` |
+| enviada pelo estúdio em 2026-11-19, sem nome nem projecto | `metodo/escada-madeira.jpg` |

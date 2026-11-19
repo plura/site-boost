@@ -16,7 +16,7 @@ O protótipo (github.com/onenotzero/website) foi reconstruído em Astro como sit
 
 ## Alterado a pedido do estúdio
 
-- **Método** deixa de ter a fotografia (o interior revestido a madeira) entre a introdução e os parágrafos. Se houver outra, basta acrescentá-la no conteúdo.
+- **Método** tem outra fotografia entre a introdução e os parágrafos: a escada em madeira, em vez do interior revestido a madeira.
 
 ## Como foi reconstruído, e porquê
 
