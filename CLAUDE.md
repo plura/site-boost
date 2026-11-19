@@ -1,6 +1,6 @@
 # BOOST site
 
-Website of BOOST, an architecture studio in Lisbon. European Portuguese (pt-PT). Astro, static output, deployed as a Cloudflare Worker with static assets (`wrangler.jsonc`). It starts as the temporary site and will grow into the definitive one: build for the long term.
+Website of BOOST, an architecture studio in Lisbon. European Portuguese (pt-PT). Astro, static output, deployed as a Cloudflare Worker with static assets (`wrangler.jsonc`); `worker/index.ts` runs only for `/api/*` (the contact form: Turnstile check, Resend e-mail). It starts as the temporary site and will grow into the definitive one: build for the long term.
 
 ## Design
 
@@ -10,7 +10,7 @@ The site is the source of truth. The design is the client's: do not change it wi
 
 ## Rules
 
-- Static output only. No UI framework unless truly needed. No SPA router: real pages, small component scripts.
+- Static output only; server code stays in `worker/` and serves no pages. No UI framework unless truly needed. No SPA router: real pages, small component scripts.
 - Content lives in content collections (markdown + zod schemas in `src/content.config.ts`), never hard-coded in components.
 - One folder per entry, one file per language: `pt.md` holds every field, `en.md` only translated fields (strict schemas in the `*En` collections; lists align with pt by position). `lib/content.ts` lays the translation over pt. The folder name is the id and the URL slug.
 - Components read the page language with `langOf(Astro.currentLocale)`; addresses and section anchors per language live in `src/i18n/routes.ts`. Pages are thin wrappers around `src/views/`.
@@ -40,6 +40,7 @@ The site is the source of truth. The design is the client's: do not change it wi
 
 ```
 astro.config.mjs        site URL, env schema
+worker/index.ts         Cloudflare Worker for /api/* (contact form)
 public/                 fonts (Mona Sans, Inter), icons, _headers
 docs/                   content editing, deploy, photo names, prototype differences (pt-PT)
 src/

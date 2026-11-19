@@ -1,4 +1,4 @@
-// Cloudflare Workers, static assets only: serves the Astro build (dist/), no server code.
+// Cloudflare Worker: serves the Astro build (dist/) as static assets; only /api/* runs worker/index.ts (contact form).
 // Unknown paths get 404.html; /projectos/x redirects to /projectos/x/ (the default html_handling).
 {
   "$schema": "node_modules/wrangler/config-schema.json",
@@ -7,8 +7,16 @@
   // the site-boost.<subdomain>.workers.dev address (the temporary link) and per-branch preview URLs
   "workers_dev": true,
   "preview_urls": true,
+  "main": "worker/index.ts",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // contact form recipient and sender (a domain verified in Resend); the keys are secrets, see docs/deploy.md
+  "vars": {
+    "CONTACT_TO": "boost@booststudio.pt",
+    "CONTACT_FROM": "Site BOOST <site@booststudio.pt>"
   }
 }

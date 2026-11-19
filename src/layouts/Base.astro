@@ -15,6 +15,7 @@ import Seo from '../components/layout/Seo.astro';
 import Header from '../components/layout/Header.astro';
 import Menu from '../components/layout/Menu.astro';
 import Search from '../components/layout/Search.astro';
+import ContactForm from '../components/layout/ContactForm.astro';
 import Cursor from '../components/layout/Cursor.astro';
 import Footer from '../components/layout/Footer.astro';
 import Band from '../components/layout/Band.astro';
@@ -82,6 +83,7 @@ const ui = useUi(langOf(Astro.currentLocale));
       <Header alternates={alternates} />
       <Menu />
       <Search />
+      <ContactForm />
       <main id="app"><slot /></main>
       <Cursor />
       <Footer />

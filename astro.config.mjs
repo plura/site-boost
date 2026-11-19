@@ -33,7 +33,9 @@ export default defineConfig({
   i18n: { locales: ['pt', 'en'], defaultLocale: 'pt', routing: { prefixDefaultLocale: false } },
   env: {
     schema: {
-      ROBOTS_NOINDEX: envField.boolean({ context: 'server', access: 'public', default: true })
+      ROBOTS_NOINDEX: envField.boolean({ context: 'server', access: 'public', default: true }),
+      // contact form; the default is Cloudflare's test key, which always passes (pairs with the test secret)
+      TURNSTILE_SITE_KEY: envField.string({ context: 'client', access: 'public', default: '1x00000000000000000000AA' })
     }
   }
 });

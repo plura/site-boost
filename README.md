@@ -1,6 +1,6 @@
 # BOOST — site
 
-Site da BOOST, estúdio de arquitectura em Lisboa, em português e inglês. Feito com [Astro](https://astro.build): gera páginas estáticas, sem servidor nem base de dados, publicadas como Worker do Cloudflare a cada envio para `main`.
+Site da BOOST, estúdio de arquitectura em Lisboa, em português e inglês. Feito com [Astro](https://astro.build): gera páginas estáticas, sem base de dados, publicadas como Worker do Cloudflare a cada envio para `main`. O único código no servidor recebe o formulário de contacto.
 
 ## Correr localmente
 
@@ -11,6 +11,7 @@ npm install
 npm run dev        # http://localhost:4321, recarrega ao editar
 npm run build      # verifica os tipos e gera o site em dist/
 npm run preview    # serve dist/ tal como vai ser publicado
+npm run preview:worker  # idem, com o Worker (formulário de contacto) em http://localhost:8787; requer .dev.vars
 ```
 
 ## Como está organizado
@@ -33,6 +34,7 @@ src/
   pages/            rotas (finas: só chamam as views)
   scripts/          scripts do browser
   styles/           CSS global (tokens, tipos de letra, grelha) e por componente
+worker/             Worker do Cloudflare: o formulário de contacto (/api/contact)
 public/             tipos de letra, ícones, _headers
 docs/               documentação detalhada
 ```

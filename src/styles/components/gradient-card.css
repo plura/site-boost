@@ -8,5 +8,6 @@
   .bst-s-gc { padding: 40px; }
   .bst-s-gc-media { margin-top: 0; padding: 0; }
 }
+.bst-s-gc-cta :is(.v2-morada, .bst-s-gc-msg) { margin-top: 12px; }
 /* the address may run longer than the card is wide: as a link it wraps, unlike the e-mail and phone */
-.bst-s-gc-cta .v2-morada { margin-top: 12px; white-space: normal; }
+.bst-s-gc-cta .v2-morada { white-space: normal; }

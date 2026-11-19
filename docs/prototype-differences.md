@@ -12,6 +12,12 @@ O protótipo (github.com/onenotzero/website) foi reconstruído em Astro como sit
 - **A morada abre o Google Maps** (num separador novo). No cartão de contacto está sublinhada como o email e o telefone acima dela; no rodapé mantém o aspecto anterior.
 - **Ligações dentro do texto**, como no Google Doc: na biografia de João Bravo da Costa (RIBA Europe Chapter, Architectural Association, os projectos e as publicações) e em Cultura, nas áreas de trabalho (Television Cultural Centre). Aparecem sublinhadas a cheio, num traço fino, e abrem num separador novo. O protótipo não tinha ligações no texto corrido.
 
+- **Formulário de contacto** (novo no design): a ligação «Enviar mensagem», por baixo da morada no cartão de contacto, abre um painel por cima da página, com o mesmo fundo desfocado da pesquisa, onde se escreve nome, e-mail, telefone (opcional) e mensagem. A mensagem chega por e-mail ao estúdio, e responder-lhe responde a quem escreveu. Uma verificação do Cloudflare, normalmente invisível, trava os envios automáticos. Sem JavaScript, a ligação abre o programa de e-mail.
+
+## Alterado a pedido do estúdio
+
+- **Método** deixa de ter a fotografia (o interior revestido a madeira) entre a introdução e os parágrafos. Se houver outra, basta acrescentá-la no conteúdo.
+
 ## Como foi reconstruído, e porquê
 
 - **Endereços reais.** Cada projecto tem o seu endereço (`/projectos/casa-em-west-cliffs/`) e as secções passam a `/#estudio` em vez de `#/estudio`. Os links partilhados mostram o título e a fotografia certos no WhatsApp, no LinkedIn e afins, e os motores de pesquisa podem indexar cada página quando for permitido.- **Abrir um projecto carrega uma página nova.** A cortina ou a fotografia que cresce continuam a tapar a mudança. O Chrome e o Edge carregam a página seguinte antecipadamente, por isso é instantâneo; no Safari e no Firefox a cortina pode ficar um momento mais.
@@ -32,6 +38,7 @@ O protótipo (github.com/onenotzero/website) foi reconstruído em Astro como sit
 - Os créditos das fotografias, e onde devem aparecer.
 - O destino de "Ver percurso" (João Bravo da Costa). Sugestão: uma página própria, como as dos projectos, com a biografia completa.
 - O domínio do site.
+- Uma política de privacidade, para ligar a partir do formulário de contacto.
 
 ## Ainda por fazer
 

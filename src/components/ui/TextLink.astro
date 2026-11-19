@@ -17,9 +17,11 @@ interface Props {
   size?: 'regular' | 'small';
   /** Extra classes. */
   class?: string;
+  /** Extra attributes on the link (data hooks). */
+  [attr: `data-${string}`]: string | undefined;
 }
 
-const { label, href, size = 'regular', class: cls } = Astro.props;
+const { label, href, size = 'regular', class: cls, ...rest } = Astro.props;
 const external = href != null && /^https?:/.test(href);
 const classes = ['bst-link', `bst-link--${size}`, cls];
 ---
@@ -30,7 +32,7 @@ const classes = ['bst-link', `bst-link--${size}`, cls];
       <span>{label}</span>
     </span>
   ) : (
-    <a class:list={classes} href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
+    <a class:list={classes} href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined} {...rest}>
       <span>{label}</span>
     </a>
   )

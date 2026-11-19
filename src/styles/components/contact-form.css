@@ -1,0 +1,44 @@
+/* ===================================================================== contact form overlay (backdrop and panel: overlay.css) */
+.bst-contacto { --veu: var(--g2); }
+.bst-contacto-painel {
+  width: calc(100% - 112px);
+  max-width: 1040px;
+  max-height: calc(100vh - 112px);
+  max-height: calc(100dvh - 112px);
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.bst-contacto-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+.bst-contacto-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin: 0; }
+
+.bst-campo { display: flex; flex-direction: column; gap: 4px; }
+.bst-campo > :is(input, textarea) {
+  width: 100%;
+  padding: 6px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--c-tinta-20);
+  border-radius: 0;
+  background: transparent;
+  color: #000;
+  font-family: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color .3s ease;
+}
+.bst-campo > textarea { min-height: 5lh; resize: vertical; field-sizing: content; }
+.bst-campo > :is(input, textarea):focus-visible { outline: none; border-bottom-color: #000; }
+.bst-campo > :user-invalid { border-bottom-color: #b3261e; }
+
+.bst-contacto-pe { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px 24px; }
+.bst-contacto-pe button:disabled { opacity: .4; pointer-events: none; }
+:is(.bst-contacto-check, .bst-contacto-estado):empty { display: none; }
+
+@media (min-width: 768px) {
+  .bst-contacto-form { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; }
+  .bst-contacto-form > :is(.bst-campo--largo, .bst-contacto-check, .bst-contacto-pe, .bst-contacto-estado) { grid-column: 1 / -1; }
+}
+@media (max-width: 768px) {
+  .bst-contacto-painel { width: calc(100% - 48px); max-height: calc(100vh - 48px); max-height: calc(100dvh - 48px); padding: 24px; gap: 32px; }
+}

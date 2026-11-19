@@ -1,0 +1,181 @@
+---
+/**
+ * Contact form overlay, opened by any [data-open="contact"] link (a mailto: link, which is what remains without
+ * scripts). Posts to the Worker's /api/contact; Cloudflare Turnstile loads on the first open to check the sender.
+ */
+import { TURNSTILE_SITE_KEY } from 'astro:env/client';
+import { langOf, useUi } from '../../i18n/ui';
+import { getSite } from '../../lib/content';
+import IconButton from '../ui/IconButton.astro';
+import '../../styles/components/overlay.css';
+import '../../styles/components/contact-form.css';
+
+const lang = langOf(Astro.currentLocale);
+
+const ui = useUi(lang);
+const t = ui.contactForm;
+const { contact } = await getSite(lang);
+const messages = { sending: t.sending, ...t.errors, failed: t.errors.failed.replace('{email}', contact.email) };
+---
+
+<div class="bst-contacto bst-veu bst-claro is-fechado" aria-hidden="true" inert>
+  <div class="bst-contacto-painel bst-veu-painel" role="dialog" aria-modal="true" aria-labelledby="bst-contacto-t" data-lenis-prevent>
+    <div class="bst-contacto-topo">
+      <h4 id="bst-contacto-t">{t.heading}</h4>
+      <IconButton icon="fechar" label={ui.aria.close} data-close="contact" />
+    </div>
+    <form class="bst-contacto-form" action="/api/contact" method="post" data-sitekey={TURNSTILE_SITE_KEY} data-messages={JSON.stringify(messages)}>
+      <label class="bst-campo">
+        <span class="cta-small">{t.name}</span>
+        <input class="b-1" name="name" autocomplete="name" required maxlength="200" />
+      </label>
+      <label class="bst-campo">
+        <span class="cta-small">{t.email}</span>
+        <input class="b-1" name="email" type="email" autocomplete="email" required maxlength="254" />
+      </label>
+      <label class="bst-campo">
+        <span class="cta-small">{t.phone} <span class="light">({t.optional})</span></span>
+        <input class="b-1" name="phone" type="tel" autocomplete="tel" maxlength="40" />
+      </label>
+      <label class="bst-campo bst-campo--largo">
+        <span class="cta-small">{t.message}</span>
+        <textarea class="b-1" name="message" rows="5" required maxlength="5000"></textarea>
+      </label>
+      <div class="bst-contacto-check"></div>
+      <div class="bst-contacto-pe">
+        <p class="b-3 light">{t.privacy}</p>
+        <button type="submit" class="bst-link bst-link--regular"><span>{t.send}</span></button>
+      </div>
+      <p class="b-3 bst-contacto-estado" role="status"></p>
+    </form>
+    <p class="b-1 bst-contacto-ok" role="status" hidden>{t.sent}</p>
+  </div>
+</div>
+
+<script>
+  /* Opens from any [data-open="contact"] link instead of following its mailto:; closes on ×, Escape, a click beside
+     the panel, or navigation, keeping what was typed. Turnstile runs invisibly and only shows if it needs the visitor. */
+  import { noHover, nextPaint, registerOverlay, startScroll, stopScroll, withoutTransition } from '../../scripts/core';
+
+  interface Turnstile {
+    render(el: HTMLElement, options: object): string;
+    reset(id: string): void;
+  }
+  type Messages = Record<'sending' | 'invalid' | 'check' | 'failed', string>;
+
+  const root = document.querySelector<HTMLElement>('.bst-contacto');
+  const form = root?.querySelector<HTMLFormElement>('form');
+  const check = root?.querySelector<HTMLElement>('.bst-contacto-check');
+  const status = root?.querySelector<HTMLElement>('.bst-contacto-estado');
+  const done = root?.querySelector<HTMLElement>('.bst-contacto-ok');
+  const send = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+  if (root && form && check && status && done && send) {
+    const messages = JSON.parse(form.dataset.messages ?? '{}') as Messages;
+    const w = window as Window & { turnstile?: Turnstile; bstTurnstileReady?: () => void };
+    let open = false;
+    let sending = false;
+    let widget = '';
+    let token = '';
+    let onToken: ((value: string) => void) | null = null;
+
+    const setToken = (value: string): void => {
+      token = value;
+      if (value) onToken?.(value);
+    };
+
+    /* the script loads once, on the first open, so pages (and their prerenders) stay free of it */
+    function loadCheck(): void {
+      if (w.bstTurnstileReady) return;
+      w.bstTurnstileReady = () => {
+        widget = w.turnstile!.render(check!, {
+          sitekey: form!.dataset.sitekey,
+          appearance: 'interaction-only',
+          callback: setToken,
+          'expired-callback': () => setToken(''),
+          'error-callback': () => setToken('')
+        });
+      };
+      const script = document.createElement('script');
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=bstTurnstileReady';
+      script.async = true;
+      document.head.append(script);
+    }
+
+    /* the current token, or the next one; '' after 15 s without one */
+    const nextToken = (): Promise<string> =>
+      token
+        ? Promise.resolve(token)
+        : new Promise(resolve => {
+            const timer = setTimeout(() => { onToken = null; resolve(''); }, 15000);
+            onToken = value => { clearTimeout(timer); onToken = null; resolve(value); };
+          });
+
+    const say = (text: string): void => { status.textContent = text; };
+
+    const show = (): void => {
+      if (open) return;
+      open = true;
+      form.hidden = false;
+      done.hidden = true;
+      say('');
+      root.classList.remove('is-fechado');
+      root.removeAttribute('aria-hidden');
+      root.inert = false;
+      stopScroll();
+      loadCheck();
+      // no focus on touch screens, where it would pop the keyboard over the panel
+      if (!noHover()) nextPaint(() => form.querySelector<HTMLInputElement>('input')?.focus());
+    };
+    const hide = (immediate = false): void => {
+      if (!open) return;
+      open = false;
+      if (immediate) withoutTransition(root);
+      root.classList.add('is-fechado');
+      root.setAttribute('aria-hidden', 'true');
+      if (document.activeElement instanceof HTMLElement && root.contains(document.activeElement)) document.activeElement.blur();
+      root.inert = true;
+      startScroll();
+    };
+
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (sending) return;
+      sending = true;
+      send.disabled = true;
+      say(messages.sending);
+      let error: keyof Messages | null = null;
+      const value = await nextToken();
+      if (!value) error = 'check';
+      else {
+        const data = new FormData(form);
+        data.set('cf-turnstile-response', value);
+        try {
+          const res = await fetch(form.action, { method: 'POST', body: data });
+          const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: keyof Messages };
+          if (!body.ok) error = body.error && body.error in messages ? body.error : 'failed';
+        } catch {
+          error = 'failed';
+        }
+        // a token works once
+        setToken('');
+        if (widget) w.turnstile?.reset(widget);
+      }
+      sending = false;
+      send.disabled = false;
+      if (error) return say(messages[error]);
+      say('');
+      form.reset();
+      form.hidden = true;
+      done.hidden = false;
+    });
+
+    document.querySelectorAll('[data-open="contact"]').forEach(link =>
+      link.addEventListener('click', e => { e.preventDefault(); show(); })
+    );
+    root.querySelector('[data-close="contact"]')?.addEventListener('click', () => hide());
+    root.addEventListener('click', e => { if (e.target === root) hide(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && open) hide(); });
+    registerOverlay(hide);
+  }
+</script>

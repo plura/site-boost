@@ -1,6 +1,9 @@
 ---
-/** Contact: the lime card with the e-mail, phone and address (a link to the map when the site has one). */
-import { langOf } from '../../i18n/ui';
+/**
+ * Contact: the lime card with the e-mail, phone, address (a link to the map when the site has one) and the link
+ * that opens the contact form (a mailto: link without scripts).
+ */
+import { langOf, useUi } from '../../i18n/ui';
 import { getSection, getSite } from '../../lib/content';
 import { ANCHORS } from '../../i18n/routes';
 import GradientCard from '../sections/GradientCard.astro';
@@ -8,6 +11,7 @@ import TextLink from '../ui/TextLink.astro';
 
 const lang = langOf(Astro.currentLocale);
 
+const ui = useUi(lang);
 const { data } = await getSection('contact', lang);
 const { contact } = await getSite(lang);
 ---
@@ -23,5 +27,6 @@ const { contact } = await getSite(lang);
         <p class="cta-large v2-morada">{contact.address}</p>
       )
     }
+    <TextLink label={ui.contactForm.open} href={`mailto:${contact.email}`} class="bst-s-gc-msg" data-open="contact" />
   </Fragment>
 </GradientCard>

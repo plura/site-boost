@@ -23,6 +23,25 @@ const pt = {
     view: 'Ver projecto',
     viewAll: 'Ver projectos'
   },
+  contactForm: {
+    open: 'Enviar mensagem',
+    heading: 'Fale connosco',
+    name: 'Nome',
+    email: 'E-mail',
+    phone: 'Telefone',
+    optional: 'opcional',
+    message: 'Mensagem',
+    privacy: 'Usamos estes dados apenas para responder à sua mensagem.',
+    send: 'Enviar',
+    sending: 'A enviar…',
+    sent: 'Obrigado. Responderemos em breve.',
+    /* {email} is replaced by the studio's address */
+    errors: {
+      invalid: 'Verifique os campos e tente de novo.',
+      check: 'Não foi possível confirmar o envio. Tente de novo.',
+      failed: 'A mensagem não foi enviada. Tente de novo ou escreva para {email}.'
+    }
+  },
   pendingLink: 'Destino por definir',
   notFound: 'Página não encontrada',
   typology: {
@@ -62,6 +81,24 @@ const en: UiStrings = {
     heading: 'Projects',
     view: 'View project',
     viewAll: 'View projects'
+  },
+  contactForm: {
+    open: 'Send a message',
+    heading: 'Get in touch',
+    name: 'Name',
+    email: 'Email',
+    phone: 'Phone',
+    optional: 'optional',
+    message: 'Message',
+    privacy: 'We use these details only to reply to your message.',
+    send: 'Send',
+    sending: 'Sending…',
+    sent: 'Thank you. We will reply soon.',
+    errors: {
+      invalid: 'Please check the fields and try again.',
+      check: 'We could not confirm the message was sent by a person. Please try again.',
+      failed: 'The message was not sent. Please try again or write to {email}.'
+    }
   },
   pendingLink: 'Destination to be defined',
   notFound: 'Page not found',
