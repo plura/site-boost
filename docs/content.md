@@ -10,7 +10,7 @@ Todo o texto está em `src/content/`. Cada entrada é uma pasta com um ficheiro 
 | `sections/opening/` | abertura: frase, lema, fotografias, ligações; o texto é o parágrafo de introdução |
 | `sections/studio/` | estúdio: título, frase, introdução, duas fotografias |
 | `sections/team/` | equipa: título, fotografias da faixa; o texto é o parágrafo |
-| `sections/method/` | método: título, frase, introdução, fotografia; o texto são os parágrafos |
+| `sections/method/` | método: título, frase, introdução, fotografia (opcional); o texto são os parágrafos |
 | `sections/areas/` | áreas de trabalho: título e lista |
 | `sections/contact/` | contacto: título, texto, fotografia |
 

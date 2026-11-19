@@ -44,7 +44,8 @@ const pageHits = [
   {
     ...nav.method,
     line: method.data.headingLines.join(' '),
-    photo: method.data.image,
+    // the section photo is optional; the thumbnail is not
+    photo: method.data.image ?? featured[0]?.data.cover ?? studio.data.images[0],
     words: searchWords(method.data.title, method.data.headingLines, method.data.lead, method.text.body)
   },
   {

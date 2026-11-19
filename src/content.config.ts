@@ -101,7 +101,7 @@ const sections = defineCollection({
         title: z.string(),
         headingLines: lines,
         lead: z.string(),
-        image: photo(image)
+        image: photo(image).optional()
       }),
       z.object({
         kind: z.literal('areas'),

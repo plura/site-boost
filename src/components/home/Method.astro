@@ -1,5 +1,5 @@
 ---
-/** Method, dark: statement and lead, a 16:9 photo, two paragraphs. */
+/** Method, dark: statement and lead, an optional 16:9 photo, two paragraphs. */
 import { langOf } from '../../i18n/ui';
 import { getSection, renderText } from '../../lib/content';
 import { ANCHORS } from '../../i18n/routes';
@@ -16,6 +16,6 @@ const { Content } = await renderText(method);
 
 <Section theme="escuro" id={ANCHORS[lang].method} class="v2-metodo">
   <FullWidthText heading={method.data.headingLines} lead={method.data.lead} />
-  <AssetRow layout="single" images={[method.data.image]} ratio={16 / 9} />
+  {method.data.image && <AssetRow layout="single" images={[method.data.image]} ratio={16 / 9} />}
   <TextText><Content /></TextText>
 </Section>
