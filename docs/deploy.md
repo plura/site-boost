@@ -41,6 +41,7 @@ Sem os segredos o formulário responde com erro e indica o e-mail do estúdio. P
 
 - O domínio `booststudio.pt` está registado no Dominios.PT; o DNS está na Cloudflare (conta Boost) desde 2026-11-20.
 - `booststudio.pt` e `www.booststudio.pt` são Custom Domains do Worker `site-boost`. "Always Use HTTPS" está activo.
+- `www.booststudio.pt` redirecciona (301) para `https://booststudio.pt` através de uma Redirect Rule da zona («www to apex»), mantendo o caminho e a query string.
 - **O e-mail é Google Workspace.** Não alterar nem apagar os registos `MX`, o `TXT` `google-site-verification`, nem os `CNAME` `mail` e `drive` (`ghs.googlehosted.com`). Não activar o Email Routing da Cloudflare.
 - `backup.booststudio.pt` é um registo `A` para o antigo alojamento cPanel e tem de ficar DNS only (nuvem cinzenta), para o AutoSSL do cPanel continuar a renovar o certificado.
 - Os pormenores e os passos para reverter estão no plura-private (`booststudio-dns-cloudflare.md`).
