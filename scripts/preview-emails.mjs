@@ -36,7 +36,13 @@ writeFileSync(
   `<!doctype html><meta charset="utf-8"><title>E-mails BOOST</title>
 <style>body{margin:0;padding:24px;background:#ddd;font:14px/1.4 system-ui,sans-serif}h2{margin:32px 0 8px}
 .row{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}iframe{border:0;background:#fff;box-shadow:0 1px 4px #0003}
-.d{width:680px;height:900px}.m{width:375px;height:1100px}small{display:block;color:#555;margin-bottom:4px}</style>
-${cases.map(([file, title]) => `<h2>${title}</h2><div class="row"><div><small>Computador</small><iframe class="d" src="${file}.html"></iframe></div><div><small>Telemóvel (375px)</small><iframe class="m" src="${file}.html"></iframe></div></div>`).join('\n')}`
+.d{width:680px;height:1300px}.m{width:375px;height:1700px}small{display:block;color:#555;margin-bottom:4px}</style>
+${cases.map(([file, title]) => `<h2>${title}</h2><div class="row"><div><small>Computador</small><iframe class="d" src="${file}.html" scrolling="no"></iframe></div><div><small>Telemóvel (375px)</small><iframe class="m" src="${file}.html" scrolling="no"></iframe></div></div>`).join('\n')}
+<script>
+  /* fit each frame to its e-mail; when the browser blocks reading file:// frames, the fixed heights above remain */
+  document.querySelectorAll('iframe').forEach(f => f.addEventListener('load', () => {
+    try { f.style.height = f.contentDocument.documentElement.scrollHeight + 'px'; } catch {}
+  }));
+</script>`
 );
 console.log(`preview: ${dir}/index.html`);
