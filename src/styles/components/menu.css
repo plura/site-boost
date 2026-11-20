@@ -43,9 +43,7 @@
 .bst-menu-ligacoes { display: flex; flex-direction: column; gap: 40px; transition: opacity .4s ease; }
 .bst-menu-prim { display: flex; flex-direction: column; gap: 12px; }
 .bst-menu-sec { display: flex; flex-direction: column; gap: 16px; }
-.bst-menu-prim > a, .bst-menu-sec a { display: block; padding: 4px 0; color: var(--fg); }
-.bst-menu-par { display: flex; align-items: center; }
-.bst-menu-par .bst-sep { font-size: 16px; }
+.bst-menu-prim > a, .bst-menu-sec > a { display: block; padding: 4px 0; color: var(--fg); }
 .bst-menu-prim h3 {
   font-family: var(--f500-family);
   font-weight: var(--f500-weight);

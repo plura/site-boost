@@ -1,5 +1,8 @@
 ---
-/** Lime card: h4 at the top, the `cta` slot at the bottom (md-7), a 403:480 portrait (md-4, offset 1). */
+/**
+ * Lime card: h4 at the top, the `cta` slot at the bottom (md-7), a 403:480 portrait (md-4, offset 1), and an
+ * optional full-width `below` row underneath (the contact form).
+ */
 import type { ImageMetadata } from 'astro';
 import Section from './Section.astro';
 import ImageBox from '../ui/ImageBox.astro';
@@ -30,6 +33,13 @@ const { lead, image, id } = Astro.props;
             <ImageBox photo={image} sizes="(min-width: 1440px) 440px, (min-width: 1024px) 30vw, 100vw" ratio={403 / 480} class="bst-s-gc-img" />
           </div>
         </div>
+        {
+          Astro.slots.has('below') && (
+            <div class="bst-row bst-row--aninhada bst-s-gc-below">
+              <div class="bst-col bst-col-12"><slot name="below" /></div>
+            </div>
+          )
+        }
       </div>
     </div>
   </div>

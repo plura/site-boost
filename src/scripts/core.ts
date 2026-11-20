@@ -145,8 +145,7 @@ export interface Overlay {
 
 /**
  * Wires an overlay: `[data-open=name]` opens it (instead of following a link), `[data-close=name]`, Escape, a click
- * on the backdrop (the root itself) and navigation close it. Opening closes any other overlay (the form opened from
- * the menu). While open it is reachable and the page behind stops.
+ * on the backdrop (the root itself) and navigation close it. Opening closes any other overlay. While open it is reachable and the page behind stops.
  * @param root Overlay root, closed in the markup (`is-fechado`, `aria-hidden`, `inert`).
  * @param name Name used by the data-open / data-close hooks.
  * @param hooks Component work done on opening (before the transition starts) and on closing.

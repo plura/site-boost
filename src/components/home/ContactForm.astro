@@ -1,62 +1,51 @@
 ---
 /**
- * Contact form overlay, opened by any [data-open="contact"] link (a mailto: link, which is what remains without
- * scripts). Posts to the Worker's /api/contact; Cloudflare Turnstile loads on the first open to check the sender.
+ * Contact form, a row at the bottom of the contact card. Posts to the Worker's /api/contact; Cloudflare Turnstile
+ * loads when a field is first focused, to check the sender. Hidden without scripts (the card's e-mail link remains).
  */
 import { TURNSTILE_SITE_KEY } from 'astro:env/client';
 import { langOf, useUi } from '../../i18n/ui';
 import { getSite } from '../../lib/content';
-import IconButton from '../ui/IconButton.astro';
-import '../../styles/components/overlay.css';
 import '../../styles/components/contact-form.css';
 
 const lang = langOf(Astro.currentLocale);
 
-const ui = useUi(lang);
-const t = ui.contactForm;
+const t = useUi(lang).contactForm;
 const { contact } = await getSite(lang);
 const messages = { sending: t.sending, ...t.errors, failed: t.errors.failed.replace('{email}', contact.email) };
 ---
 
-<div class="bst-contacto bst-veu bst-claro is-fechado" aria-hidden="true" inert>
-  <div class="bst-contacto-painel bst-veu-painel" role="dialog" aria-modal="true" aria-labelledby="bst-contacto-t" data-lenis-prevent>
-    <div class="bst-contacto-topo">
-      <h4 id="bst-contacto-t">{t.heading}</h4>
-      <IconButton icon="fechar" label={ui.aria.close} data-close="contact" />
+<div class="bst-contacto">
+  <form class="bst-contacto-form" action="/api/contact" method="post" data-sitekey={TURNSTILE_SITE_KEY} data-messages={JSON.stringify(messages)}>
+    <p class="b-1 bst-contacto-intro">{t.intro}</p>
+    <label class="bst-campo">
+      <span class="cta-small">{t.name}</span>
+      <input class="b-1" name="name" autocomplete="name" required maxlength="200" />
+    </label>
+    <label class="bst-campo">
+      <span class="cta-small">{t.email}</span>
+      <input class="b-1" name="email" type="email" autocomplete="email" required maxlength="254" />
+    </label>
+    <label class="bst-campo">
+      <span class="cta-small">{t.phone} <span class="light">({t.optional})</span></span>
+      <input class="b-1" name="phone" type="tel" autocomplete="tel" maxlength="40" />
+    </label>
+    <label class="bst-campo bst-campo--largo">
+      <span class="cta-small">{t.message}</span>
+      <textarea class="b-1" name="message" rows="4" required maxlength="5000"></textarea>
+    </label>
+    <div class="bst-contacto-check"></div>
+    <div class="bst-contacto-pe">
+      <p class="b-3 light">{t.privacy}</p>
+      <button type="submit" class="bst-link bst-link--regular"><span>{t.send}</span></button>
     </div>
-    <form class="bst-contacto-form" action="/api/contact" method="post" data-sitekey={TURNSTILE_SITE_KEY} data-messages={JSON.stringify(messages)}>
-      <label class="bst-campo">
-        <span class="cta-small">{t.name}</span>
-        <input class="b-1" name="name" autocomplete="name" required maxlength="200" />
-      </label>
-      <label class="bst-campo">
-        <span class="cta-small">{t.email}</span>
-        <input class="b-1" name="email" type="email" autocomplete="email" required maxlength="254" />
-      </label>
-      <label class="bst-campo">
-        <span class="cta-small">{t.phone} <span class="light">({t.optional})</span></span>
-        <input class="b-1" name="phone" type="tel" autocomplete="tel" maxlength="40" />
-      </label>
-      <label class="bst-campo bst-campo--largo">
-        <span class="cta-small">{t.message}</span>
-        <textarea class="b-1" name="message" rows="5" required maxlength="5000"></textarea>
-      </label>
-      <div class="bst-contacto-check"></div>
-      <div class="bst-contacto-pe">
-        <p class="b-3 light">{t.privacy}</p>
-        <button type="submit" class="bst-link bst-link--regular"><span>{t.send}</span></button>
-      </div>
-      <p class="b-3 bst-contacto-estado" role="status"></p>
-    </form>
-    <p class="b-1 bst-contacto-ok" role="status" hidden>{t.sent}</p>
-  </div>
+    <p class="b-3 bst-contacto-estado" role="status"></p>
+  </form>
+  <p class="b-1 bst-contacto-ok" role="status" hidden>{t.sent}</p>
 </div>
 
 <script>
-  /* Opening and closing come from overlay() (closing keeps what was typed). Turnstile runs invisibly and only shows
-     if it needs the visitor. */
-  import { noHover, nextPaint, overlay } from '../../scripts/core';
-
+  /* Turnstile runs invisibly and only shows if it needs the visitor. A sent message replaces the form with a thank-you. */
   interface Turnstile {
     render(el: HTMLElement, options: object): string;
     reset(id: string): void;
@@ -83,7 +72,7 @@ const messages = { sending: t.sending, ...t.errors, failed: t.errors.failed.repl
       if (value) onToken?.(value);
     };
 
-    /* the script loads once, on the first open, so pages (and their prerenders) stay free of it */
+    /* the script loads once, when the visitor starts filling in the form, so pages (and their prerenders) stay free of it */
     function loadCheck(): void {
       if (w.bstTurnstileReady) return;
       w.bstTurnstileReady = () => {
@@ -112,20 +101,11 @@ const messages = { sending: t.sending, ...t.errors, failed: t.errors.failed.repl
 
     const say = (text: string): void => { status.textContent = text; };
 
-    overlay(root, 'contact', {
-      onShow: () => {
-        form.hidden = false;
-        done.hidden = true;
-        say('');
-        loadCheck();
-        // no focus on touch screens, where it would pop the keyboard over the panel
-        if (!noHover()) nextPaint(() => form.querySelector<HTMLInputElement>('input')?.focus());
-      }
-    });
-
+    form.addEventListener('focusin', loadCheck, { once: true });
     form.addEventListener('submit', async e => {
       e.preventDefault();
       if (sending) return;
+      loadCheck();
       sending = true;
       send.disabled = true;
       say(messages.sending);

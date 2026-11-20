@@ -11,7 +11,6 @@ import { searchWords } from '../../lib/search';
 import IconButton from '../ui/IconButton.astro';
 import ProjectCard from '../ui/ProjectCard.astro';
 import SmallCard from '../ui/SmallCard.astro';
-import '../../styles/components/overlay.css';
 import '../../styles/components/search.css';
 
 const lang = langOf(Astro.currentLocale);
@@ -64,8 +63,8 @@ const pageHits = [
 ];
 ---
 
-<div class="bst-search bst-veu bst-claro is-fechado" aria-hidden="true" inert>
-  <div class="bst-search-painel bst-veu-painel" data-lenis-prevent>
+<div class="bst-search bst-claro is-fechado" aria-hidden="true" inert>
+  <div class="bst-search-painel" data-lenis-prevent>
     <div class="bst-search-cima">
       <div class="bst-search-topo">
         <form class="bst-search-form" role="search">

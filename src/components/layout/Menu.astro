@@ -42,12 +42,7 @@ const projects = await getProjects(lang, true);
         {[nav.projects, nav.studio, nav.method].map(link => <a class="bst-menu-lig" href={link.href}><h3>{link.label}</h3></a>)}
       </div>
       <div class="bst-menu-sec">
-        <a class="bst-menu-lig cta-small" href={nav.areas.href}><p>{nav.areas.label}</p></a>
-        <div class="bst-menu-par">
-          <a class="bst-menu-lig cta-small" href={nav.contact.href}><p>{nav.contact.label}</p></a>
-          <span class="bst-sep" aria-hidden="true">|</span>
-          <a class="bst-menu-lig cta-small" href={`mailto:${site.contact.email}`} data-open="contact"><p>{ui.contactForm.short}</p></a>
-        </div>
+        {[nav.areas, nav.contact].map(link => <a class="bst-menu-lig cta-small" href={link.href}><p>{link.label}</p></a>)}
       </div>
     </nav>
     <a class="bst-menu-lig bst-menu-email" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
