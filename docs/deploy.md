@@ -21,8 +21,8 @@ Variáveis de construção (Settings → Build → Variables and secrets):
 
 | Variável | Valor |
 |---|---|
-| `SITE_URL` | endereço público: o `https://site-boost.<subdomínio>.workers.dev` até haver domínio, depois `https://booststudio.pt` |
-| `ROBOTS_NOINDEX` | `true` enquanto o site não deve aparecer nos motores de busca; `false` para o abrir (o `robots.txt` passa então a indicar o `sitemap.xml`) |
+| `SITE_URL` | `https://booststudio.pt` em produção; nas pré-visualizações pode ficar vazio (usa `localhost`) |
+| `ROBOTS_NOINDEX` | `false` em produção; nas pré-visualizações fica vazio, que equivale a `true` (o `robots.txt` só indica o `sitemap.xml` com `false`) |
 | `NODE_VERSION` | `24`, se a construção não ler o `.nvmrc` |
 | `TURNSTILE_SITE_KEY` | chave pública do Turnstile (ver abaixo); sem ela fica a chave de teste, que aceita tudo |
 
