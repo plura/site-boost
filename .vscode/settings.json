@@ -3,5 +3,5 @@
   "git.autofetchPeriod": 300,
   // MJML preview: resolve mj-include from the emails folder, like scripts/build-emails.mjs
   "mjml.allowIncludes": true,
-  "mjml.includePath": "${workspaceFolder}/emails"
+  "mjml.includePath": ["emails"]
 }
