@@ -29,20 +29,25 @@ const cases = [
 
 const dir = 'emails/preview';
 mkdirSync(dir, { recursive: true });
-for (const [file, , html, values] of cases) writeFileSync(`${dir}/${file}.html`, render(html, values));
+const rendered = Object.fromEntries(cases.map(([file, , html, values]) => [file, render(html, values)]));
+for (const [file, html] of Object.entries(rendered)) writeFileSync(`${dir}/${file}.html`, html);
+
+/* srcdoc frames share the page's origin, so the page can measure them even when opened from file:// */
+const frame = (file, cls) =>
+  `<iframe class="${cls}" scrolling="no" srcdoc="${rendered[file].replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"></iframe>`;
 
 writeFileSync(
   `${dir}/index.html`,
   `<!doctype html><meta charset="utf-8"><title>E-mails BOOST</title>
 <style>body{margin:0;padding:24px;background:#ddd;font:14px/1.4 system-ui,sans-serif}h2{margin:32px 0 8px}
 .row{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}iframe{border:0;background:#fff;box-shadow:0 1px 4px #0003}
-.d{width:680px;height:1300px}.m{width:375px;height:1700px}small{display:block;color:#555;margin-bottom:4px}</style>
-${cases.map(([file, title]) => `<h2>${title}</h2><div class="row"><div><small>Computador</small><iframe class="d" src="${file}.html" scrolling="no"></iframe></div><div><small>Telemóvel (375px)</small><iframe class="m" src="${file}.html" scrolling="no"></iframe></div></div>`).join('\n')}
+.d{width:680px}.m{width:375px}iframe{height:600px}small{display:block;color:#555;margin-bottom:4px}</style>
+${cases.map(([file, title]) => `<h2>${title}</h2><div class="row"><div><small>Computador</small>${frame(file, 'd')}</div><div><small>Telemóvel (375px)</small>${frame(file, 'm')}</div></div>`).join('\n')}
 <script>
-  /* fit each frame to its e-mail; when the browser blocks reading file:// frames, the fixed heights above remain */
-  document.querySelectorAll('iframe').forEach(f => f.addEventListener('load', () => {
-    try { f.style.height = f.contentDocument.documentElement.scrollHeight + 'px'; } catch {}
-  }));
+  /* fit each frame to its e-mail */
+  const fit = f => { f.style.height = f.contentDocument.body.scrollHeight + 'px'; };
+  document.querySelectorAll('iframe').forEach(f => f.addEventListener('load', () => fit(f)));
+  addEventListener('load', () => document.querySelectorAll('iframe').forEach(fit));
 </script>`
 );
 console.log(`preview: ${dir}/index.html`);
