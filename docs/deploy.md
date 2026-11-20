@@ -43,14 +43,16 @@ Sem os segredos o formulário responde com erro e indica o e-mail do estúdio. P
 - `booststudio.pt` e `www.booststudio.pt` são Custom Domains do Worker `site-boost`. "Always Use HTTPS" está activo.
 - `www.booststudio.pt` redirecciona (301) para `https://booststudio.pt` através de uma Redirect Rule da zona («www to apex»), mantendo o caminho e a query string.
 - **O e-mail é Google Workspace.** Não alterar nem apagar os registos `MX`, o `TXT` `google-site-verification`, nem os `CNAME` `mail` e `drive` (`ghs.googlehosted.com`). Não activar o Email Routing da Cloudflare.
+- **Registos do site** (não apagar): `resend._domainkey` (`TXT`, DKIM), `send` e `rsend` (`CNAME` para `*.forge.rmta.net`) são do Resend, o envio do formulário; `_dmarc` (`TXT`, `v=DMARC1; p=none;`) é a política do domínio, só informativa; um `TXT` `google-site-verification` na raiz é da Search Console. Todos desde 2026-11-20.
+- O Resend está na região UE (Irlanda), com o domínio verificado e uma API key `site-boost` só de envio. O Turnstile tem o widget «booststudio.pt contact form» (modo *Managed*, `booststudio.pt` e `www`).
 - `backup.booststudio.pt` é um registo `A` para o antigo alojamento cPanel e tem de ficar DNS only (nuvem cinzenta), para o AutoSSL do cPanel continuar a renovar o certificado.
 - Os pormenores e os passos para reverter estão no plura-private (`booststudio-dns-cloudflare.md`).
 
 ## Antes de abrir o site ao público
 
-- Definir `SITE_URL` com o domínio definitivo e `ROBOTS_NOINDEX=false`.
-- Formulário de contacto: Turnstile e Resend configurados com o domínio, e uma mensagem de teste recebida.
+- Feito em 2026-11-20: `SITE_URL` e `ROBOTS_NOINDEX=false`, Search Console com o `sitemap.xml`, Turnstile e Resend.
+- Formulário de contacto: uma mensagem de teste recebida.
 - Política de privacidade: o formulário recolhe dados pessoais; por agora só tem uma frase por baixo.
-- Registar o domínio no Google Search Console e submeter `https://booststudio.pt/sitemap.xml`.
+- E-mail do estúdio (Google Workspace, fora do site): falta o `SPF` na raiz (`v=spf1 include:_spf.google.com ~all`) e, provavelmente, a DKIM do Google; sem eles, os e-mails do estúdio vão mais facilmente para spam.
 - Créditos das fotografias: os campos existem (`credit` em cada fotografia, `credits` em cada projecto), mas ainda não estão preenchidos nem aparecem no site.
 - Destino da ligação «Ver percurso» (João Bravo da Costa).
