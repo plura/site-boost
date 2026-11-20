@@ -42,32 +42,23 @@ writeFileSync(
 <style>body{margin:0;padding:24px;background:#ddd;font:14px/1.4 system-ui,sans-serif}h2{margin:32px 0 8px}
 .row{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}iframe{border:0;background:#fff;box-shadow:0 1px 4px #0003}
 .d{width:680px}.m{width:375px}iframe{height:600px}small{display:block;color:#555;margin-bottom:4px}
-/* print: grey edge to edge, one case per page, any orientation. A transform scales the frames with their e-mails
-   (zoom would shrink the frame but not the page inside it); the section keeps the scaled height (--h, measured on
-   load) so page breaks fall between cases. No @page size, so the print dialog still offers landscape. */
-@page{margin:0}
+/* print: A4 landscape, grey edge to edge, one case per page, desktop and phone side by side, centred. A transform
+   scales the frames with their e-mails (zoom would shrink the frame but not the page inside it). */
+@page{size:A4 landscape;margin:0}
 @media print{
   html,body{background:#ddd;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{padding:0}
-  section{height:calc(var(--h) * var(--s));overflow:hidden;break-inside:avoid}
+  section{position:relative;height:calc(210mm - 1px);overflow:hidden}
   section+section{break-before:page}
-  .in{width:calc(100% / var(--s));padding:32px;box-sizing:border-box;transform:scale(var(--s));transform-origin:0 0}
+  .in{position:absolute;left:50%;top:50%;width:1143px;padding:32px;box-sizing:border-box;transform:translate(-50%,-50%) scale(.62)}
   h2{margin-top:0}
   .row{flex-wrap:nowrap}
   iframe{box-shadow:none}
-}
-@media print and (orientation:portrait){:root{--s:.66}}
-@media print and (orientation:landscape){:root{--s:.54}}</style>
+}</style>
 ${cases.map(([file, title]) => `<section><div class="in"><h2>${title}</h2><div class="row"><div><small>Computador</small>${frame(file, 'd')}</div><div><small>Telemóvel (375px)</small>${frame(file, 'm')}</div></div></div></section>`).join('\n')}
 <script>
-  /* fit each frame to its e-mail, then record each case's unscaled print height: padding, title, label and the
-     taller frame (in print the frames sit side by side whatever the window width is now) */
-  const measure = () => document.querySelectorAll('section').forEach(s => {
-    const tallest = Math.max(...[...s.querySelectorAll('iframe')].map(f => f.offsetHeight));
-    const head = s.querySelector('h2').offsetHeight + 8 + s.querySelector('small').offsetHeight + 4;
-    s.style.setProperty('--h', 64 + head + tallest + 'px');
-  });
-  const fit = f => { f.style.height = f.contentDocument.body.scrollHeight + 'px'; measure(); };
+  /* fit each frame to its e-mail */
+  const fit = f => { f.style.height = f.contentDocument.body.scrollHeight + 'px'; };
   document.querySelectorAll('iframe').forEach(f => f.addEventListener('load', () => fit(f)));
   addEventListener('load', () => document.querySelectorAll('iframe').forEach(fit));
 </script>`
