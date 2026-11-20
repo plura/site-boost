@@ -41,8 +41,17 @@ writeFileSync(
   `<!doctype html><meta charset="utf-8"><title>E-mails BOOST</title>
 <style>body{margin:0;padding:24px;background:#ddd;font:14px/1.4 system-ui,sans-serif}h2{margin:32px 0 8px}
 .row{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap}iframe{border:0;background:#fff;box-shadow:0 1px 4px #0003}
-.d{width:680px}.m{width:375px}iframe{height:600px}small{display:block;color:#555;margin-bottom:4px}</style>
-${cases.map(([file, title]) => `<h2>${title}</h2><div class="row"><div><small>Computador</small>${frame(file, 'd')}</div><div><small>Telemóvel (375px)</small>${frame(file, 'm')}</div></div>`).join('\n')}
+.d{width:680px}.m{width:375px}iframe{height:600px}small{display:block;color:#555;margin-bottom:4px}
+/* print: grey edge to edge, one case per page, scaled to fit so a title never parts from its e-mails */
+@page{size:A4;margin:0}
+@media print{
+  html,body{background:#ddd;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{padding:0}
+  section{zoom:.62;padding:40px;break-inside:avoid}
+  section+section{break-before:page}
+  iframe{box-shadow:none}
+}</style>
+${cases.map(([file, title]) => `<section><h2>${title}</h2><div class="row"><div><small>Computador</small>${frame(file, 'd')}</div><div><small>Telemóvel (375px)</small>${frame(file, 'm')}</div></div></section>`).join('\n')}
 <script>
   /* fit each frame to its e-mail */
   const fit = f => { f.style.height = f.contentDocument.body.scrollHeight + 'px'; };
