@@ -16,8 +16,23 @@
         <mj-column>
           <mj-text font-size="18px" line-height="1.45" padding="0 0 12px">[[hello]] {{name}},</mj-text>
           <mj-text font-size="18px" line-height="1.45" padding="0 0 24px">[[replyIntro]]</mj-text>
-          <mj-divider border-color="#e5e5e5" border-width="1px" padding="0 0 22px" />
+          <mj-divider border-color="#e5e5e5" border-width="1px" padding="0 0 24px" />
         </mj-column>
+      </mj-section>
+      <mj-section>
+        <mj-column width="28%"><mj-text mj-class="label">[[labelName]]</mj-text></mj-column>
+        <mj-column width="72%"><mj-text mj-class="value">{{name}}</mj-text></mj-column>
+      </mj-section>
+      <mj-section>
+        <mj-column width="28%"><mj-text mj-class="label">[[labelEmail]]</mj-text></mj-column>
+        <mj-column width="72%"><mj-text mj-class="value"><a href="mailto:{{emailUri}}" style="color:#000000;text-decoration:underline;">{{email}}</a></mj-text></mj-column>
+      </mj-section>
+      <mj-section>
+        <mj-column width="28%"><mj-text mj-class="label">[[labelPhone]]</mj-text></mj-column>
+        <mj-column width="72%"><mj-text mj-class="value">{{#phone}}<a href="tel:{{phoneUri}}" style="color:#000000;text-decoration:underline;">{{phone}}</a>{{/phone}}{{^phone}}&mdash;{{/phone}}</mj-text></mj-column>
+      </mj-section>
+      <mj-section>
+        <mj-column><mj-divider border-color="#e5e5e5" border-width="1px" padding="6px 0 22px" /></mj-column>
       </mj-section>
       <mj-section>
         <mj-column width="28%"><mj-text mj-class="label">[[labelMessage]]</mj-text></mj-column>

@@ -33,7 +33,7 @@
         <mj-column width="72%"><mj-text font-size="16px" line-height="1.5" padding="0 0 24px">{{{message}}}</mj-text></mj-column>
       </mj-section>
       <mj-section>
-        <mj-column><mj-text mj-class="small" padding="0 0 16px">{{#page}}[[sentFrom]] <a href="{{page}}" style="color:#6b6b6b;">{{page}}</a>.<br />{{/page}}[[replyHint]]</mj-text></mj-column>
+        <mj-column><mj-text mj-class="small" padding="0 0 16px">{{#page}}[[sentFrom]] <a href="{{page}}" style="color:#6b6b6b;">{{page}}</a>{{/page}}</mj-text></mj-column>
       </mj-section>
     </mj-wrapper>
 

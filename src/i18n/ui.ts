@@ -47,12 +47,10 @@ const pt = {
     studioKicker: 'Mensagem do site',
     studioSubject: 'Mensagem do site',
     sentFrom: 'Enviada a partir de',
-    replyHint: 'Responder a este e-mail responde a quem escreveu.',
     replyKicker: 'Mensagem recebida',
     replySubject: 'Recebemos a sua mensagem',
     hello: 'Olá',
-    replyIntro: 'Obrigado pelo contacto. Recebemos a sua mensagem e responderemos em breve. Fica aqui uma cópia.',
-    yourMessage: 'A sua mensagem'
+    replyIntro: 'Obrigado pelo contacto. Recebemos a sua mensagem e responderemos em breve. Fica aqui uma cópia.'
   },
   pendingLink: 'Destino por definir',
   notFound: 'Página não encontrada',
@@ -116,12 +114,10 @@ const en: UiStrings = {
     studioKicker: 'Website message',
     studioSubject: 'Website message',
     sentFrom: 'Sent from',
-    replyHint: 'Replying to this e-mail replies to the sender.',
     replyKicker: 'Message received',
     replySubject: 'We have received your message',
     hello: 'Hello',
-    replyIntro: 'Thank you for getting in touch. We have received your message and will reply soon. Here is a copy.',
-    yourMessage: 'Your message'
+    replyIntro: 'Thank you for getting in touch. We have received your message and will reply soon. Here is a copy.'
   },
   pendingLink: 'Destination to be defined',
   notFound: 'Page not found',

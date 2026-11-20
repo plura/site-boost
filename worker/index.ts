@@ -171,7 +171,11 @@ async function contact(request: Request, env: Env): Promise<Response> {
     reply_to: env.CONTACT_TO,
     subject: `${ui.email.replySubject} | BOOST`,
     html: render(templates.reply[lang] ?? templates.reply.pt!, vars),
-    text: [`${ui.email.hello} ${name},`, '', ui.email.replyIntro, '', `${ui.email.yourMessage}:`, '', message].join('\n')
+    text: [
+      `${ui.email.hello} ${name},`, '', ui.email.replyIntro, '',
+      `${ui.contactForm.name}: ${name}`, `${ui.contactForm.email}: ${email}`,
+      ...(phone ? [`${ui.contactForm.phone}: ${phone}`] : []), '', message
+    ].join('\n')
   }, env);
 
   return Response.json({ ok: true });
