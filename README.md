@@ -42,6 +42,6 @@ docs/               documentação detalhada
 ## Documentação
 
 - [Editar o conteúdo](docs/content.md): pastas, campos, imagens, ligações, versão inglesa.
-- [Publicar](docs/deploy.md): Cloudflare, variáveis, ligar o domínio, lista antes do lançamento.
+- [Publicar](docs/deploy.md): Cloudflare, variáveis, formulário de contacto, domínio e DNS, lista antes do lançamento.
 - [Alterações em relação ao protótipo](docs/prototype-differences.md): para o cliente.
 - [Nomes originais das fotografias](docs/photo-names.md).
