@@ -1,0 +1,10 @@
+<mj-section padding="20px 32px 32px">
+  <mj-column>
+    <mj-text mj-class="small">
+      <a href="[[mapUrl]]" style="color:#6b6b6b;text-decoration:none;">[[address]]</a><br />
+      <a href="mailto:[[studioEmail]]" style="color:#6b6b6b;text-decoration:none;">[[studioEmail]]</a> &middot; <a href="tel:[[studioPhoneUri]]" style="color:#6b6b6b;text-decoration:none;">[[studioPhone]]</a><br />
+      <a href="[[instagram]]" style="color:#6b6b6b;">Instagram</a> &middot; <a href="[[linkedin]]" style="color:#6b6b6b;">LinkedIn</a><br />
+      &copy; [[year]] <a href="[[home]]" style="color:#6b6b6b;text-decoration:none;">BOOST</a>
+    </mj-text>
+  </mj-column>
+</mj-section>

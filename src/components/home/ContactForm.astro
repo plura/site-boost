@@ -18,6 +18,7 @@ const messages = { sending: t.sending, ...t.errors, failed: t.errors.failed.repl
 <div class="bst-contacto">
   <form class="bst-contacto-form" action="/api/contact" method="post" data-sitekey={TURNSTILE_SITE_KEY} data-messages={JSON.stringify(messages)}>
     <p class="b-1 bst-contacto-intro">{t.intro}</p>
+    <input type="hidden" name="lang" value={lang} />
     <label class="bst-campo">
       <span class="cta-small">{t.name}</span>
       <input class="b-1" name="name" autocomplete="name" required maxlength="200" />
@@ -50,7 +51,7 @@ const messages = { sending: t.sending, ...t.errors, failed: t.errors.failed.repl
     render(el: HTMLElement, options: object): string;
     reset(id: string): void;
   }
-  type Messages = Record<'sending' | 'invalid' | 'check' | 'failed', string>;
+  type Messages = Record<'sending' | 'invalid' | 'check' | 'failed' | 'limit', string>;
 
   const root = document.querySelector<HTMLElement>('.bst-contacto');
   const form = root?.querySelector<HTMLFormElement>('form');

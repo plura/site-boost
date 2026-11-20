@@ -1,11 +1,17 @@
 /*
  * The site's Worker. Cloudflare serves the static build directly; only /api/* runs this (run_worker_first in
- * wrangler.jsonc). POST /api/contact checks the Turnstile token and e-mails the message to the studio via Resend.
+ * wrangler.jsonc). POST /api/contact checks the rate limit and the Turnstile token, e-mails the message to the
+ * studio via Resend, then sends the visitor an automatic reply with a copy, in the language of the page.
  */
+import templates from './emails/templates';
+import { escapeHtml, render } from './render';
+import { languages, type Lang } from '../src/i18n/ui';
 
 interface Env {
   /** The static build, for paths under /api/ that are not handled here. */
   ASSETS: { fetch(request: Request): Promise<Response> };
+  /** Messages per IP per minute (ratelimits in wrangler.jsonc). */
+  CONTACT_LIMIT?: { limit(options: { key: string }): Promise<{ success: boolean }> };
   /** Recipient of contact messages. */
   CONTACT_TO: string;
   /** Sender, on a domain verified in Resend. */
@@ -19,7 +25,17 @@ interface Env {
 }
 
 /** Error codes the form maps to its own messages (ui.ts → contactForm.errors). */
-type ContactError = 'invalid' | 'check' | 'failed';
+type ContactError = 'invalid' | 'check' | 'failed' | 'limit';
+
+/** A Resend e-mail. */
+interface Mail {
+  from: string;
+  to: string[];
+  reply_to: string;
+  subject: string;
+  html: string;
+  text: string;
+}
 
 const LIMITS = { name: 200, email: 254, phone: 40, message: 5000, token: 2048 };
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -58,6 +74,26 @@ async function human(token: string, ip: string | null, secret: string): Promise<
 }
 
 /**
+ * Sends one e-mail through Resend, or logs it in a dry run.
+ * @param mail The e-mail.
+ * @param env Bindings, variables and secrets.
+ * @returns True when Resend accepted it.
+ */
+async function send(mail: Mail, env: Env): Promise<boolean> {
+  if (env.MAIL_DRY_RUN === '1') {
+    console.log('mail (dry run):', JSON.stringify({ ...mail, html: `${mail.html.length} characters` }, null, 2));
+    return true;
+  }
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(mail)
+  });
+  if (!res.ok) console.error('mail: Resend', res.status, await res.text());
+  return res.ok;
+}
+
+/**
  * Handles a contact form post.
  * @param request The POST request (multipart or urlencoded).
  * @param env Bindings, variables and secrets.
@@ -65,9 +101,10 @@ async function human(token: string, ip: string | null, secret: string): Promise<
  */
 async function contact(request: Request, env: Env): Promise<Response> {
   const fail = (error: ContactError, status: number): Response => Response.json({ ok: false, error }, { status });
+  const origin = new URL(request.url).origin;
 
   // only this site's own pages post here
-  if (request.headers.get('Origin') !== new URL(request.url).origin) return fail('invalid', 403);
+  if (request.headers.get('Origin') !== origin) return fail('invalid', 403);
   if (Number(request.headers.get('Content-Length') ?? 0) > 32_000) return fail('invalid', 413);
 
   let form: FormData;
@@ -80,6 +117,7 @@ async function contact(request: Request, env: Env): Promise<Response> {
   const email = text(form, 'email');
   const phone = text(form, 'phone');
   const message = text(form, 'message');
+  const lang: Lang = text(form, 'lang') in languages ? (text(form, 'lang') as Lang) : 'pt';
   if (
     !name || name.length > LIMITS.name ||
     !EMAIL.test(email) || email.length > LIMITS.email ||
@@ -87,43 +125,55 @@ async function contact(request: Request, env: Env): Promise<Response> {
     !message || message.length > LIMITS.message
   ) return fail('invalid', 422);
 
-  if (!env.TURNSTILE_SECRET || !env.CONTACT_TO || !env.CONTACT_FROM) {
-    console.error('contact: TURNSTILE_SECRET, CONTACT_TO or CONTACT_FROM is not set');
+  // the auto-reply goes to whatever address was typed, so keep anyone from using the form to send mail in bulk
+  const ip = request.headers.get('CF-Connecting-IP');
+  if (env.CONTACT_LIMIT && !(await env.CONTACT_LIMIT.limit({ key: ip ?? 'unknown' })).success) return fail('limit', 429);
+
+  if (!env.TURNSTILE_SECRET || !env.CONTACT_TO || !env.CONTACT_FROM || (!env.RESEND_API_KEY && env.MAIL_DRY_RUN !== '1')) {
+    console.error('contact: TURNSTILE_SECRET, RESEND_API_KEY, CONTACT_TO or CONTACT_FROM is not set');
     return fail('failed', 500);
   }
-  if (!(await human(text(form, 'cf-turnstile-response'), request.headers.get('CF-Connecting-IP'), env.TURNSTILE_SECRET))) {
-    return fail('check', 403);
-  }
+  if (!(await human(text(form, 'cf-turnstile-response'), ip, env.TURNSTILE_SECRET))) return fail('check', 403);
 
-  // the page it came from tells the language (/en/) and whether it was a project page
-  const lines = [`Nome: ${name}`, `E-mail: ${email}`];
-  if (phone) lines.push(`Telefone: ${phone}`);
-  lines.push(`Página: ${request.headers.get('Referer') ?? '-'}`, '', message);
-  const mail = {
+  // the page it came from tells whether it was a project page; only this site's pages count
+  const referer = request.headers.get('Referer') ?? '';
+  const page = referer.startsWith(`${origin}/`) ? referer : '';
+  const vars = {
+    preview: message.replace(/\s+/g, ' ').slice(0, 140),
+    name,
+    email,
+    emailUri: encodeURIComponent(email).replace('%40', '@'),
+    phone,
+    phoneUri: phone.replace(/[^\d+]/g, ''),
+    page,
+    message: escapeHtml(message).replace(/\r?\n/g, '<br />')
+  };
+  const pt = languages.pt;
+  const ui = languages[lang];
+
+  const lines = [`${pt.contactForm.name}: ${name}`, `${pt.contactForm.email}: ${email}`];
+  if (phone) lines.push(`${pt.contactForm.phone}: ${phone}`);
+  if (page) lines.push(`${pt.email.sentFrom}: ${page}`);
+  const studio: Mail = {
     from: env.CONTACT_FROM,
     to: [env.CONTACT_TO],
     reply_to: email,
-    subject: `Mensagem do site: ${name.replace(/\s+/g, ' ')}`,
-    text: lines.join('\n')
+    subject: `${pt.email.studioSubject}: ${name.replace(/\s+/g, ' ')}`,
+    html: render(templates.studio.pt, vars),
+    text: [...lines, '', message].join('\n')
   };
+  if (!(await send(studio, env))) return fail('failed', 502);
 
-  if (env.MAIL_DRY_RUN === '1') {
-    console.log('contact (dry run):', JSON.stringify(mail, null, 2));
-    return Response.json({ ok: true });
-  }
-  if (!env.RESEND_API_KEY) {
-    console.error('contact: RESEND_API_KEY is not set');
-    return fail('failed', 500);
-  }
-  const res = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify(mail)
-  });
-  if (!res.ok) {
-    console.error('contact: Resend', res.status, await res.text());
-    return fail('failed', 502);
-  }
+  // the reply is a courtesy: if it fails, the studio already has the message
+  await send({
+    from: env.CONTACT_FROM,
+    to: [email],
+    reply_to: env.CONTACT_TO,
+    subject: `${ui.email.replySubject} | BOOST`,
+    html: render(templates.reply[lang] ?? templates.reply.pt!, vars),
+    text: [`${ui.email.hello} ${name},`, '', ui.email.replyIntro, '', `${ui.email.yourMessage}:`, '', message].join('\n')
+  }, env);
+
   return Response.json({ ok: true });
 }
 

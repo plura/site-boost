@@ -38,8 +38,21 @@ const pt = {
     errors: {
       invalid: 'Verifique os campos e tente de novo.',
       check: 'Não foi possível confirmar o envio. Tente de novo.',
-      failed: 'A mensagem não foi enviada. Tente de novo ou escreva para {email}.'
+      failed: 'A mensagem não foi enviada. Tente de novo ou escreva para {email}.',
+      limit: 'Demasiadas mensagens seguidas. Tente de novo daqui a um minuto.'
     }
+  },
+  /* e-mails sent by the contact form: the studio's copy (always pt) and the automatic reply */
+  email: {
+    studioKicker: 'Mensagem do site',
+    studioSubject: 'Mensagem do site',
+    sentFrom: 'Enviada a partir de',
+    replyHint: 'Responder a este e-mail responde a quem escreveu.',
+    replyKicker: 'Mensagem recebida',
+    replySubject: 'Recebemos a sua mensagem',
+    hello: 'Olá',
+    replyIntro: 'Obrigado pelo contacto. Recebemos a sua mensagem e responderemos em breve. Fica aqui uma cópia.',
+    yourMessage: 'A sua mensagem'
   },
   pendingLink: 'Destino por definir',
   notFound: 'Página não encontrada',
@@ -95,8 +108,20 @@ const en: UiStrings = {
     errors: {
       invalid: 'Please check the fields and try again.',
       check: 'We could not confirm the message was sent by a person. Please try again.',
-      failed: 'The message was not sent. Please try again or write to {email}.'
+      failed: 'The message was not sent. Please try again or write to {email}.',
+      limit: 'Too many messages in a row. Please try again in a minute.'
     }
+  },
+  email: {
+    studioKicker: 'Website message',
+    studioSubject: 'Website message',
+    sentFrom: 'Sent from',
+    replyHint: 'Replying to this e-mail replies to the sender.',
+    replyKicker: 'Message received',
+    replySubject: 'We have received your message',
+    hello: 'Hello',
+    replyIntro: 'Thank you for getting in touch. We have received your message and will reply soon. Here is a copy.',
+    yourMessage: 'Your message'
   },
   pendingLink: 'Destination to be defined',
   notFound: 'Page not found',

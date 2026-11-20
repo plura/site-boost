@@ -12,7 +12,7 @@ O protótipo (github.com/onenotzero/website) foi reconstruído em Astro como sit
 - **A morada abre o Google Maps** (num separador novo). No cartão de contacto está sublinhada como o email e o telefone acima dela; no rodapé mantém o aspecto anterior.
 - **Ligações dentro do texto**, como no Google Doc: na biografia de João Bravo da Costa (RIBA Europe Chapter, Architectural Association, os projectos e as publicações) e em Cultura, nas áreas de trabalho (Television Cultural Centre). Aparecem sublinhadas a cheio, num traço fino, e abrem num separador novo. O protótipo não tinha ligações no texto corrido.
 
-- **Formulário de contacto** (novo no design): uma linha no fundo do cartão de contacto, por baixo do texto e da fotografia, com nome, e-mail, telefone (opcional) e mensagem. A mensagem chega por e-mail ao estúdio, e responder-lhe responde a quem escreveu. Uma verificação do Cloudflare, normalmente invisível, trava os envios automáticos. Sem JavaScript o formulário não aparece e fica o e-mail do cartão.
+- **Formulário de contacto** (novo no design): uma linha no fundo do cartão de contacto, por baixo do texto e da fotografia, com nome, e-mail, telefone (opcional) e mensagem. A mensagem chega por e-mail ao estúdio, e responder-lhe responde a quem escreveu. Quem escreve recebe uma resposta automática com uma cópia da mensagem, em português ou inglês conforme a página. Uma verificação do Cloudflare, normalmente invisível, trava os envios automáticos. Sem JavaScript o formulário não aparece e fica o e-mail do cartão.
 
 ## Alterado a pedido do estúdio
 

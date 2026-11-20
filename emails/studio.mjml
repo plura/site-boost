@@ -1,0 +1,42 @@
+<!--
+  The message the studio receives from the contact form (always in Portuguese).
+  Build time (scripts/build-emails.mjs): [[x]] interface strings and studio details. Run time (worker/render.ts):
+  {{x}} escaped, {{{x}}} as is, {{#x}}...{{/x}} only when x is set, {{^x}}...{{/x}} only when it is not.
+-->
+<mjml>
+  <mj-head>
+    <mj-title>[[kicker]]</mj-title>
+    <mj-preview>{{preview}}</mj-preview>
+    <mj-include path="./_partials/_head.mjml" />
+  </mj-head>
+  <mj-body background-color="#f6f6f6" width="600px">
+    <mj-include path="./_partials/_header.mjml" />
+
+    <mj-wrapper background-color="#ffffff" padding="32px 32px 16px">
+      <mj-section>
+        <mj-column width="28%"><mj-text mj-class="label">[[labelName]]</mj-text></mj-column>
+        <mj-column width="72%"><mj-text mj-class="value">{{name}}</mj-text></mj-column>
+      </mj-section>
+      <mj-section>
+        <mj-column width="28%"><mj-text mj-class="label">[[labelEmail]]</mj-text></mj-column>
+        <mj-column width="72%"><mj-text mj-class="value"><a href="mailto:{{emailUri}}" style="color:#000000;text-decoration:underline;">{{email}}</a></mj-text></mj-column>
+      </mj-section>
+      <mj-section>
+        <mj-column width="28%"><mj-text mj-class="label">[[labelPhone]]</mj-text></mj-column>
+        <mj-column width="72%"><mj-text mj-class="value">{{#phone}}<a href="tel:{{phoneUri}}" style="color:#000000;text-decoration:underline;">{{phone}}</a>{{/phone}}{{^phone}}&mdash;{{/phone}}</mj-text></mj-column>
+      </mj-section>
+      <mj-section>
+        <mj-column><mj-divider border-color="#e5e5e5" border-width="1px" padding="6px 0 22px" /></mj-column>
+      </mj-section>
+      <mj-section>
+        <mj-column width="28%"><mj-text mj-class="label">[[labelMessage]]</mj-text></mj-column>
+        <mj-column width="72%"><mj-text font-size="16px" line-height="1.5" padding="0 0 24px">{{{message}}}</mj-text></mj-column>
+      </mj-section>
+      <mj-section>
+        <mj-column><mj-text mj-class="small" padding="0 0 16px">{{#page}}[[sentFrom]] <a href="{{page}}" style="color:#6b6b6b;">{{page}}</a>.<br />{{/page}}[[replyHint]]</mj-text></mj-column>
+      </mj-section>
+    </mj-wrapper>
+
+    <mj-include path="./_partials/_footer.mjml" />
+  </mj-body>
+</mjml>

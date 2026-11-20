@@ -35,6 +35,7 @@ src/
   scripts/          scripts do browser
   styles/           CSS global (tokens, tipos de letra, grelha) e por componente
 worker/             Worker do Cloudflare: o formulário de contacto (/api/contact)
+emails/             modelos MJML dos e-mails do formulário (compilados para worker/emails/ ao construir)
 public/             tipos de letra, ícones, _headers
 docs/               documentação detalhada
 ```

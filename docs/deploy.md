@@ -33,6 +33,14 @@ O formulário envia para o Worker, que confirma com o Cloudflare Turnstile que q
 1. **Turnstile:** Cloudflare → Turnstile → Add widget, com o domínio (e o `workers.dev` enquanto for esse o endereço), modo *Managed*. Dá uma chave pública (`TURNSTILE_SITE_KEY`, variável de construção) e uma secreta.
 2. **Resend:** criar conta, Domains → Add domain → `booststudio.pt`, e acrescentar no DNS os registos que indicar (`TXT`/`MX` num subdomínio `send.`, DKIM). Criar uma API key só com permissão de envio.
 3. **Segredos do Worker** (Settings → Variables and secrets, tipo *Secret*; ficam fora do repositório e não se perdem a cada publicação): `TURNSTILE_SECRET` e `RESEND_API_KEY`.
+Cada mensagem gera dois e-mails, feitos em MJML e compilados para `worker/emails/` em cada construção (`npm run emails`), cada um com uma versão em texto simples ao lado:
+
+- `emails/studio.mjml`: o que o estúdio recebe, sempre em português.
+- `emails/reply.mjml`: a resposta automática a quem escreveu, com uma cópia da mensagem, na língua da página de onde escreveu.
+- Cabeçalho, rodapé (contactos, redes sociais, ©) e estilos comuns estão em `emails/_partials/`. Os textos vêm de `src/i18n/ui.ts` (`email`) e os contactos de `src/content/site/`.
+
+Como a resposta automática vai para o endereço que for escrito, cada IP só pode enviar 3 mensagens por minuto (`ratelimits` em `wrangler.jsonc`).
+
 4. O destinatário (`CONTACT_TO`) e o remetente (`CONTACT_FROM`, no domínio verificado) estão em `wrangler.jsonc`. Mudar o e-mail em `src/content/site/` não muda o destinatário.
 
 Sem os segredos o formulário responde com erro e indica o e-mail do estúdio. Para o testar localmente: copiar `.dev.vars.example` para `.dev.vars` e correr `npm run preview:worker` (http://localhost:8787); as mensagens aparecem no terminal em vez de serem enviadas.

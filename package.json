@@ -5,9 +5,10 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build",
+    "build": "npm run emails && astro check && astro build",
+    "emails": "node scripts/build-emails.mjs",
     "preview": "astro preview",
-    "preview:worker": "astro build && wrangler dev",
+    "preview:worker": "npm run emails && astro build && wrangler dev",
     "check": "astro check"
   },
   "dependencies": {
@@ -18,7 +19,9 @@
     "@astrojs/check": "^0.9.12",
     "@astrojs/markdown-satteri": "^0.4.10",
     "@types/node": "^24.19.2",
+    "mjml": "^5.4.1",
     "typescript": "^6.0.3",
-    "wrangler": "^4.164.0"
+    "wrangler": "^4.164.0",
+    "yaml": "^2.9.1"
   }
 }
