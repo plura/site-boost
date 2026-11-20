@@ -50,7 +50,8 @@ const pt = {
     replyKicker: 'Mensagem recebida',
     replySubject: 'Recebemos a sua mensagem',
     hello: 'Olá',
-    replyIntro: 'Obrigado pelo contacto. Recebemos a sua mensagem e responderemos em breve. Fica aqui uma cópia.'
+    replyIntro: 'Obrigado pelo contacto. Recebemos a sua mensagem e responderemos em breve. Fica aqui uma cópia.',
+    poweredBy: 'Desenvolvido por'
   },
   pendingLink: 'Destino por definir',
   notFound: 'Página não encontrada',
@@ -117,7 +118,8 @@ const en: UiStrings = {
     replyKicker: 'Message received',
     replySubject: 'We have received your message',
     hello: 'Hello',
-    replyIntro: 'Thank you for getting in touch. We have received your message and will reply soon. Here is a copy.'
+    replyIntro: 'Thank you for getting in touch. We have received your message and will reply soon. Here is a copy.',
+    poweredBy: 'Powered by'
   },
   pendingLink: 'Destination to be defined',
   notFound: 'Page not found',

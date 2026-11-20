@@ -58,6 +58,7 @@ function strings(name, lang) {
     studioPhoneUri: contact.phone.replace(/[^\d+]/g, ''),
     instagram: profile('Instagram'),
     linkedin: profile('LinkedIn'),
+    poweredBy: ui.email.poweredBy,
     year: String(new Date().getFullYear())
   };
 }
