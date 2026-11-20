@@ -51,7 +51,7 @@ const pt = {
     replySubject: 'Recebemos a sua mensagem',
     hello: 'Olá',
     replyIntro: 'Obrigado pelo contacto. Recebemos a sua mensagem e responderemos em breve. Fica aqui uma cópia.',
-    poweredBy: 'Desenvolvido por'
+    poweredBy: 'Powered by'
   },
   pendingLink: 'Destino por definir',
   notFound: 'Página não encontrada',
