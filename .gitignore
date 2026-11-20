@@ -1,6 +1,7 @@
 # build output and caches
 dist/
 worker/emails/
+emails/preview/
 .astro/
 node_modules/
 

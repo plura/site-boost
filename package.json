@@ -7,6 +7,7 @@
     "dev": "astro dev",
     "build": "npm run emails && astro check && astro build",
     "emails": "node scripts/build-emails.mjs",
+    "emails:preview": "npm run emails && node scripts/preview-emails.mjs",
     "preview": "astro preview",
     "preview:worker": "npm run emails && astro build && wrangler dev",
     "check": "astro check"
