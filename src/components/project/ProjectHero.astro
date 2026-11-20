@@ -35,11 +35,12 @@ const { name, title, cover } = project.data;
 </Section>
 
 <script>
-  /* The veil and the name come in 600 ms after a direct load, 150 ms after arriving through a transition. */
-  import { via, whenActive } from '../../scripts/core';
+  /* The veil and the name come in 600 ms after a direct load, 150 ms after arriving through a transition, at once
+     with less motion. */
+  import { reducedMotion, via, whenActive } from '../../scripts/core';
 
   const hero = document.querySelector<HTMLElement>('.pj-heroi');
   whenActive(() => {
-    setTimeout(() => hero?.classList.add('is-carregado'), via() === 'load' ? 600 : 150);
+    setTimeout(() => hero?.classList.add('is-carregado'), reducedMotion ? 0 : via() === 'load' ? 600 : 150);
   });
 </script>

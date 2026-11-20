@@ -9,12 +9,12 @@ import '../../styles/components/cursor.css';
 
 <script>
   /* Over a [data-cursor] host the pointer becomes the disc, which eases towards it (2/15 per frame) and shows the
-     host's label; it pops briefly when it appears or the label changes. Pointer devices only. */
-  import { noHover, onFrame } from '../../scripts/core';
+     host's label; it pops briefly when it appears or the label changes. Pointer devices only; off with less motion. */
+  import { noHover, onFrame, reducedMotion } from '../../scripts/core';
 
   const el = document.querySelector<HTMLElement>('.bst-cursor');
   const labelEl = el?.querySelector<HTMLElement>('.bst-cursor-rotulo');
-  if (el && labelEl) {
+  if (el && labelEl && !reducedMotion) {
     let x = 0, y = 0, tx = -200, ty = -200;
     let host: HTMLElement | null = null;
     let label: string | null = null;

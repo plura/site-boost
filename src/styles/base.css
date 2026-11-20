@@ -59,6 +59,16 @@ button, input, select, textarea {
 a, button, [role="button"], input, label, select, summary, textarea { touch-action: manipulation; }
 [hidden] { display: none !important; }
 
+/* less motion (system setting): transitions and animations end at once; scripts skip the rest (core.ts reducedMotion) */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
 /* focus */
 :focus, :focus-visible { outline: 1px dashed #000; outline-offset: 2px; }
 :focus:not(:focus-visible) { outline: 0; }

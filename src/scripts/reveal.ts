@@ -1,5 +1,5 @@
 /* Photo reveal: the frame's background slides up, a gradient sweeps through and the photo rises (see images.css). */
-import { nextPaint, whenActive } from './core';
+import { nextPaint, reducedMotion, whenActive } from './core';
 
 /**
  * Plays the reveal on one .bst-img--revela box, after a random 0–300 ms so neighbours don't move in lockstep.
@@ -13,7 +13,7 @@ export function reveal(box: HTMLElement, when = box.dataset.reveal ?? 'mount'): 
   let timer = 0;
   let io: IntersectionObserver | null = null;
   const show = (): void => {
-    timer = window.setTimeout(() => alive && box.classList.add('is-visivel'), Math.random() * 300);
+    timer = window.setTimeout(() => alive && box.classList.add('is-visivel'), reducedMotion ? 0 : Math.random() * 300);
   };
   if (when === 'view') {
     io = new IntersectionObserver(entries => {

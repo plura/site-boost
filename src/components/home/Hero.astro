@@ -36,8 +36,9 @@ const { data } = await getSection('opening', lang);
 
 <script>
   /* The statement rises once; photos change every 4 s (1 s cross-fade, slow zoom). Scrolling through the hero
-     (p = 0..1) pushes the text and photos down, shrinking and fading them. */
-  import { clamp, currentScroll, onLayout, onScroll, via, whenActive } from '../../scripts/core';
+     (p = 0..1) pushes the text and photos down, shrinking and fading them. With less motion: the first photo
+     stays and nothing follows the scroll. */
+  import { clamp, currentScroll, onLayout, onScroll, reducedMotion, via, whenActive } from '../../scripts/core';
 
   const sec = document.querySelector<HTMLElement>('.hm-heroi');
   const media = sec?.querySelector<HTMLElement>('.hm-heroi-media');
@@ -64,11 +65,11 @@ const { data } = await getSection('opening', lang);
       settleTimer = window.setTimeout(settle, 1000);
     };
     whenActive(() => {
-      const delay = via() === 'load' ? Math.max(0, 270 - performance.now()) : 0;
+      const delay = via() === 'load' && !reducedMotion ? Math.max(0, 270 - performance.now()) : 0;
       setTimeout(() => {
         statement.classList.add('is-activa');
         photos[0]?.classList.add('is-visivel');
-        setInterval(tick, 4000);
+        if (!reducedMotion) setInterval(tick, 4000);
       }, delay);
     });
 
@@ -84,8 +85,10 @@ const { data } = await getSection('opening', lang);
       media.style.opacity = p ? String(1 - p) : '';
       box.style.transform = p ? `scale(${1 + 0.05 * p})` : '';
     };
-    onScroll(info => apply(info.scroll));
-    onLayout(() => { height = sec.offsetHeight; apply(currentScroll()); });
-    apply(currentScroll());
+    if (!reducedMotion) {
+      onScroll(info => apply(info.scroll));
+      onLayout(() => { height = sec.offsetHeight; apply(currentScroll()); });
+      apply(currentScroll());
+    }
   }
 </script>

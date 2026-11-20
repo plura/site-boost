@@ -49,8 +49,9 @@ const projects = await getProjects(lang, true);
 <script>
   /* Scroll: the lilac backdrop's opacity follows the section ± one screen, the heading disappears once the cards
      start, and each card shrinks (1 − .15q) and fades as the next one covers it. Click: the photo grows to the
-     project hero's size (1 s) and the page changes at 740 ms. */
-  import { clamp, currentScroll, maxWidth, onLayout, onScroll } from '../../scripts/core';
+     project hero's size (1 s) and the page changes at 740 ms. With less motion the cards stay put and a click
+     simply opens the project. */
+  import { clamp, currentScroll, maxWidth, onLayout, onScroll, reducedMotion } from '../../scripts/core';
   import { go } from '../../scripts/transitions';
 
   /* a quartic that rises fast and flattens, rounded to 2 decimals */
@@ -74,7 +75,7 @@ const projects = await getProjects(lang, true);
       if (g !== last.g) { last.g = g; backdrop.style.opacity = String(g); }
       const past = s >= G.itemsTop;
       if (past !== last.i) { last.i = past; intro.style.opacity = past ? '0' : ''; }
-      cards.forEach((card, k) => {
+      if (!reducedMotion) cards.forEach((card, k) => {
         const q = G.itemH ? clamp((s - G.itemsTop - k * G.itemH) / G.itemH, 0, 1) : 0;
         if (q === last.c[k]) return;
         last.c[k] = q;
@@ -99,6 +100,10 @@ const projects = await getProjects(lang, true);
 
     const hero = document.querySelector<HTMLElement>('.hm-heroi');
     const fly = (card: HTMLAnchorElement): void => {
+      if (reducedMotion) {
+        go(new URL(card.href));
+        return;
+      }
       const photo = card.querySelector<HTMLElement>('.hm-cartao-foto');
       if (!photo || card.classList.contains('is-a-voar')) return;
       const w0 = photo.offsetWidth;

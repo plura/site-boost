@@ -3,7 +3,7 @@
  * told by sessionStorage how it was reached. Arriving: the head script starts the page covered; here the curtain
  * sweeps out. Links within the current page scroll instead (Lenis, 1.4 s).
  */
-import { closeOverlays, lenis, scrollToHash, startScroll, stopScroll, via, whenActive } from './core';
+import { closeOverlays, lenis, reducedMotion, scrollToHash, startScroll, stopScroll, via, whenActive } from './core';
 
 const html = document.documentElement;
 const STORE_KEY = 'bst-via';
@@ -38,6 +38,12 @@ function nextCurtain(): number {
 export function go(url: URL, how: 'curtain' | 'flight' = 'curtain', swapAt = 740): boolean {
   if (navigating) return false;
   navigating = true;
+  // less motion: a plain page load, with nothing stored, so the next page does not start covered either
+  if (reducedMotion) {
+    closeOverlays(true);
+    location.href = url.href;
+    return true;
+  }
   const leave = (gradient?: number): void => {
     closeOverlays(true);
     try {

@@ -41,8 +41,9 @@ const sizes = '(min-width: 769px) 25vw, 50vw';
 
 <script>
   /* On entering the viewport the four slots fill one every 200 ms, then a random slot takes a photo not on show
-     every 2 s; the outgoing photo fades and shrinks under the incoming one. */
-  import { nextPaint } from '../../scripts/core';
+     every 2 s; the outgoing photo fades and shrinks under the incoming one. With less motion the four fill at once
+     and stay. */
+  import { nextPaint, reducedMotion } from '../../scripts/core';
 
   const strip = document.querySelector<HTMLElement>('.hm-equipa-faixa');
   const area = strip?.querySelector<HTMLElement>('.hm-equipa-area');
@@ -82,6 +83,10 @@ const sizes = '(min-width: 769px) 25vw, 50vw';
     const io = new IntersectionObserver(entries => {
       if (!entries.some(e => e.isIntersecting)) return;
       io.disconnect();
+      if (reducedMotion) {
+        slots.forEach((_, i) => pool[i] && put(i, pool[i]));
+        return;
+      }
       const fill = window.setInterval(() => {
         put(filled, pool[filled]!);
         if (++filled < slots.length) return;

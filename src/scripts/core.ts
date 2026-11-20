@@ -68,15 +68,25 @@ export function onScroll(fn: ScrollFn): () => void {
 
 const emitScroll = (info: ScrollInfo): void => scrollFns.forEach(fn => fn(info));
 
+/**
+ * The visitor asked the system for less motion: no smooth scroll, page transitions, custom cursor, autoplay or
+ * scroll effects (each script checks this), and CSS transitions finish at once (base.css).
+ */
+export const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 export const lenis: Lenis | null = (() => {
+  const native = (): null => {
+    addEventListener('scroll', () => emitScroll({ scroll: scrollY, velocity: 0 }), { passive: true });
+    return null;
+  };
+  if (reducedMotion) return native();
   try {
     const l = new Lenis({ lerp: 0.1, smoothWheel: true, syncTouch: false, wheelMultiplier: 1, touchMultiplier: 1, autoRaf: false });
     l.on('scroll', e => emitScroll({ scroll: e.scroll, velocity: e.velocity }));
     return l;
   } catch (err) {
     console.warn('Lenis did not start; native scroll.', err);
-    addEventListener('scroll', () => emitScroll({ scroll: scrollY, velocity: 0 }), { passive: true });
-    return null;
+    return native();
   }
 })();
 
@@ -107,6 +117,7 @@ export function startScroll(): void {
  * @param smooth Animate (1.4 s) or jump.
  */
 function scrollToTarget(target: HTMLElement | number, smooth: boolean): void {
+  smooth &&= !reducedMotion;
   if (lenis) {
     lenis.scrollTo(target, smooth ? { duration: 1.4 } : { immediate: true, force: true });
     return;

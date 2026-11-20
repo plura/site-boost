@@ -14,6 +14,8 @@ O protótipo (github.com/onenotzero/website) foi reconstruído em Astro como sit
 
 - **Formulário de contacto** (novo no design): uma linha no fundo do cartão de contacto, por baixo do texto e da fotografia, com nome, e-mail, telefone (opcional) e mensagem. A mensagem chega por e-mail ao estúdio, e responder-lhe responde a quem escreveu. Quem escreve recebe uma resposta automática com uma cópia da mensagem, em português ou inglês conforme a página. Uma verificação do Cloudflare, normalmente invisível, trava os envios automáticos. Sem JavaScript o formulário não aparece e fica o e-mail do cartão.
 
+- **Menos movimento para quem o pede.** Quem tem activa a opção «reduzir movimento» do sistema (Windows, macOS, iOS, Android) vê o site sem scroll suave, sem cursor próprio, sem cortina nem fotografia a crescer entre páginas, sem fotografias a mudar sozinhas e sem efeitos ao fazer scroll. O conteúdo e o design são os mesmos.
+
 ## Alterado a pedido do estúdio
 
 - **Método** tem outra fotografia entre a introdução e os parágrafos: a escada em madeira, em vez do interior revestido a madeira.
@@ -43,5 +45,4 @@ O protótipo (github.com/onenotzero/website) foi reconstruído em Astro como sit
 ## Ainda por fazer
 
 - A página do percurso, quando houver texto.
-- Movimento reduzido (respeitar a opção "reduzir movimento" do sistema: sem scroll suave, cursor próprio nem transições de página).
 - Uma galeria de fotografias nas páginas de projecto (precisa de design).

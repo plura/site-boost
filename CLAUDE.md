@@ -26,6 +26,7 @@ The site is the source of truth. The design is the client's: do not change it wi
 - Pages change with real navigations. `scripts/transitions.ts` plays the curtain (or the showcase "flight"), stores how the next page is reached in sessionStorage, and the inline head script in `Base.astro` starts that page covered.
 - Speculation rules prerender internal links. Anything timed (reveals, slideshows, delays) must start inside `whenActive()`, not at module load.
 - Elements that wait for a script have a `html:not(.js)` fallback so the page reads without scripts.
+- Respect `reducedMotion` from `core.ts` in anything that moves on its own (autoplay, scroll effects, transitions, the cursor); `base.css` already ends CSS transitions at once under `prefers-reduced-motion`.
 
 ## Conventions
 
