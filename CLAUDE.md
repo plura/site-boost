@@ -1,6 +1,6 @@
 # BOOST site
 
-Website of BOOST, an architecture studio in Lisbon. European Portuguese (pt-PT). Astro, static output, deployed as a Cloudflare Worker with static assets (`wrangler.jsonc`); `worker/index.ts` runs only for `/api/*` (the contact form: Turnstile check, Resend e-mail). It starts as the temporary site and will grow into the definitive one: build for the long term.
+Website of BOOST, an architecture studio in Lisbon. European Portuguese (pt-PT). Astro, static output, deployed as a Cloudflare Worker with static assets (`wrangler.jsonc`); `worker/index.ts` runs only for `/api/*` (the contact form: Turnstile check, Resend e-mail; `/api/auth` and `/api/callback`: GitHub sign-in for the content editor at `/admin`, `worker/cms-auth.ts`). The editor is Sveltia CMS, configured in `src/admin/config.ts`, which must stay in step with `src/content.config.ts`. It starts as the temporary site and will grow into the definitive one: build for the long term.
 
 ## Design
 
@@ -41,13 +41,14 @@ The site is the source of truth. The design is the client's: do not change it wi
 
 ```
 astro.config.mjs        site URL, env schema
-worker/index.ts         Cloudflare Worker for /api/* (contact form)
+worker/                 Cloudflare Worker for /api/* (contact form, editor sign-in)
 public/                 fonts (Mona Sans, Inter), icons, _headers
 docs/                   content editing, deploy, photo names, prototype differences (pt-PT)
 src/
   content.config.ts     collections and schemas
   content/              <collection>/<entry>/index.pt.md + index.en.md (site/index.pt.yaml + index.en.yaml); a project folder keeps its images in images/
   assets/images/        images not yet tied to a project page, one folder per project
+  admin/                config.ts (Sveltia CMS fields, mirrors content.config.ts)
   i18n/                 ui.ts (interface strings per language), routes.ts (addresses, anchors)
   lib/                  content access, navigation anchors, search normalisation, vocabularies
   layouts/Base.astro    head and page shell

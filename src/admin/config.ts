@@ -95,7 +95,14 @@ const lead = (hint?: string): Field => ({ name: 'lead', label: 'Introdução', h
 export const config: CmsConfig = {
   load_config_file: false,
   // the branch moves to main when the CMS goes live; until then edits stay on the cms branch
-  backend: { name: 'github', repo: 'plura/site-boost', branch: 'cms' },
+  backend: {
+    name: 'github',
+    repo: 'plura/site-boost',
+    branch: 'cms',
+    // "Sign in with GitHub" goes through this site's own Worker (worker/cms-auth.ts), on whatever address it is served
+    base_url: location.origin,
+    auth_endpoint: 'api/auth'
+  },
   media_folder: 'src/assets/images',
   i18n: { structure: 'multiple_files', locales: ['pt', 'en'], default_locale: 'pt' },
   // an empty optional field is left out of the file, so an untranslated field falls back to Portuguese
