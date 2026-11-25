@@ -1,7 +1,7 @@
 ---
 kind: opening
 titleLines:
-  - Imaginação livre
+  - Imaginação livre1
   - Método rigoroso
 motto: Uma casa e a paisagem. Um edifício e a cidade. Cada projecto começa num lugar e termina na obra.
 images:
