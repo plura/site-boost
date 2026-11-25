@@ -7,16 +7,18 @@ import { STATUSES, TYPOLOGIES } from '../lib/vocabulary';
 
 const ui = useUi('pt');
 
+/* a translated field required in Portuguese only: an empty English value is left out and the site shows the Portuguese */
+const TRANSLATED = { i18n: true, required: ['pt'] };
+
 /** A photograph: the file is shared by both languages, the alt text and credit are translated. */
-const photo = (name: string, label: string, required = true): Field => ({
+const photo = (name: string, label: string): Field => ({
   name,
   label,
   widget: 'object',
-  required,
-  i18n: true,
+  ...TRANSLATED,
   fields: [
     { name: 'src', label: 'Ficheiro', widget: 'image' },
-    { name: 'alt', label: 'Descrição (texto alternativo)', widget: 'string', i18n: true },
+    { name: 'alt', label: 'Descrição (texto alternativo)', widget: 'string', ...TRANSLATED },
     { name: 'credit', label: 'Crédito', widget: 'string', required: false, i18n: true }
   ]
 });
@@ -45,15 +47,15 @@ export const config: CmsConfig = {
       i18n: true,
       sortable_fields: ['order', 'name'],
       fields: [
-        { name: 'name', label: 'Nome', widget: 'string', i18n: true },
-        { name: 'title', label: 'Título', widget: 'string', i18n: true },
+        { name: 'name', label: 'Nome', widget: 'string', ...TRANSLATED },
+        { name: 'title', label: 'Título', widget: 'string', ...TRANSLATED },
         {
           name: 'typology',
           label: 'Tipologia',
           widget: 'select',
           options: TYPOLOGIES.map(value => ({ value, label: ui.typology[value] }))
         },
-        { name: 'location', label: 'Lugar', widget: 'string', i18n: true },
+        { name: 'location', label: 'Lugar', widget: 'string', ...TRANSLATED },
         {
           name: 'status',
           label: 'Estado',
@@ -78,12 +80,14 @@ export const config: CmsConfig = {
           fields: (photo('photo', 'Fotografia') as { fields: Field[] }).fields
         },
         { name: 'credits', label: 'Créditos', widget: 'string', required: false, i18n: true },
-        { name: 'lead', label: 'Introdução', hint: 'O primeiro parágrafo, em letra grande.', widget: 'text', i18n: true },
+        { name: 'lead', label: 'Introdução', hint: 'O primeiro parágrafo, em letra grande.', widget: 'text', ...TRANSLATED },
         {
           name: 'description',
           label: 'Descrição para motores de busca',
-          hint: 'Opcional; sem ela usa-se o início da introdução.',
+          hint: 'Opcional, até 160 caracteres (os motores de busca cortam o resto). Sem ela usa-se o início da introdução.',
           widget: 'text',
+          // the same limit projectDescription() uses when it cuts the lead
+          maxlength: 160,
           required: false,
           i18n: true
         },
