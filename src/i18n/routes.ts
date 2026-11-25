@@ -36,7 +36,7 @@ export const anchorHref = (key: AnchorKey, lang: Lang): string => `${homeUrl(lan
 /**
  * Rewrites a link written in the Portuguese content ('/#contacto', '/projectos/x/') for another language.
  * External, mailto and unknown links pass through.
- * @param href Link as written in pt.md.
+ * @param href Link as written in index.pt.md.
  * @param lang Target language.
  * @returns The same destination in that language.
  */

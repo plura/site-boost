@@ -12,7 +12,7 @@ The site is the source of truth. The design is the client's: do not change it wi
 
 - Static output only; server code stays in `worker/` and serves no pages. No UI framework unless truly needed. No SPA router: real pages, small component scripts.
 - Content lives in content collections (markdown + zod schemas in `src/content.config.ts`), never hard-coded in components.
-- One folder per entry, one file per language: `pt.md` holds every field, `en.md` only translated fields (strict schemas in the `*En` collections; lists align with pt by position). `lib/content.ts` lays the translation over pt. The folder name is the id and the URL slug.
+- One folder per entry, one file per language: `index.pt.md` holds every field, `index.en.md` only translated fields (strict schemas in the `*En` collections; lists align with pt by position). `lib/content.ts` lays the translation over pt. The folder name is the id and the URL slug.
 - Components read the page language with `langOf(Astro.currentLocale)`; addresses and section anchors per language live in `src/i18n/routes.ts`. Pages are thin wrappers around `src/views/`.
 - Interface strings live in `src/i18n/ui.ts` only, one dictionary per language.
 - Images go through `astro:assets` (AVIF/WebP, responsive sizes, lazy loading). Every image has alt text.
@@ -46,7 +46,7 @@ public/                 fonts (Mona Sans, Inter), icons, _headers
 docs/                   content editing, deploy, photo names, prototype differences (pt-PT)
 src/
   content.config.ts     collections and schemas
-  content/              <collection>/<entry>/pt.md + en.md (site/pt.yaml + en.yaml); a project folder keeps its images in images/
+  content/              <collection>/<entry>/index.pt.md + index.en.md (site/index.pt.yaml + index.en.yaml); a project folder keeps its images in images/
   assets/images/        images not yet tied to a project page, one folder per project
   i18n/                 ui.ts (interface strings per language), routes.ts (addresses, anchors)
   lib/                  content access, navigation anchors, search normalisation, vocabularies

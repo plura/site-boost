@@ -38,7 +38,7 @@ function overlay<T>(base: T, over: unknown): T {
 }
 
 /**
- * Rewrites internal links written in pt.md for the target language.
+ * Rewrites internal links written in index.pt.md for the target language.
  * @param data Entry data.
  * @param lang Target language.
  * @returns The data with every `links[].href` localised.
@@ -74,11 +74,11 @@ export const renderText = (entry: { text: CollectionEntry<Base | (typeof TRANSLA
  * Site-wide settings (name, home SEO, contacts).
  * @param lang Language.
  * @returns The site data in that language.
- * @throws When src/content/site/pt.yaml is missing.
+ * @throws When src/content/site/index.pt.yaml is missing.
  */
 export async function getSite(lang: Lang = defaultLang): Promise<CollectionEntry<'site'>['data']> {
   const entry = await getEntry('site', 'site');
-  if (!entry) throw new Error('src/content/site/pt.yaml is missing');
+  if (!entry) throw new Error('src/content/site/index.pt.yaml is missing');
   const tr = lang === defaultLang ? undefined : await getEntry('siteEn', 'site');
   return overlay(entry.data, tr?.data);
 }
@@ -92,7 +92,7 @@ export async function getSite(lang: Lang = defaultLang): Promise<CollectionEntry
  */
 export async function getSection<K extends SectionKind>(kind: K, lang: Lang = defaultLang): Promise<Section<K>> {
   const entry = await getEntry('sections', kind);
-  if (!entry || entry.data.kind !== kind) throw new Error(`src/content/sections/${kind}/pt.md is missing or has the wrong kind`);
+  if (!entry || entry.data.kind !== kind) throw new Error(`src/content/sections/${kind}/index.pt.md is missing or has the wrong kind`);
   return (await localize(entry, 'sections', lang)) as Section<K>;
 }
 

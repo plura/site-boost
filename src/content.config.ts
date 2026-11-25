@@ -6,11 +6,11 @@ import { STATUSES, TYPOLOGIES } from './lib/vocabulary';
 
 type Image = SchemaContext['image'];
 
-/* One folder per entry, one file per language. pt.md holds every field; en.md (its own collection, *En) holds only
-   what is translated, and lib/content.ts falls back to pt for the rest. The folder name is the entry's id and its URL
-   slug; a project's photos sit in its folder. */
+/* One folder per entry, one file per language, named index.<lang>.md as Sveltia CMS writes them. index.pt.md holds
+   every field; index.en.md (its own collection, *En) holds only what is translated, and lib/content.ts falls back to pt
+   for the rest. The folder name is the entry's id and its URL slug; a project's photos sit in its folder. */
 const entries = (collection: string, lang = 'pt') =>
-  glob({ pattern: `*/${lang}.md`, base: `./src/content/${collection}`, generateId: ({ entry }) => entry.split('/')[0]! });
+  glob({ pattern: `*/index.${lang}.md`, base: `./src/content/${collection}`, generateId: ({ entry }) => entry.split('/')[0]! });
 
 /* a photograph: alt text is required everywhere; credit is optional until the studio confirms them */
 const photo = (image: Image) =>
@@ -20,17 +20,21 @@ const photo = (image: Image) =>
     credit: z.string().optional()
   });
 
-/* href null = destination not decided yet: rendered with the dotted "provisional" marker, not clickable */
+/* href null, empty or missing (a CMS form saves an empty field) = destination not decided yet: rendered with the
+   dotted "provisional" marker, not clickable */
 const link = z.object({
   label: z.string(),
-  href: z.string().nullable()
+  href: z
+    .string()
+    .nullish()
+    .transform(href => href || null)
 });
 
 /* a statement set on several lines, one block per line */
 const lines = z.array(z.string()).min(1);
 
 const site = defineCollection({
-  loader: glob({ pattern: 'site/pt.yaml', base: './src/content', generateId: () => 'site' }),
+  loader: glob({ pattern: 'site/index.pt.yaml', base: './src/content', generateId: () => 'site' }),
   schema: z.object({
     name: z.string(),
     seo: z.object({ title: z.string(), description: z.string() }),
@@ -117,14 +121,14 @@ const sections = defineCollection({
     ])
 });
 
-/* ------------------------------------------------------------------ translations (en.md / en.yaml)
+/* ------------------------------------------------------------------ translations (index.en.md / index.en.yaml)
    Only translatable fields; strict, so a non-translatable field (typology, order, a photo's src) is an error rather
-   than silently ignored. Lists line up with the pt.md lists item by item. */
+   than silently ignored. Lists line up with the index.pt.md lists item by item. */
 const photoText = z.strictObject({ alt: z.string().min(1).optional(), credit: z.string().optional() });
 const linkText = z.strictObject({ label: z.string().optional() });
 
 const siteEn = defineCollection({
-  loader: glob({ pattern: 'site/en.yaml', base: './src/content', generateId: () => 'site' }),
+  loader: glob({ pattern: 'site/index.en.yaml', base: './src/content', generateId: () => 'site' }),
   schema: z.strictObject({
     name: z.string().optional(),
     seo: z.strictObject({ title: z.string().optional(), description: z.string().optional() }).optional()

@@ -22,8 +22,8 @@ const site = (env.SITE_URL || 'http://localhost:4321').replace(/\/$/, '');
  * @returns {Record<string, any>} Site data.
  */
 const siteData = lang => {
-  const pt = parse(readFileSync('src/content/site/pt.yaml', 'utf8'));
-  return lang === 'pt' ? pt : { ...pt, ...parse(readFileSync(`src/content/site/${lang}.yaml`, 'utf8')) };
+  const pt = parse(readFileSync('src/content/site/index.pt.yaml', 'utf8'));
+  return lang === 'pt' ? pt : { ...pt, ...parse(readFileSync(`src/content/site/index.${lang}.yaml`, 'utf8')) };
 };
 
 /** @param {string} value @returns {string} The value escaped for HTML. */

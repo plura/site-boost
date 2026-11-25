@@ -23,7 +23,7 @@ npm run preview:worker  # idem, com o Worker (formulário de contacto) em http:/
 
 ```
 src/
-  content/          conteúdo: site/, projects/, people/, sections/ (pt.md + en.md por pasta)
+  content/          conteúdo: site/, projects/, people/, sections/ (index.pt.md + index.en.md por pasta)
   content.config.ts campos de cada tipo de conteúdo
   assets/images/    fotografias ainda sem página de projecto
   i18n/             textos da interface (ui.ts) e endereços por língua (routes.ts)

@@ -1,10 +1,10 @@
 # Editar o conteúdo
 
-Todo o texto está em `src/content/`. Cada entrada é uma pasta com um ficheiro por língua: `pt.md` e `en.md` (`site/` usa `pt.yaml` e `en.yaml`). O ficheiro tem um cabeçalho entre `---` com os campos, seguido dos parágrafos. Os campos estão definidos em `src/content.config.ts`; se um faltar ou estiver errado, `npm run dev` e `npm run build` mostram o erro e o ficheiro.
+Todo o texto está em `src/content/`. Cada entrada é uma pasta com um ficheiro por língua: `index.pt.md` e `index.en.md` (`site/` usa `index.pt.yaml` e `index.en.yaml`). O ficheiro tem um cabeçalho entre `---` com os campos, seguido dos parágrafos. Os campos estão definidos em `src/content.config.ts`; se um faltar ou estiver errado, `npm run dev` e `npm run build` mostram o erro e o ficheiro.
 
 | Pasta | O que contém |
 |---|---|
-| `site/` | nome, título e descrição da página inicial, e-mail, telefone, morada e ligação para o mapa (`mapUrl`, opcional), perfis do estúdio (`social`: Instagram, LinkedIn) (`pt.yaml`) |
+| `site/` | nome, título e descrição da página inicial, e-mail, telefone, morada e ligação para o mapa (`mapUrl`, opcional), perfis do estúdio (`social`: Instagram, LinkedIn) (`index.pt.yaml`) |
 | `projects/<slug>/` | um projecto e as suas imagens (em `images/`); o nome da pasta é o endereço (`/projectos/<slug>/`) |
 | `people/<nome>/` | um sócio: nome, função, ligações; o texto é a biografia |
 | `sections/opening/` | abertura: frase, lema, fotografias, ligações; o texto é o parágrafo de introdução |
@@ -35,7 +35,7 @@ Basta guardar o original; o site gera as versões AVIF/WebP nos tamanhos necess�
 
 ## Ligações
 
-`href: null` mostra a ligação sublinhada a pontos e sem destino («por definir»). Dentro do texto corrido (o texto depois do cabeçalho e o `text` das áreas de trabalho), uma ligação escreve-se `[texto](https://…)`; as que levam a outros sites abrem num separador novo. No `en.md` repete-se a ligação com o texto traduzido.
+`href: null` (ou vazio) mostra a ligação sublinhada a pontos e sem destino («por definir»). Dentro do texto corrido (o texto depois do cabeçalho e o `text` das áreas de trabalho), uma ligação escreve-se `[texto](https://…)`; as que levam a outros sites abrem num separador novo. No `index.en.md` repete-se a ligação com o texto traduzido.
 
 ## Textos da interface
 
@@ -43,8 +43,8 @@ Os textos que não são conteúdo (botões, rótulos, mensagens, nomes das tipol
 
 ## Versão inglesa
 
-Está em `/en/` (`/en/projects/<slug>/`). Cada `en.md` tem só os campos traduzidos (nomes, títulos, textos, textos alternativos das fotografias, rótulos das ligações) e o texto; o resto (tipologia, estado, ordem, fotografias, endereços das ligações) vem do `pt.md`.
+Está em `/en/` (`/en/projects/<slug>/`). Cada `index.en.md` tem só os campos traduzidos (nomes, títulos, textos, textos alternativos das fotografias, rótulos das ligações) e o texto; o resto (tipologia, estado, ordem, fotografias, endereços das ligações) vem do `index.pt.md`.
 
-- As listas correspondem às do `pt.md` pela ordem: a terceira fotografia do `en.md` é a terceira do `pt.md`.
-- Um campo do `pt.md` que não exista no `en.md` aparece em português.
+- As listas correspondem às do `index.pt.md` pela ordem: a terceira fotografia do `index.en.md` é a terceira do `index.pt.md`.
+- Um campo do `index.pt.md` que não exista no `index.en.md` aparece em português.
 - As traduções actuais são provisórias.
