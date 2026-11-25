@@ -1,6 +1,7 @@
 /* Sveltia CMS configuration for /admin. It mirrors the schemas in src/content.config.ts: a field the CMS writes must
    pass them, so a change to one belongs in the other. Fields marked i18n: true are stored in index.en.md too; the
-   rest (the default) only in index.pt.md, which is what the strict *En schemas expect. */
+   rest (the default) only in index.pt.md, which is what the strict *En schemas expect. Fields are listed in the
+   order they appear in the files, so a save keeps that order. */
 import type { CmsConfig, Field } from '@sveltia/cms';
 import { useUi } from '../i18n/ui';
 import { STATUSES, TYPOLOGIES } from '../lib/vocabulary';
@@ -9,19 +10,87 @@ const ui = useUi('pt');
 
 /* a translated field required in Portuguese only: an empty English value is left out and the site shows the Portuguese */
 const TRANSLATED = { i18n: true, required: ['pt'] };
+const OPTIONAL = { i18n: true, required: false };
 
-/** A photograph: the file is shared by both languages, the alt text and credit are translated. */
-const photo = (name: string, label: string): Field => ({
+/* home-section photos stay in src/assets/images/<project>/ until their project has a page; files refer to them
+   from three folders down */
+const SHARED_IMAGES = { media_folder: '/src/assets/images', public_folder: '../../../assets/images' };
+
+const SEO_LIMIT = 160;
+const SEO_HINT = `Até ${SEO_LIMIT} caracteres; os motores de busca cortam o resto.`;
+
+/** Running text: paragraphs and links only, the formatting the design has. */
+const prose = (name: string, label: string, options: Partial<Field> = {}): Field =>
+  ({ name, label, widget: 'markdown', buttons: ['link'], editor_components: [], ...TRANSLATED, ...options }) as Field;
+
+/** Lines of a large statement, one per line on the page. */
+const lines = (name: string, label: string): Field => ({
+  name,
+  label,
+  widget: 'list',
+  min: 1,
+  ...TRANSLATED,
+  field: { name: 'line', label: 'Linha', widget: 'string' }
+});
+
+/** Subfields of a photograph: the file is shared by both languages, the alt text and credit are translated. */
+const photoFields = (media = {}): Field[] => [
+  { name: 'src', label: 'Ficheiro', widget: 'image', ...media },
+  { name: 'alt', label: 'Descrição (texto alternativo)', widget: 'string', ...TRANSLATED },
+  { name: 'credit', label: 'Crédito', widget: 'string', ...OPTIONAL }
+];
+
+/** One photograph. */
+const photo = (name: string, label: string, media = {}, required = true): Field => ({
   name,
   label,
   widget: 'object',
-  ...TRANSLATED,
+  ...(required ? TRANSLATED : OPTIONAL),
+  fields: photoFields(media)
+});
+
+/** A list of photographs; `min`/`max` match the schema's limits. */
+const photos = (name: string, label: string, limits: { min?: number; max?: number }, media = {}): Field => ({
+  name,
+  label,
+  widget: 'list',
+  ...(limits.min ? TRANSLATED : OPTIONAL),
+  ...limits,
+  summary: '{{fields.alt}}',
+  fields: photoFields(media)
+});
+
+/** Links: the label is translated, the address is shared; an empty address is shown as "por definir". */
+const links = (name: string, label: string): Field => ({
+  name,
+  label,
+  widget: 'list',
+  ...OPTIONAL,
+  summary: '{{fields.label}}',
   fields: [
-    { name: 'src', label: 'Ficheiro', widget: 'image' },
-    { name: 'alt', label: 'Descrição (texto alternativo)', widget: 'string', ...TRANSLATED },
-    { name: 'credit', label: 'Crédito', widget: 'string', required: false, i18n: true }
+    { name: 'label', label: 'Texto', widget: 'string', ...TRANSLATED },
+    {
+      name: 'href',
+      label: 'Destino',
+      hint: 'Um endereço (https://…) ou uma secção (/#contacto). Vazio: aparece como «por definir».',
+      widget: 'string',
+      required: false
+    }
   ]
 });
+
+/** A home section's file, both languages; `kind` is kept as it is and picks the section's schema. */
+const section = (kind: string, label: string, fields: Field[]) => ({
+  name: kind,
+  label,
+  file: `src/content/sections/${kind}/index.{{locale}}.md`,
+  i18n: true,
+  ...SHARED_IMAGES,
+  fields: [{ name: 'kind', widget: 'hidden', default: kind } as Field, ...fields]
+});
+
+const title = (label = 'Título'): Field => ({ name: 'title', label, hint: 'O nome da secção no menu.', widget: 'string', ...TRANSLATED });
+const lead = (hint?: string): Field => ({ name: 'lead', label: 'Introdução', hint, widget: 'text', ...TRANSLATED });
 
 export const config: CmsConfig = {
   load_config_file: false,
@@ -36,6 +105,7 @@ export const config: CmsConfig = {
       name: 'projects',
       label: 'Projectos',
       label_singular: 'Projecto',
+      icon: 'apartment',
       folder: 'src/content/projects',
       // <slug>/index.pt.md + index.en.md; the folder name is the project's address
       path: '{{slug}}/index',
@@ -71,27 +141,140 @@ export const config: CmsConfig = {
         },
         { name: 'order', label: 'Ordem', widget: 'number', value_type: 'int' },
         photo('cover', 'Fotografia de capa'),
-        {
-          name: 'gallery',
-          label: 'Galeria',
-          widget: 'list',
-          required: false,
-          i18n: true,
-          fields: (photo('photo', 'Fotografia') as { fields: Field[] }).fields
-        },
-        { name: 'credits', label: 'Créditos', widget: 'string', required: false, i18n: true },
-        { name: 'lead', label: 'Introdução', hint: 'O primeiro parágrafo, em letra grande.', widget: 'text', ...TRANSLATED },
+        photos('gallery', 'Galeria', {}),
+        { name: 'credits', label: 'Créditos', widget: 'string', ...OPTIONAL },
+        lead('O primeiro parágrafo, em letra grande.'),
         {
           name: 'description',
           label: 'Descrição para motores de busca',
-          hint: 'Opcional, até 160 caracteres (os motores de busca cortam o resto). Sem ela usa-se o início da introdução.',
+          hint: `Opcional. ${SEO_HINT} Sem ela usa-se o início da introdução.`,
           widget: 'text',
           // the same limit projectDescription() uses when it cuts the lead
-          maxlength: 160,
-          required: false,
-          i18n: true
+          maxlength: SEO_LIMIT,
+          ...OPTIONAL
         },
-        { name: 'body', label: 'Texto', widget: 'markdown', required: false, i18n: true }
+        prose('body', 'Texto', { required: false })
+      ]
+    },
+    {
+      name: 'sections',
+      label: 'Página inicial',
+      icon: 'home',
+      format: 'frontmatter',
+      i18n: true,
+      files: [
+        section('opening', 'Abertura', [
+          lines('titleLines', 'Frase'),
+          { name: 'motto', label: 'Lema', hint: 'A frase a toda a largura, a seguir às fotografias.', widget: 'text', ...TRANSLATED },
+          photos('images', 'Fotografias', { min: 1 }, SHARED_IMAGES),
+          links('links', 'Ligações'),
+          prose('body', 'Introdução')
+        ]),
+        section('studio', 'Estúdio', [
+          title(),
+          lines('headingLines', 'Frase'),
+          lead(),
+          photos('images', 'Fotografias', { min: 2, max: 2 }, SHARED_IMAGES)
+        ]),
+        section('team', 'Equipa', [
+          title(),
+          photos('images', 'Fotografias da faixa', { min: 4 }, SHARED_IMAGES),
+          prose('body', 'Texto')
+        ]),
+        section('method', 'Método', [
+          title(),
+          lines('headingLines', 'Frase'),
+          lead(),
+          photo('image', 'Fotografia', SHARED_IMAGES, false),
+          prose('body', 'Texto', { required: false })
+        ]),
+        section('areas', 'Áreas de trabalho', [
+          title(),
+          {
+            name: 'items',
+            label: 'Áreas',
+            widget: 'list',
+            min: 1,
+            ...TRANSLATED,
+            summary: '{{fields.title}}',
+            fields: [
+              { name: 'title', label: 'Nome', widget: 'string', ...TRANSLATED },
+              prose('text', 'Texto')
+            ]
+          }
+        ]),
+        section('contact', 'Contacto', [title(), lead(), photo('image', 'Fotografia', SHARED_IMAGES)])
+      ]
+    },
+    {
+      name: 'people',
+      label: 'Sócios',
+      label_singular: 'Sócio',
+      icon: 'person',
+      folder: 'src/content/people',
+      path: '{{slug}}/index',
+      extension: 'md',
+      format: 'frontmatter',
+      identifier_field: 'name',
+      i18n: true,
+      sortable_fields: ['order', 'name'],
+      fields: [
+        { name: 'name', label: 'Nome', widget: 'string', ...TRANSLATED },
+        { name: 'role', label: 'Função', widget: 'string', ...TRANSLATED },
+        { name: 'order', label: 'Ordem', widget: 'number', value_type: 'int' },
+        links('links', 'Ligações'),
+        prose('body', 'Biografia')
+      ]
+    },
+    {
+      name: 'site',
+      label: 'Definições',
+      icon: 'settings',
+      i18n: true,
+      files: [
+        {
+          name: 'site',
+          label: 'Contactos, redes e motores de busca',
+          file: 'src/content/site/index.{{locale}}.yaml',
+          i18n: true,
+          format: 'yaml',
+          fields: [
+            { name: 'name', label: 'Nome do estúdio', widget: 'string', ...TRANSLATED },
+            {
+              name: 'seo',
+              label: 'Motores de busca (página inicial)',
+              widget: 'object',
+              ...TRANSLATED,
+              fields: [
+                { name: 'title', label: 'Título', widget: 'string', ...TRANSLATED },
+                { name: 'description', label: 'Descrição', hint: SEO_HINT, widget: 'text', maxlength: SEO_LIMIT, ...TRANSLATED }
+              ]
+            },
+            {
+              name: 'contact',
+              label: 'Contactos',
+              widget: 'object',
+              fields: [
+                { name: 'email', label: 'E-mail', widget: 'string', type: 'email' },
+                { name: 'phone', label: 'Telefone', widget: 'string' },
+                { name: 'address', label: 'Morada', widget: 'string' },
+                { name: 'mapUrl', label: 'Ligação para o mapa', hint: 'A morada abre este endereço.', widget: 'string', type: 'url', required: false }
+              ]
+            },
+            {
+              name: 'social',
+              label: 'Redes sociais',
+              hint: 'No rodapé, por esta ordem.',
+              widget: 'list',
+              required: false,
+              summary: '{{fields.label}}',
+              fields: [
+                { name: 'label', label: 'Nome', widget: 'string' },
+                { name: 'href', label: 'Endereço', widget: 'string', type: 'url' }
+              ]
+            }
+          ]
+        }
       ]
     }
   ]
