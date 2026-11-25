@@ -9,8 +9,7 @@ order: 2
 cover:
   src: ./images/edificio-entardecer.jpg
   alt: Imagem 3D do edifício da Rua Alexandre Braga ao entardecer
-lead: >-
-  Quando o cliente procurou a BOOST, o licenciamento estava parado há três anos. Retomámos o processo, obtivemos a licença, concluímos o projecto e estamos a acompanhar a obra.
+lead: Quando o cliente procurou a BOOST, o licenciamento estava parado há três anos. Retomámos o processo, obtivemos a licença, concluímos o projecto e estamos a acompanhar a obra.
 ---
 
 O edifício, perto do Largo Dona Estefânia, vai ter um espaço de cowork. Este projecto levou-nos a estudar o bairro em mudança, com uma população cada vez mais jovem e diversa que procura espaços de trabalho flexíveis.
