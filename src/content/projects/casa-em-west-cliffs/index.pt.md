@@ -1,5 +1,5 @@
 ---
-name: Casa em West Cliffs
+name: Casa em West Cliffs2
 title: A casa flutuante
 typology: habitacao
 location: Óbidos
