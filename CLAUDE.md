@@ -33,7 +33,7 @@ The site is the source of truth. The design is the client's: do not change it wi
 - Before changing anything, `git fetch` and check `git status -sb`: the client may have committed content edits on GitHub. If behind, `git pull --ff-only` first; never work on a stale copy.
 - Commit as the repo's local git identity, short messages in English. No Co-Authored-By lines or any AI attribution.
 - No emojis in files.
-- Docs are in Portuguese: README is the overview (what it is, how to run, structure); details live in `docs/` (content.md, deploy.md, photo-names.md, prototype-differences.md). Keep them current.
+- Docs are in Portuguese: README is the overview (what it is, how to run, structure); details live in `docs/` (editor.md for the client, content.md, deploy.md, photo-names.md, prototype-differences.md). Keep them current.
 - Record every deliberate difference from the prototype in `docs/prototype-differences.md` (written for the client, in pt-PT).
 - Run `npm run build` (type check + build) with no errors before pushing.
 
@@ -43,7 +43,7 @@ The site is the source of truth. The design is the client's: do not change it wi
 astro.config.mjs        site URL, env schema
 worker/                 Cloudflare Worker for /api/* (contact form, editor sign-in)
 public/                 fonts (Mona Sans, Inter), icons, _headers
-docs/                   content editing, deploy, photo names, prototype differences (pt-PT)
+docs/                   editor guide (client), content files, deploy, photo names, prototype differences (pt-PT)
 src/
   content.config.ts     collections and schemas
   content/              <collection>/<entry>/index.pt.md + index.en.md (site/index.pt.yaml + index.en.yaml); a project folder keeps its images in images/

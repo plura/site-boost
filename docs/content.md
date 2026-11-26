@@ -1,5 +1,7 @@
 # Editar o conteúdo
 
+Referência dos ficheiros por detrás do editor. Para editar pelo editor em `/admin/`, ver [editor.md](editor.md).
+
 Todo o texto está em `src/content/`. Cada entrada é uma pasta com um ficheiro por língua: `index.pt.md` e `index.en.md` (`site/` usa `index.pt.yaml` e `index.en.yaml`). O ficheiro tem um cabeçalho entre `---` com os campos, seguido dos parágrafos. Os campos estão definidos em `src/content.config.ts`; se um faltar ou estiver errado, `npm run dev` e `npm run build` mostram o erro e o ficheiro.
 
 | Pasta | O que contém |
