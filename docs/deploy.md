@@ -63,6 +63,14 @@ O botão «Iniciar sessão com GitHub» passa pelo próprio Worker (`/api/auth`,
 
 Sem as credenciais o editor mostra um erro ao iniciar sessão. Localmente, «Trabalhar com repositório local» edita os ficheiros do disco sem iniciar sessão.
 
+## Pré-visualizações dos ramos
+
+Cada envio para um ramo que não seja `main` gera uma pré-visualização em `https://<ramo>-site-boost.boost-152.workers.dev` (o Cloudflare corre `wrangler preview`). As pré-visualizações não herdam as variáveis de produção: têm as suas no bloco `previews` de `wrangler.jsonc`.
+
+- O formulário de contacto não envia e-mails nas pré-visualizações (`MAIL_DRY_RUN`): nem para o estúdio nem a resposta automática.
+- O único segredo de que precisam é `GITHUB_CLIENT_SECRET`, para entrar no editor. No Cloudflare: Variables and secrets, ambiente *Previews*.
+- Para o botão do GitHub funcionar numa pré-visualização, o endereço `https://<ramo>-site-boost.boost-152.workers.dev/api/callback` tem de estar nos *Callback URLs* da GitHub App.
+
 ## Domínio e DNS
 
 - O domínio `booststudio.pt` está registado no Dominios.PT; o DNS está na Cloudflare (conta Boost) desde 2026-11-20.
