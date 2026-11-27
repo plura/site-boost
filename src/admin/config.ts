@@ -148,7 +148,7 @@ export const config: CmsConfig = {
         {
           name: 'featured',
           label: 'Em destaque',
-          hint: 'Aparece na página inicial, no menu e na pesquisa.',
+          hint: 'Aparece na página inicial e no menu. Todos os projectos têm página própria e aparecem na pesquisa.',
           widget: 'boolean',
           default: false
         },

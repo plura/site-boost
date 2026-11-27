@@ -71,7 +71,7 @@ Cada entrada abre com as duas línguas lado a lado.
 - **Fotografia de capa:** obrigatória. Aparece no cartão da página inicial e no topo da página do projecto.
 - **Galeria:** ainda não aparece no site, porque a galeria das páginas de projecto está por desenhar. As fotografias acrescentadas desde já ficam guardadas e passam a aparecer quando a galeria existir.
 - **Ordem:** os números mais baixos aparecem primeiro.
-- **Em destaque:** o projecto aparece na página inicial, no menu e na pesquisa.
+- **Em destaque:** o projecto aparece na página inicial e no menu. Todos os projectos, em destaque ou não, têm página própria e aparecem na pesquisa.
 - **Descrição para motores de pesquisa:** opcional, até 160 caracteres. Na sua falta, usa-se o início da introdução.
 
 ## Página inicial
