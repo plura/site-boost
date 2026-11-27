@@ -18,7 +18,7 @@ Todo o texto está em `src/content/`. Cada entrada é uma pasta com um ficheiro 
 
 ## Projectos
 
-Campos: `name`, `title`, `typology` (`habitacao`, `turismo`, `escritorios`, `reabilitacao`, `cultura`), `location`, `status` (`em-projecto`, `em-licenciamento`, `em-obra`, `concluido`), `featured` (aparece na página inicial, no menu e na pesquisa), `order`, `cover`, `gallery`, `credits`, `lead` (o primeiro parágrafo, em letra grande) e, opcional, `description` (para motores de busca; sem ela usa-se o início do `lead`).
+Campos: `name`, `title`, `typology` (`habitacao`, `turismo`, `escritorios`, `reabilitacao`, `cultura`), `location`, `status` (`em-projecto`, `em-licenciamento`, `em-obra`, `concluido`), `featured` (aparece na página inicial, no menu e na pesquisa), `order`, `cover`, `gallery` (ainda não aparece no site: a galeria está por desenhar), `credits`, `lead` (o primeiro parágrafo, em letra grande) e, opcional, `description` (para motores de busca; sem ela usa-se o início do `lead`).
 
 Para acrescentar um projecto, copiar uma pasta existente, mudar-lhe o nome e trocar as imagens.
 

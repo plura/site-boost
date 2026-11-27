@@ -14,6 +14,8 @@ O protótipo (github.com/onenotzero/website) foi reconstruído em Astro como sit
 
 - **Formulário de contacto** (novo no design): uma linha no fundo do cartão de contacto, por baixo do texto e da fotografia, com nome, e-mail, telefone (opcional) e mensagem. A mensagem chega por e-mail ao estúdio, e responder-lhe responde a quem escreveu. Quem escreve recebe uma resposta automática com uma cópia da mensagem, em português ou inglês conforme a página. Uma verificação do Cloudflare, normalmente invisível, trava os envios automáticos. Sem JavaScript o formulário não aparece e fica o e-mail do cartão.
 
+- **Editor de conteúdo** em https://booststudio.pt/admin/: os textos, as fotografias, os projectos, os sócios e os contactos editam-se no browser, nas duas línguas. Cada alteração tem uma pré-visualização do site antes de ser publicada. Guia em `docs/editor.md`.
+
 - **Menos movimento para quem o pede.** Quem tem activa a opção «reduzir movimento» do sistema (Windows, macOS, iOS, Android) vê o site sem scroll suave, sem cursor próprio, sem cortina nem fotografia a crescer entre páginas, sem fotografias a mudar sozinhas e sem efeitos ao fazer scroll. O conteúdo e o design são os mesmos.
 
 ## Alterado a pedido do estúdio
@@ -27,7 +29,7 @@ O protótipo (github.com/onenotzero/website) foi reconstruído em Astro como sit
 - **Todas as fotografias têm descrição** (para leitores de ecrã e motores de pesquisa), escrita a partir do inventário de fotografias.
 - **Cada página tem título, descrição e imagem de pré-visualização próprios.** A descrição de um projecto vem do primeiro parágrafo, salvo se for escrita uma à parte.
 - **O site lê-se sem JavaScript.** O protótipo mostrava uma página em branco.
-- **Os textos editam-se em ficheiros markdown** no repositório, em vez de serem importados do Google Doc.
+- **Os textos editam-se no editor de conteúdo** (guardados em ficheiros markdown no repositório), em vez de serem importados do Google Doc.
 - **Os ficheiros das fotografias mudaram de nome** e estão agrupados por projecto; o ficheiro `docs/photo-names.md` faz a correspondência entre cada nome novo e o original.
 
 ## Mantido como no protótipo
@@ -39,10 +41,14 @@ O protótipo (github.com/onenotzero/website) foi reconstruído em Astro como sit
 
 - Os créditos das fotografias, e onde devem aparecer.
 - O destino de "Ver percurso" (João Bravo da Costa). Sugestão: uma página própria, como as dos projectos, com a biografia completa.
-- O domínio do site.
 - Uma política de privacidade, para ligar a partir do formulário de contacto.
 
 ## Ainda por fazer
 
 - A página do percurso, quando houver texto.
-- Uma galeria de fotografias nas páginas de projecto (precisa de design).
+- Uma galeria de fotografias nas páginas de projecto (precisa de design). O editor já aceita as fotografias; ainda não aparecem no site.
+
+## Ideias para mais tarde
+
+- **Página de projectos:** uma grelha com todos os projectos, cada um a levar à sua página.
+- **Página de equipa:** os dois sócios e os restantes elementos da equipa. Pode acolher o percurso de cada sócio.

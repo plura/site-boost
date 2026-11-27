@@ -47,5 +47,5 @@ docs/               documentação detalhada
 - [Editar o site](docs/editor.md): guia do editor em `/admin/`, para o cliente.
 - [Editar o conteúdo](docs/content.md): pastas, campos, imagens, ligações, versão inglesa (os ficheiros por detrás do editor).
 - [Publicar](docs/deploy.md): Cloudflare, variáveis, formulário de contacto, domínio e DNS, lista antes do lançamento.
-- [Alterações em relação ao protótipo](docs/prototype-differences.md): para o cliente.
+- [Alterações em relação ao protótipo](docs/prototype-differences.md): para o cliente; inclui o que está por fazer e as ideias para mais tarde.
 - [Nomes originais das fotografias](docs/photo-names.md).
