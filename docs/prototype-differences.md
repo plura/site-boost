@@ -46,10 +46,10 @@ O protótipo (github.com/onenotzero/website) foi reconstruído em Astro como sit
 
 ## Ainda por fazer
 
-- A página do percurso, quando houver texto.
 - Uma galeria de fotografias nas páginas de projecto (precisa de design). O editor já aceita fotografias para a galeria, mas ainda não aparecem no site.
 
 ## Ideias para mais tarde
 
 - **Página de projectos:** uma grelha com todos os projectos, cada um com ligação para a sua página.
-- **Página de equipa:** os dois sócios e os restantes elementos da equipa. Pode incluir também o percurso de cada sócio.
+- **Página de equipa:** os dois sócios e os restantes elementos da equipa, cada um com ligação para a sua página.
+- **Página individual de cada membro da equipa** (sócio ou não), com o percurso e a biografia completa. Seria o destino de «Ver percurso», que hoje não tem ligação.
