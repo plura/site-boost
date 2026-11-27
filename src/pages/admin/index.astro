@@ -1,0 +1,22 @@
+---
+/** The content editor (Sveltia CMS): an empty page the script fills in the browser. Not in the sitemap, not indexed. */
+---
+
+<!doctype html>
+<html lang="pt-PT">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>BOOST · Conteúdo</title>
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+  </head>
+  <body>
+    <script>
+      import CMS from '@sveltia/cms';
+      import { config } from '../../admin/config';
+
+      CMS.init({ config });
+    </script>
+  </body>
+</html>

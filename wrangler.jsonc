@@ -18,9 +18,25 @@
   "ratelimits": [
     { "name": "CONTACT_LIMIT", "namespace_id": "1001", "simple": { "limit": 3, "period": 60 } }
   ],
-  // contact form recipient and sender (a domain verified in Resend); the keys are secrets, see docs/deploy.md
+  // contact form recipient and sender (a domain verified in Resend); content editor sign-in: the GitHub App
+  // "Plura CMS - BOOST Studio". The keys and the app's client secret are secrets, see docs/deploy.md
   "vars": {
     "CONTACT_TO": "boost@booststudio.pt",
-    "CONTACT_FROM": "Site BOOST <site@booststudio.pt>"
+    "CONTACT_FROM": "Site BOOST <site@booststudio.pt>",
+    "GITHUB_CLIENT_ID": "Iv23linPxOJE6brMYG4m"
+  },
+  // branch previews (Workers Builds runs `wrangler preview`), which inherit none of the above: the contact form only
+  // logs messages (MAIL_DRY_RUN), so a preview never e-mails the studio or a visitor; the only secret previews need is
+  // GITHUB_CLIENT_SECRET (Cloudflare: Variables and secrets, Previews)
+  "previews": {
+    "ratelimits": [
+      { "name": "CONTACT_LIMIT", "namespace_id": "1002", "simple": { "limit": 3, "period": 60 } }
+    ],
+    "vars": {
+      "CONTACT_TO": "boost@booststudio.pt",
+      "CONTACT_FROM": "Site BOOST <site@booststudio.pt>",
+      "GITHUB_CLIENT_ID": "Iv23linPxOJE6brMYG4m",
+      "MAIL_DRY_RUN": "1"
+    }
   }
 }

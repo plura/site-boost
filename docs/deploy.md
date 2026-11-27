@@ -45,6 +45,36 @@ Como a resposta automática vai para o endereço que for escrito, cada IP só po
 
 Sem os segredos o formulário responde com erro e indica o e-mail do estúdio. Para o testar localmente: copiar `.dev.vars.example` para `.dev.vars` e correr `npm run preview:worker` (http://localhost:8787); as mensagens aparecem no terminal em vez de serem enviadas.
 
+## Editor de conteúdo (/admin)
+
+O botão «Iniciar sessão com GitHub» passa pelo próprio Worker (`/api/auth`, `/api/callback`, em `worker/cms-auth.ts`), através de uma GitHub App instalada só neste repositório: quem entra só pode mexer no conteúdo e nos pull requests deste site, nada mais da sua conta.
+
+1. **Criar a app:** GitHub → Settings (da conta dona do repositório) → Developer settings → GitHub Apps → New GitHub App:
+   - *GitHub App name:* um nome único no GitHub, por exemplo `BOOST Conteudo`. É o que aparece ao autorizar.
+   - *Homepage URL:* o endereço do site.
+   - *Callback URL:* `https://<endereço>/api/callback`, um por endereço onde o editor vai ser usado (o `workers.dev`, depois o domínio; até 10).
+   - *Expire user authorization tokens:* ligado (as sessões duram 8 horas e renovam-se sozinhas).
+   - *Request user authorization (OAuth) during installation:* desligado. *Webhook → Active:* desligado.
+   - *Repository permissions:* `Contents` e `Pull requests` em *Read and write*; `Commit statuses` em *Read-only*, para o editor encontrar as pré-visualizações (`Metadata` fica em *Read-only*, obrigatório).
+   - *Where can this GitHub App be installed:* *Only on this account*.
+2. **Instalar:** na página da app → Install App → só o repositório `site-boost`.
+3. **Credenciais:** o *Client ID* vai para `GITHUB_CLIENT_ID` em `wrangler.jsonc` (não é secreto); *Generate a new client secret* vai para o segredo do Worker `GITHUB_CLIENT_SECRET`.
+4. **Quem edita** precisa de conta GitHub com acesso de escrita ao repositório (Settings → Collaborators). As alterações ficam em nome dessa conta.
+
+Sem as credenciais o editor mostra um erro ao iniciar sessão. Localmente, «Trabalhar com repositório local» edita os ficheiros do disco sem iniciar sessão.
+
+**Publicação** (`publish_mode: preview` em `src/admin/config.ts`): cada gravação vai para um ramo `cms/<colecção>/<entrada>` com um pull request; o Cloudflare constrói a pré-visualização e «Publicar» junta o pull request a `main`. O editor encontra a pré-visualização por um *commit status* `Deploy preview`, que `.github/workflows/cms-preview.yml` copia do comentário do Cloudflare no pull request. Para gravar directamente em `main`, mudar para `publish_mode: 'simple'` (publicar ou fechar antes os pull requests abertos pelo editor).
+
+- Não pode existir um ramo chamado `cms`: o Git não o deixa coexistir com os ramos `cms/…` do editor.
+
+## Pré-visualizações dos ramos
+
+Cada envio para um ramo que não seja `main` gera uma pré-visualização em `https://<ramo>-site-boost.boost-152.workers.dev` (o Cloudflare corre `wrangler preview`). As pré-visualizações não herdam as variáveis de produção: têm as suas no bloco `previews` de `wrangler.jsonc`.
+
+- O formulário de contacto não envia e-mails nas pré-visualizações (`MAIL_DRY_RUN`): nem para o estúdio nem a resposta automática.
+- O único segredo de que precisam é `GITHUB_CLIENT_SECRET`, para entrar no editor. No Cloudflare: Variables and secrets, ambiente *Previews*.
+- Para o botão do GitHub funcionar numa pré-visualização, o endereço `https://<ramo>-site-boost.boost-152.workers.dev/api/callback` tem de estar nos *Callback URLs* da GitHub App.
+
 ## Domínio e DNS
 
 - O domínio `booststudio.pt` está registado no Dominios.PT; o DNS está na Cloudflare (conta Boost) desde 2026-11-20.

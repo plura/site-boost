@@ -1,6 +1,6 @@
 # BOOST — site
 
-Site da BOOST, estúdio de arquitectura em Lisboa, em português e inglês. Feito com [Astro](https://astro.build): gera páginas estáticas, sem base de dados, publicadas como Worker do Cloudflare a cada envio para `main`. O único código no servidor recebe o formulário de contacto.
+Site da BOOST, estúdio de arquitectura em Lisboa, em português e inglês. Feito com [Astro](https://astro.build): gera páginas estáticas, sem base de dados, publicadas como Worker do Cloudflare a cada envio para `main`. O único código no servidor recebe o formulário de contacto e faz o login do editor de conteúdo (`/admin/`, Sveltia CMS).
 
 ## Correr localmente
 
@@ -34,7 +34,9 @@ src/
   pages/            rotas (finas: só chamam as views)
   scripts/          scripts do browser
   styles/           CSS global (tokens, tipos de letra, grelha) e por componente
-worker/             Worker do Cloudflare: o formulário de contacto (/api/contact)
+  admin/            configuração do editor de conteúdo (campos de cada tipo, espelho de content.config.ts)
+worker/             Worker do Cloudflare: o formulário de contacto (/api/contact) e o login do editor (/api/auth)
+.github/workflows/  liga cada alteração do editor à sua pré-visualização (cms-preview.yml)
 emails/             modelos MJML dos e-mails do formulário (compilados para worker/emails/ ao construir)
 public/             tipos de letra, ícones, _headers
 docs/               documentação detalhada
@@ -42,7 +44,8 @@ docs/               documentação detalhada
 
 ## Documentação
 
-- [Editar o conteúdo](docs/content.md): pastas, campos, imagens, ligações, versão inglesa.
+- [Editar o site](docs/editor.md): guia do editor em `/admin/`, para o cliente.
+- [Editar o conteúdo](docs/content.md): pastas, campos, imagens, ligações, versão inglesa (os ficheiros por detrás do editor).
 - [Publicar](docs/deploy.md): Cloudflare, variáveis, formulário de contacto, domínio e DNS, lista antes do lançamento.
 - [Alterações em relação ao protótipo](docs/prototype-differences.md): para o cliente.
 - [Nomes originais das fotografias](docs/photo-names.md).

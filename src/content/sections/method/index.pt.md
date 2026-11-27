@@ -3,8 +3,7 @@ kind: method
 title: Método
 headingLines:
   - Imaginar, comparar, decidir.
-lead: >-
-  Cada projecto começa por cruzar o programa, o lugar, o orçamento e as regras urbanísticas. Seguem-se estudos de forma e de materiais. Comparamos as opções com o cliente. Decidimos em diálogo e registamos cada decisão.
+lead: Cada projecto começa por cruzar o programa, o lugar, o orçamento e as regras urbanísticas. Seguem-se estudos de forma e de materiais. Comparamos as opções com o cliente. Decidimos em diálogo e registamos cada decisão.
 image:
   src: ../../../assets/images/metodo/escada-madeira.jpg
   alt: Escada em madeira ao lado de um guarda de ripas verticais

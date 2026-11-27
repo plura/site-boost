@@ -2,12 +2,14 @@
  * The site's Worker. Cloudflare serves the static build directly; only /api/* runs this (run_worker_first in
  * wrangler.jsonc). POST /api/contact checks the rate limit and the Turnstile token, e-mails the message to the
  * studio via Resend, then sends the visitor an automatic reply with a copy, in the language of the page.
+ * /api/auth and /api/callback sign the content editor in with GitHub (cms-auth.ts).
  */
+import { cmsAuth, type AuthEnv } from './cms-auth';
 import templates from './emails/templates';
 import { escapeHtml, render } from './render';
 import { languages, type Lang } from '../src/i18n/ui';
 
-interface Env {
+interface Env extends AuthEnv {
   /** The static build, for paths under /api/ that are not handled here. */
   ASSETS: { fetch(request: Request): Promise<Response> };
   /** Messages per IP per minute (ratelimits in wrangler.jsonc). */
@@ -192,6 +194,6 @@ export default {
     if (new URL(request.url).pathname === '/api/contact') {
       return request.method === 'POST' ? contact(request, env) : new Response(null, { status: 405, headers: { Allow: 'POST' } });
     }
-    return env.ASSETS.fetch(request);
+    return (await cmsAuth(request, env)) ?? env.ASSETS.fetch(request);
   }
 };

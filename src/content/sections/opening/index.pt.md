@@ -3,8 +3,7 @@ kind: opening
 titleLines:
   - Imaginação livre
   - Método rigoroso
-motto: >-
-  Uma casa e a paisagem. Um edifício e a cidade. Cada projecto começa num lugar e termina na obra.
+motto: Uma casa e a paisagem. Um edifício e a cidade. Cada projecto começa num lugar e termina na obra.
 images:
   - src: ../../../assets/images/rsp91/interior-laranja.jpg
     alt: Interior em tons de laranja e rosa

@@ -1,0 +1,34 @@
+# The content editor (publish_mode: preview) links each unpublished change to its preview through a commit status;
+# Workers Builds only writes the preview address in its pull request comment. This copies it into a status on the
+# commit it was built from. issue_comment runs the copy of this file on main.
+name: CMS preview link
+
+on:
+  issue_comment:
+    types: [created, edited]
+
+permissions:
+  statuses: write
+  pull-requests: read
+
+jobs:
+  status:
+    if: github.event.issue.pull_request && startsWith(github.event.comment.user.login, 'cloudflare-workers-and-pages')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set the preview status
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BODY: ${{ github.event.comment.body }}
+          PR: ${{ github.event.issue.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          # the comment's line: "### Preview URL: https://<branch>-site-boost.<account>.workers.dev (commit 1234abc)"
+          re='Preview URL: (https://[^ ]+) \(commit ([0-9a-f]+)\)'
+          [[ $BODY =~ $re ]] || exit 0
+          url=${BASH_REMATCH[1]} short=${BASH_REMATCH[2]}
+          sha=$(gh pr view "$PR" -R "$REPO" --json headRefOid -q .headRefOid)
+          # a build of an older commit: the newest commit gets its status when its own build finishes
+          [[ $sha == "$short"* ]] || exit 0
+          gh api "repos/$REPO/statuses/$sha" -f state=success -f context='Deploy preview' \
+            -f target_url="$url" -f description='Pré-visualização pronta'
