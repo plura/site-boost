@@ -2,7 +2,7 @@
 name: Casa em West Cliffs
 title: A casa flutuante
 typology: habitacao
-location: Óbidos 1
+location: Óbidos
 status: em-obra
 featured: true
 order: 1
