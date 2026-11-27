@@ -10,7 +10,7 @@ O texto e as fotografias do site editam-se no editor de conteúdo, em https://bo
 - [Português e inglês](#português-e-inglês)
 - [Texto](#texto) e [Fotografias](#fotografias)
 - Áreas: [Projectos](#projectos), [Página inicial](#página-inicial), [Sócios](#sócios), [Definições](#definições)
-- [Guardar e publicar](#guardar-e-publicar): pré-visualização e publicação das alterações
+- [Guardar e publicar](#guardar-e-publicar): passos, [pré-visualização](#pré-visualização) e avisos
 - [Ajuda](#ajuda)
 
 ## Acesso
@@ -102,13 +102,30 @@ Os contactos (e-mail, telefone, morada e ligação para o mapa), o Instagram e o
 
 Guardar não altera o site: as alterações ficam pendentes até serem verificadas e publicadas.
 
-1. **Guardar** regista a alteração à parte, sem a publicar. O editor não permite guardar enquanto faltar um campo obrigatório e assinala os campos em falta.
-2. A entrada passa a ter a etiqueta **Rascunho** e, ao lado, um ícone a rodar: a pré-visualização está a ser preparada, o que demora 2 a 4 minutos. Quando fica pronta, o ícone dá lugar a uma seta, que abre o site completo já com a alteração, num endereço próprio. Se o ícone continuar a rodar, basta recarregar a página.
-3. Com a alteração confirmada, abrir a entrada e clicar em **Publicar**. O site actualiza-se em 2 a 4 minutos. Caso contrário, continuar a editar: cada nova gravação actualiza a mesma pré-visualização.
+### Passos
 
-- **Guardar e publicar** faz tudo de uma vez, para correcções pequenas que não precisam de verificação prévia.
-- Cada entrada (um projecto, uma secção) tem a sua própria pré-visualização. Uma alteração por publicar não aparece no site, mesmo que entretanto se publiquem outras.
-- Se aparecer o aviso *The entry has been changed since you opened it*, clicar em **OK** e depois em **Publicar**. O que foi guardado não se perde.
+1. **Guardar** regista a alteração à parte, sem a publicar. O editor não permite guardar enquanto faltar um campo obrigatório e assinala os campos em falta.
+2. A entrada passa a ter a etiqueta **Rascunho** e, ao lado, um ícone a rodar enquanto a [pré-visualização](#pré-visualização) é preparada (2 a 4 minutos). Quando fica pronta, o ícone dá lugar a uma seta, que a abre.
+3. Com a alteração confirmada, abrir a entrada e clicar em **Publicar**. O site actualiza-se em 2 a 4 minutos. Caso contrário, continuar a editar e guardar de novo.
+
+### Pré-visualização
+
+A pré-visualização é uma cópia completa do site, já com a alteração guardada, num endereço próprio (do tipo `https://cms-projects-<projecto>-site-boost.boost-152.workers.dev`). Serve para ver o resultado tal como vai ficar, antes de o publicar.
+
+- Abre na página da entrada alterada: um projecto na sua página, uma secção da página inicial no ponto onde aparece.
+- Cada entrada tem a sua própria pré-visualização, que mostra apenas as alterações dessa entrada. Uma alteração por publicar não aparece no site, mesmo que entretanto se publiquem outras.
+- Cada nova gravação da mesma entrada actualiza a mesma pré-visualização, no mesmo endereço.
+- O endereço pode ser enviado a quem precise de ver a alteração antes de ser publicada; não é preciso iniciar sessão para o abrir. Os motores de pesquisa não o indexam.
+- Na pré-visualização, o formulário de contacto não envia mensagens.
+- Se o ícone continuar a rodar ao fim de alguns minutos, basta recarregar a página do editor.
+
+### Guardar e publicar de uma vez
+
+**Guardar e publicar** guarda e publica sem passar pela pré-visualização. Serve para correcções pequenas que não precisam de verificação prévia, como uma gralha.
+
+### Avisos
+
+Se aparecer o aviso *The entry has been changed since you opened it*, clicar em **OK** e depois em **Publicar**. O que foi guardado não se perde.
 
 ## Ajuda
 
