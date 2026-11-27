@@ -53,3 +53,4 @@ O protótipo (github.com/onenotzero/website) foi reconstruído em Astro como sit
 - **Página de projectos:** uma grelha com todos os projectos, cada um com ligação para a sua página.
 - **Página de equipa:** os dois sócios e os restantes elementos da equipa, cada um com ligação para a sua página.
 - **Página individual de cada membro da equipa** (sócio ou não), com o percurso e a biografia completa. Seria o destino de «Ver percurso», que hoje não tem ligação.
+- **Notícias ou blog:** uma área com artigos sobre obras, prémios, publicações e a vida do estúdio, cada um com a sua página, e uma página com a lista de todos. Os artigos seriam escritos e publicados no editor, como os projectos.
