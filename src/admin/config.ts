@@ -17,7 +17,7 @@ const OPTIONAL = { i18n: true, required: false };
 const SHARED_IMAGES = { media_folder: '/src/assets/images', public_folder: '../../../assets/images' };
 
 const SEO_LIMIT = 160;
-const SEO_HINT = `Até ${SEO_LIMIT} caracteres; os motores de busca cortam o resto.`;
+const SEO_HINT = `Até ${SEO_LIMIT} caracteres; os motores de pesquisa cortam o resto.`;
 
 /** Running text: paragraphs and links only, the formatting the design has. */
 const prose = (name: string, label: string, options: Partial<Field> = {}): Field =>
@@ -160,7 +160,7 @@ export const config: CmsConfig = {
         lead('O primeiro parágrafo, em letra grande.'),
         {
           name: 'description',
-          label: 'Descrição para motores de busca',
+          label: 'Descrição para motores de pesquisa',
           hint: `Opcional. ${SEO_HINT} Sem ela usa-se o início da introdução.`,
           widget: 'text',
           // the same limit projectDescription() uses when it cuts the lead
@@ -249,7 +249,7 @@ export const config: CmsConfig = {
       files: [
         {
           name: 'site',
-          label: 'Contactos, redes e motores de busca',
+          label: 'Contactos, redes e motores de pesquisa',
           file: 'src/content/site/index.{{locale}}.yaml',
           preview_path: '/',
           i18n: true,
@@ -258,7 +258,7 @@ export const config: CmsConfig = {
             { name: 'name', label: 'Nome do estúdio', widget: 'string', ...TRANSLATED },
             {
               name: 'seo',
-              label: 'Motores de busca (página inicial)',
+              label: 'Motores de pesquisa (página inicial)',
               widget: 'object',
               ...TRANSLATED,
               fields: [

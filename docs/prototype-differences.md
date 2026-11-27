@@ -14,7 +14,7 @@ O protótipo (github.com/onenotzero/website) foi reconstruído em Astro como sit
 
 - **Formulário de contacto** (novo no design): uma linha no fundo do cartão de contacto, por baixo do texto e da fotografia, com nome, e-mail, telefone (opcional) e mensagem. A mensagem chega por e-mail ao estúdio, e responder-lhe responde a quem escreveu. Quem escreve recebe uma resposta automática com uma cópia da mensagem, em português ou inglês conforme a página. Uma verificação do Cloudflare, normalmente invisível, trava os envios automáticos. Sem JavaScript o formulário não aparece e fica o e-mail do cartão.
 
-- **Editor de conteúdo** em https://booststudio.pt/admin/: os textos, as fotografias, os projectos, os sócios e os contactos editam-se no browser, nas duas línguas. Cada alteração tem uma pré-visualização do site antes de ser publicada. Guia em `docs/editor.md`.
+- **Editor de conteúdo** em https://booststudio.pt/admin/: os textos, as fotografias, os projectos, os sócios e os contactos editam-se no browser, nas duas línguas. Cada alteração pode ser vista numa pré-visualização do site antes de ser publicada. O guia está em `docs/editor.md`.
 
 - **Menos movimento para quem o pede.** Quem tem activa a opção «reduzir movimento» do sistema (Windows, macOS, iOS, Android) vê o site sem scroll suave, sem cursor próprio, sem cortina nem fotografia a crescer entre páginas, sem fotografias a mudar sozinhas e sem efeitos ao fazer scroll. O conteúdo e o design são os mesmos.
 
@@ -24,12 +24,13 @@ O protótipo (github.com/onenotzero/website) foi reconstruído em Astro como sit
 
 ## Como foi reconstruído, e porquê
 
-- **Endereços reais.** Cada projecto tem o seu endereço (`/projectos/casa-em-west-cliffs/`) e as secções passam a `/#estudio` em vez de `#/estudio`. Os links partilhados mostram o título e a fotografia certos no WhatsApp, no LinkedIn e afins, e os motores de pesquisa podem indexar cada página quando for permitido.- **Abrir um projecto carrega uma página nova.** A cortina ou a fotografia que cresce continuam a tapar a mudança. O Chrome e o Edge carregam a página seguinte antecipadamente, por isso é instantâneo; no Safari e no Firefox a cortina pode ficar um momento mais.
+- **Endereços reais.** Cada projecto tem o seu endereço (`/projectos/casa-em-west-cliffs/`) e as secções passam a `/#estudio` em vez de `#/estudio`. Os links partilhados mostram o título e a fotografia certos no WhatsApp, no LinkedIn e afins, e os motores de pesquisa podem indexar cada página quando for permitido.
+- **Abrir um projecto carrega uma página nova.** A cortina ou a fotografia que cresce continuam a tapar a mudança. O Chrome e o Edge carregam a página seguinte antecipadamente, por isso é instantâneo; no Safari e no Firefox a cortina pode ficar um momento mais.
 - **As fotografias são optimizadas automaticamente.** Os originais ficam guardados; o site serve AVIF/WebP no tamanho que cada ecrã precisa, em vez dos 11 MB de JPEG.
 - **Todas as fotografias têm descrição** (para leitores de ecrã e motores de pesquisa), escrita a partir do inventário de fotografias.
 - **Cada página tem título, descrição e imagem de pré-visualização próprios.** A descrição de um projecto vem do primeiro parágrafo, salvo se for escrita uma à parte.
 - **O site lê-se sem JavaScript.** O protótipo mostrava uma página em branco.
-- **Os textos editam-se no editor de conteúdo** (guardados em ficheiros markdown no repositório), em vez de serem importados do Google Doc.
+- **Os textos alteram-se no editor de conteúdo** e ficam guardados em ficheiros markdown no repositório, em vez de serem importados do Google Doc.
 - **Os ficheiros das fotografias mudaram de nome** e estão agrupados por projecto; o ficheiro `docs/photo-names.md` faz a correspondência entre cada nome novo e o original.
 
 ## Mantido como no protótipo
@@ -46,9 +47,9 @@ O protótipo (github.com/onenotzero/website) foi reconstruído em Astro como sit
 ## Ainda por fazer
 
 - A página do percurso, quando houver texto.
-- Uma galeria de fotografias nas páginas de projecto (precisa de design). O editor já aceita as fotografias; ainda não aparecem no site.
+- Uma galeria de fotografias nas páginas de projecto (precisa de design). O editor já aceita fotografias para a galeria, mas ainda não aparecem no site.
 
 ## Ideias para mais tarde
 
-- **Página de projectos:** uma grelha com todos os projectos, cada um a levar à sua página.
-- **Página de equipa:** os dois sócios e os restantes elementos da equipa. Pode acolher o percurso de cada sócio.
+- **Página de projectos:** uma grelha com todos os projectos, cada um com ligação para a sua página.
+- **Página de equipa:** os dois sócios e os restantes elementos da equipa. Pode incluir também o percurso de cada sócio.
