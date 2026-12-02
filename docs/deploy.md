@@ -56,7 +56,7 @@ O botão «Iniciar sessão com GitHub» passa pelo próprio Worker (`/api/auth`,
    - *Expire user authorization tokens:* ligado (as sessões duram 8 horas e renovam-se sozinhas).
    - *Request user authorization (OAuth) during installation:* desligado. *Webhook → Active:* desligado.
    - *Repository permissions:* `Contents` e `Pull requests` em *Read and write*; `Commit statuses` em *Read-only*, para o editor encontrar as pré-visualizações (`Metadata` fica em *Read-only*, obrigatório).
-   - *Where can this GitHub App be installed:* *Only on this account*.
+   - *Where can this GitHub App be installed:* *Any account* (app pública). Com *Only on this account* a app é privada e o GitHub mostra um 404 a quem não pertence à conta dona, mesmo sendo colaborador. Pública não dá acesso a nada: a app continua instalada só neste repositório.
 2. **Instalar:** na página da app → Install App → só o repositório `site-boost`.
 3. **Credenciais:** o *Client ID* vai para `GITHUB_CLIENT_ID` em `wrangler.jsonc` (não é secreto); *Generate a new client secret* vai para o segredo do Worker `GITHUB_CLIENT_SECRET`.
 4. **Quem edita** precisa de conta GitHub com acesso de escrita ao repositório (Settings → Collaborators). As alterações ficam em nome dessa conta.
