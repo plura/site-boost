@@ -5,8 +5,6 @@ titleLines:
   - Método rigoroso
 motto: Uma casa e a paisagem. Um edifício e a cidade. Cada projecto começa num lugar e termina na obra.
 images:
-  - src: ../../../assets/images/rsp91/interior-laranja.jpg
-    alt: Interior em tons de laranja e rosa
   - src: ../../../assets/images/jungle-lofts/terracos.jpg
     alt: Terraços e coberturas verdes vistos de cima
   - src: ../../../assets/images/the-frame/exterior.jpg
@@ -15,6 +13,8 @@ images:
     alt: Estrutura branca vista do ar
   - src: ../../../assets/images/jungle-lofts/fachada-arcos.jpg
     alt: Fachada de tijolo com arcos
+  - src: ../../../assets/images/rsp91/interior-laranja.jpg
+    alt: Interior em tons de laranja e rosa
 links:
   - label: Ver projectos
     href: /#projectos
