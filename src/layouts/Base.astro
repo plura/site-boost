@@ -11,6 +11,7 @@ import '../styles/type.css';
 import '../styles/grid.css';
 import '../styles/images.css';
 import { langOf, useUi, type Lang } from '../i18n/ui';
+import type { Project } from '../lib/content';
 import Seo from '../components/layout/Seo.astro';
 import Header from '../components/layout/Header.astro';
 import Menu from '../components/layout/Menu.astro';
@@ -31,9 +32,11 @@ interface Props {
   imageAlt?: string;
   /** This page in every language (root-relative paths), for hreflang links. */
   alternates?: Record<Lang, string>;
+  /** The project this page shows, for its structured data. */
+  project?: Project;
 }
 
-const { title, description, image, imageAlt, alternates } = Astro.props;
+const { title, description, image, imageAlt, alternates, project } = Astro.props;
 const ui = useUi(langOf(Astro.currentLocale));
 ---
 
@@ -49,7 +52,7 @@ const ui = useUi(langOf(Astro.currentLocale));
     <link rel="preload" href="/fonts/InterVariable-subset.woff2" as="font" type="font/woff2" crossorigin />
     <!-- the display face of every heading, the hero statement included -->
     <link rel="preload" href="/fonts/MonaSans-900-semi-expanded.woff2" as="font" type="font/woff2" crossorigin />
-    <Seo title={title} description={description} image={image} imageAlt={imageAlt} alternates={alternates} />
+    <Seo title={title} description={description} image={image} imageAlt={imageAlt} alternates={alternates} project={project} />
     <script is:inline>
       /* Runs before first paint. js: scripts are on (no-JS fallbacks off). via: how the page was reached; after a
          curtain exit the page starts covered. A prerendered page decides that only when shown. */

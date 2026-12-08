@@ -29,6 +29,7 @@ O protótipo (github.com/onenotzero/website) foi reconstruído em Astro como sit
 - **As fotografias são optimizadas automaticamente.** Os originais ficam guardados; o site serve AVIF/WebP no tamanho que cada ecrã precisa, em vez dos 11 MB de JPEG.
 - **Todas as fotografias têm descrição** (para leitores de ecrã e motores de pesquisa), escrita a partir do inventário de fotografias.
 - **Cada página tem título, descrição e imagem de pré-visualização próprios.** A descrição de um projecto vem do primeiro parágrafo, salvo se for escrita uma à parte.
+- **Os motores de pesquisa e as ferramentas de IA recebem os dados do estúdio e de cada projecto de forma estruturada** (schema.org): o estúdio na página inicial e, em cada projecto, o nome, o local, a tipologia, o estado e o estúdio como autor. O ficheiro `/llms.txt` resume o estúdio e lista todos os projectos, em português e em inglês, com a descrição de cada um.
 - **O site lê-se sem JavaScript.** O protótipo mostrava uma página em branco.
 - **Os textos alteram-se no editor de conteúdo** e ficam guardados em ficheiros markdown no repositório, em vez de serem importados do Google Doc.
 - **Os ficheiros das fotografias mudaram de nome** e estão agrupados por projecto; o ficheiro `docs/photo-names.md` faz a correspondência entre cada nome novo e o original.

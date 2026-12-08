@@ -72,7 +72,7 @@ Cada entrada abre com as duas línguas lado a lado.
 - **Galeria:** ainda não aparece no site, porque a galeria das páginas de projecto está por desenhar. As fotografias acrescentadas desde já ficam guardadas e passam a aparecer quando a galeria existir.
 - **Ordem:** os números mais baixos aparecem primeiro.
 - **Em destaque:** o projecto aparece na página inicial e no menu. Todos os projectos, em destaque ou não, têm página própria e aparecem na pesquisa.
-- **Descrição para motores de pesquisa:** opcional, até 160 caracteres. Na sua falta, usa-se o início da introdução.
+- **Descrição para motores de pesquisa:** opcional, até 160 caracteres. Na sua falta, usa-se o início da introdução. Convém escrevê-la: é o texto que aparece nos resultados do Google, nas pré-visualizações dos links e no resumo do site para ferramentas de IA (`/llms.txt`). Deve dizer o que é o projecto, onde fica e o que a BOOST fez.
 
 ## Página inicial
 
