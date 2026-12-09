@@ -4,8 +4,8 @@ title: A casa flutuante
 typology: habitacao
 location: Óbidos
 status: em-obra
-featured: true
-order: 1
+start: 2020
+featured: false
 cover:
   src: ./images/obra-vista-aerea.jpg
   alt: Vista aérea da obra da Casa em West Cliffs, com o mar ao fundo

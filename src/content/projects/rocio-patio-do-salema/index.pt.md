@@ -1,9 +1,11 @@
 ---
 name: «Rocio», Pátio do Salema
 title: O castelo
-typology: habitacao
+typology: turismo
 location: Lisboa
 status: concluido
+start: 2020
+end: 2026
 featured: true
 order: 1
 cover:
