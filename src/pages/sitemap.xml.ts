@@ -1,7 +1,7 @@
 /* Every page with its other-language versions (project slugs differ per language, so pairs are built here). */
 import type { APIRoute } from 'astro';
 import { getProjects } from '../lib/content';
-import { alternates, homeUrl, projectPath } from '../i18n/routes';
+import { alternates, homeUrl, projectPath, projectsPath } from '../i18n/routes';
 import { useUi, type Lang } from '../i18n/ui';
 
 /**
@@ -11,7 +11,7 @@ import { useUi, type Lang } from '../i18n/ui';
  */
 export const GET: APIRoute = async ({ site }) => {
   const absolute = (path: string): string => new URL(path, site).href;
-  const pages = [alternates(homeUrl), ...(await getProjects('pt')).map(p => alternates(l => projectPath(p.id, l)))];
+  const pages = [alternates(homeUrl), alternates(projectsPath), ...(await getProjects('pt')).map(p => alternates(l => projectPath(p.id, l)))];
   const urls = pages.flatMap(versions => {
     const links = (Object.entries(versions) as [Lang, string][])
       .map(([l, path]) => `    <xhtml:link rel="alternate" hreflang="${useUi(l).meta.htmlLang}" href="${absolute(path)}"/>`)

@@ -27,7 +27,7 @@ const { name, title, cover } = project.data;
         </div>
         <div class="pj-heroi-desc">
           <p class="pj-heroi-nome">{projectFacts(project)}</p>
-          <h2>{title}</h2>
+          {title && <h2>{title}</h2>}
         </div>
       </div>
     </div>

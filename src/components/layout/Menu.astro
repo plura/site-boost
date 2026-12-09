@@ -3,6 +3,7 @@
 import { langOf, useUi } from '../../i18n/ui';
 import { getProjects, getSite, projectFacts, projectUrl } from '../../lib/content';
 import { getNav } from '../../lib/nav';
+import { projectsPath } from '../../i18n/routes';
 import IconButton from '../ui/IconButton.astro';
 import Icon from '../ui/Icon.astro';
 import Photo from '../ui/Photo.astro';
@@ -42,7 +43,7 @@ const projects = await getProjects(lang, true);
         {[nav.projects, nav.studio, nav.method].map(link => <a class="bst-menu-lig" href={link.href}><h3>{link.label}</h3></a>)}
       </div>
       <div class="bst-menu-sec">
-        {[nav.areas, nav.contact].map(link => <a class="bst-menu-lig cta-small" href={link.href}><p>{link.label}</p></a>)}
+        {[{ label: ui.projects.all, href: projectsPath(lang) }, nav.areas, nav.contact].map(link => <a class="bst-menu-lig cta-small" href={link.href}><p>{link.label}</p></a>)}
       </div>
     </nav>
     <a class="bst-menu-lig bst-menu-email" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>

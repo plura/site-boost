@@ -21,7 +21,10 @@ const pt = {
   projects: {
     heading: 'Projectos',
     view: 'Ver projecto',
-    viewAll: 'Ver projectos'
+    viewAll: 'Ver projectos',
+    /* the list page: the link to it, and the years of a project still under way */
+    all: 'Todos os projectos',
+    since: 'Desde {year}'
   },
   contactForm: {
     intro: 'Ou envie-nos uma mensagem.',
@@ -60,13 +63,16 @@ const pt = {
     turismo: 'Turismo',
     escritorios: 'Escritórios',
     reabilitacao: 'Reabilitação',
-    cultura: 'Cultura'
+    cultura: 'Cultura',
+    equipamentos: 'Equipamentos',
+    comercio: 'Comércio'
   } satisfies Record<Typology, string>,
   status: {
     'em-projecto': 'Em projecto',
     'em-licenciamento': 'Em licenciamento',
     'em-obra': 'Em obra',
-    concluido: 'Concluído'
+    concluido: 'Concluído',
+    concurso: 'Concurso'
   } satisfies Record<Status, string>
 };
 
@@ -91,7 +97,9 @@ const en: UiStrings = {
   projects: {
     heading: 'Projects',
     view: 'View project',
-    viewAll: 'View projects'
+    viewAll: 'View projects',
+    all: 'All projects',
+    since: 'Since {year}'
   },
   contactForm: {
     intro: 'Or send us a message.',
@@ -128,13 +136,16 @@ const en: UiStrings = {
     turismo: 'Tourism',
     escritorios: 'Offices',
     reabilitacao: 'Refurbishment',
-    cultura: 'Culture'
+    cultura: 'Culture',
+    equipamentos: 'Public buildings',
+    comercio: 'Retail'
   },
   status: {
     'em-projecto': 'In design',
     'em-licenciamento': 'In planning',
     'em-obra': 'Under construction',
-    concluido: 'Completed'
+    concluido: 'Completed',
+    concurso: 'Competition'
   }
 };
 

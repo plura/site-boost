@@ -143,10 +143,17 @@ export const config: CmsConfig = {
       public_folder: './images',
       preview_path: '/projectos/{{slug}}/',
       i18n: true,
-      sortable_fields: ['order', 'name'],
+      sortable_fields: ['name', 'end', 'start', 'order'],
+      view_filters: [{ label: 'Em destaque', field: 'featured', pattern: true }],
       fields: [
-        { name: 'name', label: 'Nome', widget: 'string', ...TRANSLATED },
-        { name: 'title', label: 'Título', widget: 'string', ...TRANSLATED },
+        { name: 'name', label: 'Nome', hint: 'Aparece na lista de projectos e no topo da página do projecto.', widget: 'string', ...TRANSLATED },
+        {
+          name: 'title',
+          label: 'Título',
+          hint: 'A frase por baixo do nome, na página e no cartão. Obrigatório nos projectos em destaque.',
+          widget: 'string',
+          ...OPTIONAL
+        },
         {
           name: 'typology',
           label: 'Tipologia',
@@ -160,6 +167,16 @@ export const config: CmsConfig = {
           widget: 'select',
           options: STATUSES.map(value => ({ value, label: ui.status[value] }))
         },
+        { name: 'result', label: 'Resultado', hint: 'Só nos concursos, por exemplo «3.º lugar».', widget: 'string', ...OPTIONAL },
+        { name: 'start', label: 'Início', hint: 'Ano.', widget: 'number', value_type: 'int', required: false },
+        {
+          name: 'end',
+          label: 'Entrega',
+          hint: 'Ano. Vazio enquanto o projecto decorre («Desde 2021»). A lista põe as entregas mais recentes no topo.',
+          widget: 'number',
+          value_type: 'int',
+          required: false
+        },
         {
           name: 'featured',
           label: 'Em destaque',
@@ -167,7 +184,14 @@ export const config: CmsConfig = {
           widget: 'boolean',
           default: false
         },
-        { name: 'order', label: 'Ordem', widget: 'number', value_type: 'int' },
+        {
+          name: 'order',
+          label: 'Ordem',
+          hint: 'Só nos projectos em destaque: os números mais baixos aparecem primeiro. A lista ordena-se pelas datas.',
+          widget: 'number',
+          value_type: 'int',
+          required: false
+        },
         photo('cover', 'Fotografia de capa'),
         // the project page has no gallery yet (it needs a design); photos added now wait for it
         { ...photos('gallery', 'Galeria', {}), hint: 'Ainda não aparece no site: a galeria está por desenhar.' },
@@ -233,6 +257,27 @@ export const config: CmsConfig = {
           }
         ]),
         section('contact', 'Contacto', '/#contacto', [title(), lead(), photo('image', 'Fotografia', SHARED_IMAGES)])
+      ]
+    },
+    {
+      name: 'pages',
+      label: 'Lista de projectos',
+      icon: 'list',
+      format: 'frontmatter',
+      i18n: true,
+      files: [
+        section('projects', 'Lista de projectos', '/projectos/', [
+          { ...title(), hint: 'O título da página.' },
+          { name: 'lead', label: 'Introdução', widget: 'text', ...OPTIONAL },
+          {
+            name: 'description',
+            label: 'Descrição para motores de pesquisa',
+            hint: `Opcional. ${SEO_HINT}`,
+            widget: 'text',
+            maxlength: SEO_LIMIT,
+            ...OPTIONAL
+          }
+        ])
       ]
     },
     {

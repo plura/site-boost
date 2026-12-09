@@ -17,7 +17,7 @@ npm run preview:worker  # idem, com o Worker (formulário de contacto) em http:/
 ## Como está organizado
 
 - **Conteúdo:** todo o texto e as fotografias estão em ficheiros markdown e YAML em `src/content/`, uma pasta por entrada (projecto, sócio, secção da página inicial) com um ficheiro por língua. O código não tem texto escrito à mão.
-- **Páginas:** a página inicial e uma página por projecto, em cada língua (`/`, `/projectos/<slug>/`, `/en/`, `/en/projects/<slug>/`).
+- **Páginas:** a página inicial, a lista de projectos e uma página por projecto, em cada língua (`/`, `/projectos/`, `/projectos/<slug>/`, `/en/`, `/en/projects/`, `/en/projects/<slug>/`).
 - **Componentes:** cada parte do site (cabeçalho, menu, pesquisa, secções, cartões) é um componente com o seu CSS e, quando precisa, um pequeno script.
 - **Scripts:** um núcleo partilhado (scroll suave, transições entre páginas, revelações) em `src/scripts/`.
 

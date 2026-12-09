@@ -9,7 +9,7 @@ O texto e as fotografias do site editam-se no editor de conteúdo, em https://bo
 - [Conteúdo editável](#conteúdo-editável)
 - [Português e inglês](#português-e-inglês)
 - [Texto](#texto) e [Fotografias](#fotografias)
-- Áreas: [Projectos](#projectos), [Página inicial](#página-inicial), [Sócios](#sócios), [Definições](#definições)
+- Áreas: [Projectos](#projectos), [Lista de projectos](#lista-de-projectos), [Página inicial](#página-inicial), [Sócios](#sócios), [Definições](#definições)
 - [Guardar e publicar](#guardar-e-publicar): passos, [pré-visualização](#pré-visualização) e avisos
 - [Ajuda](#ajuda)
 
@@ -23,7 +23,7 @@ Cada alteração fica registada com a data e o nome de quem a fez, e é sempre p
 
 ## Organização do editor
 
-- À esquerda ficam as áreas (Projectos, Página inicial, Sócios, Definições); ao centro, as entradas da área seleccionada. Uma entrada abre-se para edição ao clicar nela.
+- À esquerda ficam as áreas (Projectos, Página inicial, Lista de projectos, Sócios, Definições); ao centro, as entradas da área seleccionada. Uma entrada abre-se para edição ao clicar nela.
 - A interface aparece em português ou em inglês, conforme a língua do browser. A língua muda-se no menu da conta (a fotografia no canto superior direito), em *Definições* (*Settings*).
 
 | Português | Inglês | Função |
@@ -38,7 +38,8 @@ Cada alteração fica registada com a data e o nome de quem a fez, e é sempre p
 
 | Área | Conteúdo |
 |---|---|
-| **Projectos** | um projecto por entrada: nome, título, ficha, fotografias, texto |
+| **Projectos** | um projecto por entrada: nome, título, ficha, datas, fotografias, texto |
+| **Lista de projectos** | o título e a introdução da página `/projectos/` |
 | **Página inicial** | as secções Abertura, Estúdio, Equipa, Método, Áreas de trabalho e Contacto |
 | **Sócios** | nome, função, biografia e ligações de cada sócio |
 | **Definições** | contactos, redes sociais, e título e descrição para os motores de pesquisa |
@@ -71,8 +72,17 @@ Cada entrada abre com as duas línguas lado a lado.
 - **Novo** cria um projecto. O endereço da página (`/projectos/<nome>/`) é gerado a partir do nome no momento da criação, só com letras sem acentos, algarismos e hífens («Rocio», Pátio do Salema dá `rocio-patio-do-salema`), e não muda depois, mesmo que o nome mude.
 - **Fotografia de capa:** obrigatória. Aparece no cartão da página inicial e no topo da página do projecto.
 - **Galeria:** ainda não aparece no site, porque a galeria das páginas de projecto está por desenhar. As fotografias acrescentadas desde já ficam guardadas e passam a aparecer quando a galeria existir.
-- **Ordem:** os números mais baixos aparecem primeiro.
-- **Em destaque:** o projecto aparece na página inicial e no menu. Todos os projectos, em destaque ou não, têm página própria e aparecem na pesquisa.
+- **Título:** a frase por baixo do nome. Obrigatório nos projectos em destaque, porque aparece no cartão; nos outros, opcional.
+- **Estado** e **Resultado:** nos concursos, o resultado (por exemplo «3.º lugar») aparece a seguir ao estado: «Concurso, 3.º lugar».
+- **Início** e **Entrega:** só o ano. A lista mostra «2019–2025», um só ano quando começa e acaba no mesmo, e «Desde 2021» enquanto não há entrega.
+- **Em destaque:** o projecto aparece como cartão na página inicial e no menu, e nos «outros projectos» no fim de cada página de projecto. Todos os projectos, em destaque ou não, têm página própria e aparecem na lista e na pesquisa. O filtro *Em destaque*, no topo da área, mostra só esses.
+- **Ordem:** só conta nos projectos em destaque; os números mais baixos aparecem primeiro.
+
+## Lista de projectos
+
+A página `/projectos/` mostra todos os projectos, um por linha: fotografia, nome, tipologia, anos, estado e o início da descrição. A ordem é automática: a entrega mais recente no topo; no mesmo ano, concluídos, depois em obra, em licenciamento, em projecto e concursos; os projectos ainda sem entrega ficam no fim. Para mudar a posição de um projecto, mudar-lhe as datas ou o estado.
+
+Na área **Lista de projectos** editam-se o título da página, a introdução e a descrição para os motores de pesquisa.
 - **Descrição para motores de pesquisa:** opcional, até 160 caracteres. Na sua falta, usa-se o início da introdução.
 
 ## Página inicial

@@ -45,24 +45,31 @@ const site = defineCollection({
   })
 });
 
-/* body = paragraphs after the lead */
+/* body = paragraphs after the lead. Every project has a page and a line in the list (/projectos/); the featured ones
+   are also cards on the home page and in the menu, in `order`, and need a title for the card. start/end are years;
+   no end = still under way. result: a competition's placing ("3.º lugar"). */
 const projects = defineCollection({
   loader: entries('projects'),
   schema: ({ image }) =>
-    z.object({
-      name: z.string(),
-      title: z.string(),
-      typology: z.enum(TYPOLOGIES),
-      location: z.string(),
-      status: z.enum(STATUSES),
-      featured: z.boolean().default(false),
-      order: z.number().int(),
-      cover: photo(image),
-      gallery: z.array(photo(image)).default([]),
-      credits: z.string().optional(),
-      lead: z.string(),
-      description: z.string().optional()
-    })
+    z
+      .object({
+        name: z.string(),
+        title: z.string().optional(),
+        typology: z.enum(TYPOLOGIES),
+        location: z.string(),
+        status: z.enum(STATUSES),
+        result: z.string().optional(),
+        start: z.number().int().optional(),
+        end: z.number().int().optional(),
+        featured: z.boolean().default(false),
+        order: z.number().int().optional(),
+        cover: photo(image),
+        gallery: z.array(photo(image)).default([]),
+        credits: z.string().optional(),
+        lead: z.string(),
+        description: z.string().optional()
+      })
+      .refine(p => !p.featured || p.title, { message: 'a featured project needs a title (its card shows it)', path: ['title'] })
 });
 
 /* body = biography paragraphs */
@@ -117,6 +124,13 @@ const sections = defineCollection({
         title: z.string(),
         lead: z.string(),
         image: photo(image)
+      }),
+      /* not a home section: the heading, introduction and search-engine description of the list page */
+      z.object({
+        kind: z.literal('projects'),
+        title: z.string(),
+        lead: z.string().optional(),
+        description: z.string().optional()
       })
     ])
 });
@@ -141,6 +155,7 @@ const projectsEn = defineCollection({
     name: z.string().optional(),
     title: z.string().optional(),
     location: z.string().optional(),
+    result: z.string().optional(),
     cover: photoText.optional(),
     gallery: z.array(photoText).optional(),
     credits: z.string().optional(),
@@ -166,6 +181,7 @@ const sectionsEn = defineCollection({
     headingLines: lines.optional(),
     motto: z.string().optional(),
     lead: z.string().optional(),
+    description: z.string().optional(),
     image: photoText.optional(),
     images: z.array(photoText).optional(),
     links: z.array(linkText).optional(),
