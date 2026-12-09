@@ -25,7 +25,7 @@ gallery:
     alt: Imagem 3D de uma porta dupla aberta para uma varanda com plantas, com vista sobre os telhados de Lisboa até ao Tejo.
   - src: ./images/pds2-09-sala-mesa-jantar.jpg
     alt: Imagem 3D de uma sala com mesa de jantar comprida de madeira, sofá cinzento e cozinha com bancada de mármore; à esquerda, janelas com portadas interiores.
-  - src: images/rocio-10-patio.jpg
+  - src: images/pds2-15-vista-aerea.jpg
     alt: Fotomontagem aérea do edifício do Pátio do Salema entre os telhados da encosta, em Lisboa, com a escadaria pública ao lado.
 lead: No Pátio do Salema, junto ao Rossio, há um edifício do século XVI com paredes espessas carregadas de história. Convertemo-lo em 42 apartamentos turísticos, para continuar a servir uma cidade em mudança.
 description: 'Rocio, no Pátio do Salema, em Lisboa: edifício do século XVI convertido em 42 apartamentos turísticos pela BOOST, com a ARX Portugal.'
