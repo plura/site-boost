@@ -17,7 +17,7 @@ images:
     alt: Fachada de tijolo com arcos
 links:
   - label: Ver projectos
-    href: /#projectos
+    href: /projectos/
   - label: Falar connosco
     href: /#contacto
 ---

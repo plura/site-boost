@@ -19,7 +19,7 @@ const projects = await getProjects(lang, true);
 
 <Section flush id={ANCHORS[lang].projects} class="hm-destaque" style={`--n: ${projects.length}`}>
   <div class="hm-destaque-gradiente" aria-hidden="true"></div>
-  <div class="hm-destaque-intro"><h2>{ui.projects.heading}</h2></div>
+  <div class="hm-destaque-intro"><h2>{ui.projects.featured}</h2></div>
   <div class="hm-destaque-cartoes">
     {
       projects.map(project => (

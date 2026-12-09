@@ -10,7 +10,9 @@ const pt = {
     search: 'Procurar',
     menu: 'Abrir menu',
     close: 'Fechar',
-    home: 'BOOST, página inicial'
+    home: 'BOOST, página inicial',
+    previous: 'Anterior',
+    next: 'Seguinte'
   },
   search: {
     placeholder: 'Procurar',
@@ -20,6 +22,8 @@ const pt = {
   },
   projects: {
     heading: 'Projectos',
+    /* the cards on the home page, the carousel on the list and the other projects at the end of a project */
+    featured: 'Projectos em destaque',
     view: 'Ver projecto',
     viewAll: 'Ver projectos',
     /* the list page: the link to it, and the years of a project still under way */
@@ -86,7 +90,9 @@ const en: UiStrings = {
     search: 'Search',
     menu: 'Open menu',
     close: 'Close',
-    home: 'BOOST, home page'
+    home: 'BOOST, home page',
+    previous: 'Previous',
+    next: 'Next'
   },
   search: {
     placeholder: 'Search',
@@ -96,6 +102,7 @@ const en: UiStrings = {
   },
   projects: {
     heading: 'Projects',
+    featured: 'Featured projects',
     view: 'View project',
     viewAll: 'View projects',
     all: 'All projects',

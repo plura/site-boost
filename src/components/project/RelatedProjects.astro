@@ -21,7 +21,7 @@ const others = (await getProjects(lang, true)).filter(p => p.id !== Astro.props.
 
 <Section class="pj-rel-sec">
   <div class="bst-row pj-rel">
-    <div class="bst-col bst-col-12"><h4>{ui.projects.heading}</h4></div>
+    <div class="bst-col bst-col-12"><h4>{ui.projects.featured}</h4></div>
     {
       others.map(project => (
         <div class="bst-col bst-col-12 bst-col-md-4">

@@ -75,12 +75,12 @@ Cada entrada abre com as duas línguas lado a lado.
 - **Título:** a frase por baixo do nome. Obrigatório nos projectos em destaque, porque aparece no cartão; nos outros, opcional.
 - **Estado** e **Resultado:** nos concursos, o resultado (por exemplo «3.º lugar») aparece a seguir ao estado: «Concurso, 3.º lugar».
 - **Início** e **Entrega:** só o ano. A lista mostra «2019–2025», um só ano quando começa e acaba no mesmo, e «Desde 2021» enquanto não há entrega.
-- **Em destaque:** o projecto aparece como cartão na página inicial e no menu, e nos «outros projectos» no fim de cada página de projecto. Todos os projectos, em destaque ou não, têm página própria e aparecem na lista e na pesquisa. O filtro *Em destaque*, no topo da área, mostra só esses.
+- **Em destaque:** o projecto aparece como cartão na página inicial, no carrossel da lista de projectos e no menu, e nos «outros projectos» no fim de cada página de projecto. Todos os projectos, em destaque ou não, têm página própria e aparecem na lista e na pesquisa. O filtro *Em destaque*, no topo da área, mostra só esses.
 - **Ordem:** só conta nos projectos em destaque; os números mais baixos aparecem primeiro.
 
 ## Lista de projectos
 
-A página `/projectos/` mostra todos os projectos, um por linha: fotografia, nome, tipologia, anos, estado e o início da descrição. A ordem é automática: a entrega mais recente no topo; no mesmo ano, concluídos, depois em obra, em licenciamento, em projecto e concursos; os projectos ainda sem entrega ficam no fim. Para mudar a posição de um projecto, mudar-lhe as datas ou o estado.
+A página `/projectos/` abre com um carrossel dos projectos em destaque e mostra depois todos os projectos, um por linha: fotografia, nome, tipologia, anos, estado e o início da descrição. A ordem é automática: a entrega mais recente no topo; no mesmo ano, concluídos, depois em obra, em licenciamento, em projecto e concursos; os projectos ainda sem entrega ficam no fim. Para mudar a posição de um projecto, mudar-lhe as datas ou o estado.
 
 Na área **Lista de projectos** editam-se o título da página, a introdução e a descrição para os motores de pesquisa.
 - **Descrição para motores de pesquisa:** opcional, até 160 caracteres. Na sua falta, usa-se o início da introdução.

@@ -72,7 +72,7 @@ const links = (name: string, label: string): Field => ({
     {
       name: 'href',
       label: 'Destino',
-      hint: 'Um endereço (https://…) ou uma secção (/#contacto). Vazio: aparece como «por definir».',
+      hint: 'Um endereço (https://…), uma página do site (/projectos/) ou uma secção (/#contacto). Vazio: aparece como «por definir».',
       widget: 'string',
       required: false
     }

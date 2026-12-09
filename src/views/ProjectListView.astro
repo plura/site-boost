@@ -1,8 +1,9 @@
 ---
-/** The list of every project, in the language of the route that renders it. Heading and texts: sections/projects. */
+/** The featured projects as a carousel, then the list of every project, in the language of the route that renders it. Heading and texts: sections/projects. */
 import Base from '../layouts/Base.astro';
 import Section from '../components/sections/Section.astro';
 import ProjectList from '../components/project/ProjectList.astro';
+import FeaturedCarousel from '../components/project/FeaturedCarousel.astro';
 import { langOf, pageTitle } from '../i18n/ui';
 import { alternates, projectsPath } from '../i18n/routes';
 import { getSection, getSite } from '../lib/content';
@@ -20,6 +21,7 @@ const { title, lead, description } = page.data;
         <h1>{title}</h1>
         {lead && <p class="h4 pj-lista-intro">{lead}</p>}
       </div>
+      <div class="bst-col bst-col-12"><FeaturedCarousel /></div>
       <div class="bst-col bst-col-12"><ProjectList /></div>
     </div>
   </Section>
