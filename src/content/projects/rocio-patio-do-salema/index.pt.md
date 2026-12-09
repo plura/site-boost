@@ -8,8 +8,7 @@ featured: true
 order: 1
 cover:
   src: ./images/pds2-11-edificio-esquina.jpg
-  alt: Pátio do Salema, Rossio, Lisboa — BOOST
-  credit: 'Imagem 3D do edifício do Pátio do Salema, em Lisboa, visto da esquina: fachada clara com cunhais de pedra, varandas de ferro e a escadaria pública ao lado.'
+  alt: 'Imagem 3D do edifício do Pátio do Salema, em Lisboa, visto da esquina: fachada clara com cunhais de pedra, varandas de ferro e a escadaria pública ao lado.'
 gallery:
   - src: ./images/pds2-04-sala-tecto-estuque.jpg
     alt: Imagem 3D de uma sala com tecto de estuque trabalhado, sofá de canto, poltrona de palhinha e mesa de jantar; ao fundo, a cozinha com bancada de mármore.
