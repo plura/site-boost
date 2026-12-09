@@ -43,8 +43,9 @@ const ui = useUi(langOf(Astro.currentLocale));
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f6f6f6" />
-    <!-- the current booststudio.pt icons, rebuilt from the logo; the .ico holds 16 to 64 px -->
+    <!-- the B of the wordmark (Inter 900); the .ico holds 16 to 64 px for browsers without SVG icons -->
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/fonts/InterVariable-subset.woff2" as="font" type="font/woff2" crossorigin />
     <!-- the display face of every heading, the hero statement included -->
