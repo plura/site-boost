@@ -109,6 +109,21 @@ export const config: CmsConfig = {
      Publish merges it. direct_publish adds save-and-publish for small fixes; complete drafts keep previews building */
   publish_mode: { type: 'preview', direct_publish: true, allow_incomplete_drafts: false },
   media_folder: 'src/assets/images',
+  media_libraries: {
+    default: {
+      config: {
+        /* photographs are scaled down in the browser before they are saved: a save sends every new file in one
+           request, and camera or render files of 5 to 10 MB each made it fail. 2560 px is the largest size the
+           site serves (Photo.astro); quality stays high because astro:assets compresses again. File names are
+           made safe for addresses (no spaces, accents or symbols). */
+        transformations: { raster_image: { format: 'webp', quality: 90, width: 2560, height: 2560 } },
+        slugify_filename: true
+      }
+    }
+  },
+  /* a project's folder name is its address: plain letters, digits and hyphens (no accents, quotes or «»), so
+     "«Rocio», Pátio do Salema" becomes rocio-patio-do-salema */
+  slug: { encoding: 'ascii', clean_accents: true },
   i18n: { structure: 'multiple_files', locales: ['pt', 'en'], default_locale: 'pt' },
   // an empty optional field is left out of the file, so an untranslated field falls back to Portuguese
   output: { omit_empty_optional_fields: true },

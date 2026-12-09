@@ -61,13 +61,14 @@ Cada entrada abre com as duas línguas lado a lado.
 
 ## Fotografias
 
-- Carregar o ficheiro original, em JPEG. O site gera automaticamente as versões leves para cada ecrã.
+- Carregar o ficheiro original, em JPEG. O editor reduz-o a 2560 px (o maior tamanho que o site usa) e converte-o em WebP antes de o guardar, por isso uma fotografia de 10 MB passa a ter cerca de 1 MB e várias podem ser guardadas de uma só vez. O nome do ficheiro fica sem espaços, acentos nem símbolos. O site gera depois as versões leves para cada ecrã.
+- Enquanto o editor estiver aberto, não se deve alterar no computador (no Bridge, por exemplo) um ficheiro já escolhido: o browser deixa de o conseguir ler e a gravação falha.
 - A **descrição** é obrigatória: é o que ouve quem usa um leitor de ecrã e o que os motores de pesquisa lêem. Basta uma frase simples sobre o que se vê.
 - O **crédito** (autor da fotografia) é opcional.
 
 ## Projectos
 
-- **Novo** cria um projecto. O endereço da página (`/projectos/<nome>/`) é gerado a partir do nome no momento da criação e não muda depois, mesmo que o nome mude.
+- **Novo** cria um projecto. O endereço da página (`/projectos/<nome>/`) é gerado a partir do nome no momento da criação, só com letras sem acentos, algarismos e hífens («Rocio», Pátio do Salema dá `rocio-patio-do-salema`), e não muda depois, mesmo que o nome mude.
 - **Fotografia de capa:** obrigatória. Aparece no cartão da página inicial e no topo da página do projecto.
 - **Galeria:** ainda não aparece no site, porque a galeria das páginas de projecto está por desenhar. As fotografias acrescentadas desde já ficam guardadas e passam a aparecer quando a galeria existir.
 - **Ordem:** os números mais baixos aparecem primeiro.

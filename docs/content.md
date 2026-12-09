@@ -33,7 +33,7 @@ cover:
   credit: Nome do fotógrafo   # opcional
 ```
 
-Basta guardar o original; o site gera as versões AVIF/WebP nos tamanhos necessários. Os nomes originais das fotografias estão em [photo-names.md](photo-names.md).
+Basta guardar o original (o editor reduz a 2560 px e converte em WebP o que lá se carrega); o site gera as versões AVIF/WebP nos tamanhos necessários. Os nomes originais das fotografias estão em [photo-names.md](photo-names.md).
 
 ## Ligações
 
