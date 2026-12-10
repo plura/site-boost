@@ -6,13 +6,13 @@ images:
     alt: Escada de betão
   - src: ../../../assets/images/the-frame/varandas.jpg
     alt: Varandas de betão com plantas
-  - src: ../../../assets/images/alegro-sintra/corredor.jpg
+  - src: ../../../assets/images/alegro-sintra/corredor.webp
     alt: Corredor branco e vermelho
-  - src: ../../../assets/images/rsp91/sala-de-refeicoes.jpg
+  - src: ../../../assets/images/rsp91/sala-de-refeicoes.webp
     alt: Sala de refeições
   - src: ../../../assets/images/ac60/escritorio.jpg
     alt: Escritório com uma caixa amarela
-  - src: ../../../assets/images/alegro-sintra/atrio.jpg
+  - src: ../../../assets/images/alegro-sintra/atrio.webp
     alt: Átrio de um centro comercial
 ---
 

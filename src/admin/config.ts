@@ -4,7 +4,7 @@
    order they appear in the files, so a save keeps that order. */
 import type { CmsConfig, Field } from '@sveltia/cms';
 import { useUi } from '../i18n/ui';
-import { STATUSES, TYPOLOGIES } from '../lib/vocabulary';
+import { STATUSES, TYPOLOGIES, YEAR_MAX, YEAR_MIN } from '../lib/vocabulary';
 
 const ui = useUi('pt');
 
@@ -15,6 +15,9 @@ const OPTIONAL = { i18n: true, required: false };
 /* home-section photos stay in src/assets/images/<project>/ until their project has a page; files refer to them
    from three folders down */
 const SHARED_IMAGES = { media_folder: '/src/assets/images', public_folder: '../../../assets/images' };
+
+// project years: the same range as the schema
+const YEAR = { min: YEAR_MIN, max: YEAR_MAX };
 
 const SEO_LIMIT = 160;
 const SEO_HINT = `Até ${SEO_LIMIT} caracteres; os motores de pesquisa cortam o resto.`;
@@ -72,7 +75,7 @@ const links = (name: string, label: string): Field => ({
     {
       name: 'href',
       label: 'Destino',
-      hint: 'Um endereço (https://…) ou uma secção (/#contacto). Vazio: aparece como «por definir».',
+      hint: 'Um endereço (https://…), uma página do site (/projectos/) ou uma secção (/#contacto). Vazio: aparece como «por definir».',
       widget: 'string',
       required: false
     }
@@ -109,6 +112,21 @@ export const config: CmsConfig = {
      Publish merges it. direct_publish adds save-and-publish for small fixes; complete drafts keep previews building */
   publish_mode: { type: 'preview', direct_publish: true, allow_incomplete_drafts: false },
   media_folder: 'src/assets/images',
+  media_libraries: {
+    default: {
+      config: {
+        /* photographs are scaled down in the browser before they are saved: a save sends every new file in one
+           request, and camera or render files of 5 to 10 MB each made it fail. 2560 px is the largest size the
+           site serves (Photo.astro); quality stays high because astro:assets compresses again. File names are
+           made safe for addresses (no spaces, accents or symbols). */
+        transformations: { raster_image: { format: 'webp', quality: 90, width: 2560, height: 2560 } },
+        slugify_filename: true
+      }
+    }
+  },
+  /* a project's folder name is its address: plain letters, digits and hyphens (no accents, quotes or «»), so
+     "«Rocio», Pátio do Salema" becomes rocio-patio-do-salema */
+  slug: { encoding: 'ascii', clean_accents: true },
   i18n: { structure: 'multiple_files', locales: ['pt', 'en'], default_locale: 'pt' },
   // an empty optional field is left out of the file, so an untranslated field falls back to Portuguese
   output: { omit_empty_optional_fields: true },
@@ -128,10 +146,17 @@ export const config: CmsConfig = {
       public_folder: './images',
       preview_path: '/projectos/{{slug}}/',
       i18n: true,
-      sortable_fields: ['order', 'name'],
+      sortable_fields: ['name', 'end', 'start', 'order'],
+      view_filters: [{ label: 'Em destaque', field: 'featured', pattern: true }],
       fields: [
-        { name: 'name', label: 'Nome', widget: 'string', ...TRANSLATED },
-        { name: 'title', label: 'Título', widget: 'string', ...TRANSLATED },
+        { name: 'name', label: 'Nome', hint: 'Aparece na lista de projectos e no topo da página do projecto.', widget: 'string', ...TRANSLATED },
+        {
+          name: 'title',
+          label: 'Título',
+          hint: 'A frase por baixo do nome, na página e no cartão. Obrigatório nos projectos em destaque.',
+          widget: 'string',
+          ...OPTIONAL
+        },
         {
           name: 'typology',
           label: 'Tipologia',
@@ -145,14 +170,32 @@ export const config: CmsConfig = {
           widget: 'select',
           options: STATUSES.map(value => ({ value, label: ui.status[value] }))
         },
+        { name: 'result', label: 'Resultado', hint: 'Só nos concursos, por exemplo «3.º lugar».', widget: 'string', ...OPTIONAL },
+        { name: 'start', label: 'Início', hint: 'Ano.', widget: 'number', value_type: 'int', ...YEAR, required: false },
+        {
+          name: 'end',
+          label: 'Entrega',
+          hint: 'Ano, igual ou depois do início. Vazio enquanto o projecto decorre («Desde 2021»). A lista põe as entregas mais recentes no topo.',
+          widget: 'number',
+          value_type: 'int',
+          ...YEAR,
+          required: false
+        },
         {
           name: 'featured',
           label: 'Em destaque',
-          hint: 'Aparece na página inicial e no menu. Todos os projectos têm página própria e aparecem na pesquisa.',
+          hint: 'Aparece na página inicial, no menu, no carrossel da lista e nos outros projectos no fim de cada página. Todos os projectos têm página própria e aparecem na lista e na pesquisa.',
           widget: 'boolean',
           default: false
         },
-        { name: 'order', label: 'Ordem', widget: 'number', value_type: 'int' },
+        {
+          name: 'order',
+          label: 'Ordem',
+          hint: 'Só nos projectos em destaque: os números mais baixos aparecem primeiro. A lista ordena-se pelas datas.',
+          widget: 'number',
+          value_type: 'int',
+          required: false
+        },
         photo('cover', 'Fotografia de capa'),
         // the project page has no gallery yet (it needs a design); photos added now wait for it
         { ...photos('gallery', 'Galeria', {}), hint: 'Ainda não aparece no site: a galeria está por desenhar.' },
@@ -218,6 +261,27 @@ export const config: CmsConfig = {
           }
         ]),
         section('contact', 'Contacto', '/#contacto', [title(), lead(), photo('image', 'Fotografia', SHARED_IMAGES)])
+      ]
+    },
+    {
+      name: 'pages',
+      label: 'Lista de projectos',
+      icon: 'list',
+      format: 'frontmatter',
+      i18n: true,
+      files: [
+        section('projects', 'Lista de projectos', '/projectos/', [
+          { ...title(), hint: 'O título da página.' },
+          { name: 'lead', label: 'Introdução', widget: 'text', ...OPTIONAL },
+          {
+            name: 'description',
+            label: 'Descrição para motores de pesquisa',
+            hint: `Opcional. ${SEO_HINT}`,
+            widget: 'text',
+            maxlength: SEO_LIMIT,
+            ...OPTIONAL
+          }
+        ])
       ]
     },
     {

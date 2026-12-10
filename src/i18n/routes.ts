@@ -26,6 +26,13 @@ export const homeUrl = (lang: Lang): string => (lang === defaultLang ? '/' : `/$
 export const projectPath = (slug: string, lang: Lang): string => `${homeUrl(lang)}${PROJECTS_PATH[lang]}/${slug}/`;
 
 /**
+ * The list of every project.
+ * @param lang Language.
+ * @returns '/projectos/' or '/en/projects/'.
+ */
+export const projectsPath = (lang: Lang): string => `${homeUrl(lang)}${PROJECTS_PATH[lang]}/`;
+
+/**
  * Link to a home page section.
  * @param key Section key.
  * @param lang Language.
@@ -47,6 +54,7 @@ export function localizeHref(href: string, lang: Lang): string {
     const key = (Object.keys(ANCHORS.pt) as AnchorKey[]).find(k => ANCHORS.pt[k] === anchor[1]);
     return key ? anchorHref(key, lang) : href;
   }
+  if (href === `/${PROJECTS_PATH.pt}/`) return projectsPath(lang);
   const project = href.match(new RegExp(`^/${PROJECTS_PATH.pt}/([\\w-]+)/?$`));
   if (project) return projectPath(project[1]!, lang);
   return href === '/' ? homeUrl(lang) : href;

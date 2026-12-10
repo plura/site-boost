@@ -1,0 +1,39 @@
+---
+/**
+ * Every project, one per line in the list's chronological order: thumbnail, name, typology, years, state and the
+ * short description. The columns line up from 768 px; below, the facts go on one line under the name.
+ */
+import { langOf, useUi } from '../../i18n/ui';
+import { getProjects, projectStatus, projectUrl, projectYears } from '../../lib/content';
+import Photo from '../ui/Photo.astro';
+import '../../styles/components/project-list.css';
+
+const lang = langOf(Astro.currentLocale);
+const ui = useUi(lang);
+const projects = await getProjects(lang);
+---
+
+<ol class="pj-lista">
+  {
+    projects.map(project => {
+      const { name, typology, description, lead, cover } = project.data;
+      const years = projectYears(project);
+      return (
+        <li>
+          <a class="pj-lista-linha" href={projectUrl(project)}>
+            <span class="bst-img pj-lista-img">
+              <Photo photo={cover} sizes="96px" widths={[192, 320]} />
+            </span>
+            <span class="b-3 pj-lista-nome">{name}</span>
+            <span class="b-3 light pj-lista-factos">
+              <span class="pj-lista-tipo">{ui.typology[typology]}</span>
+              <span class="pj-lista-anos">{years}</span>
+              <span class="pj-lista-estado">{projectStatus(project)}</span>
+            </span>
+            <span class="b-3 light pj-lista-desc">{description ?? lead}</span>
+          </a>
+        </li>
+      );
+    })
+  }
+</ol>

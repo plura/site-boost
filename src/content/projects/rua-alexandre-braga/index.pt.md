@@ -4,11 +4,10 @@ title: Operação de reanimação
 typology: habitacao
 location: Lisboa
 status: em-obra
-featured: true
-order: 2
+featured: false
 cover:
-  src: ./images/edificio-entardecer.jpg
-  alt: Imagem 3D do edifício da Rua Alexandre Braga ao entardecer
+  src: ./images/patio-anoitecer.jpg
+  alt: 'Imagem 3D do pátio do edifício da Rua Alexandre Braga ao anoitecer: fachada clara com janelas em arco, um terraço com plantas e pessoas reunidas sob grinaldas de luzes.'
 lead: Quando o cliente procurou a BOOST, o licenciamento estava parado há três anos. Retomámos o processo, obtivemos a licença, concluímos o projecto e estamos a acompanhar a obra.
 ---
 

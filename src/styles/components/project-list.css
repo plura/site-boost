@@ -1,0 +1,52 @@
+/* ===================================================================== project list */
+/* one project per line, no headings and no rules. Below 768 px: thumbnail beside the name, and typology · years ·
+   state on one line under it, no description. From 768 px the columns line up. */
+.pj-lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 16px; }
+.pj-lista-linha {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  grid-template-areas: 'img nome' 'img factos';
+  column-gap: 16px;
+  align-items: start;
+  color: var(--fg);
+}
+.pj-lista-img { grid-area: img; aspect-ratio: 4 / 3; overflow: hidden; background: var(--c-tinta-4); }
+.pj-lista-img img { width: 100%; height: 100%; object-fit: cover; transition: scale 1.2s var(--e-out-quint); }
+.pj-lista-linha:hover .pj-lista-img img { scale: 1.05; }
+.pj-lista-nome { grid-area: nome; }
+.pj-lista-factos { grid-area: factos; }
+.pj-lista-anos { white-space: nowrap; }
+.pj-lista-factos, .pj-lista-desc { color: var(--c-placeholder); }
+.pj-lista-tipo::after, .pj-lista-anos:not(:empty)::after { content: '\a0· '; }
+.pj-lista-desc { display: none; }
+@media (min-width: 768px) {
+  .pj-lista { gap: 12px; }
+  .pj-lista-linha {
+    grid-template-columns: 96px minmax(0, 3fr) minmax(0, 1.2fr) 7.5rem minmax(0, 1.4fr) minmax(0, 4fr);
+    grid-template-areas: 'img nome tipo anos estado desc';
+    column-gap: 24px;
+  }
+  .pj-lista-factos { display: contents; }
+  .pj-lista-tipo { grid-area: tipo; }
+  .pj-lista-anos { grid-area: anos; }
+  .pj-lista-estado { grid-area: estado; }
+  .pj-lista-tipo::after, .pj-lista-anos:not(:empty)::after { content: none; }
+  .pj-lista-desc {
+    display: -webkit-box;
+    grid-area: desc;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .pj-lista-nome { text-decoration: underline transparent; text-underline-offset: 3px; transition: text-decoration-color .3s ease; }
+  .pj-lista-linha:hover .pj-lista-nome { text-decoration-color: currentColor; }
+}
+
+/* the page: clear of the fixed header, heading and introduction above the list */
+.pj-lista-sec { padding-top: calc(var(--header-h) + 64px); }
+.pj-lista-cab { display: flex; flex-direction: column; gap: 24px; margin-bottom: 48px; }
+.pj-lista-intro { max-width: 900px; }
+@media (min-width: 1024px) {
+  .pj-lista-sec { padding-top: calc(var(--header-h) + 100px); }
+  .pj-lista-cab { margin-bottom: 80px; }
+}

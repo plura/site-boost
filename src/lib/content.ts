@@ -57,7 +57,9 @@ function localizeLinks<T>(data: T, lang: Lang): T {
  * @returns The localised entry.
  */
 async function localize<C extends Base>(entry: CollectionEntry<C>, collection: C, lang: Lang): Promise<Localized<C>> {
-  const tr = lang === defaultLang ? undefined : ((await getEntry(TRANSLATIONS[collection], entry.id)) as Translation<C> | undefined);
+  // looked up in the collection, not with getEntry, which warns for every entry with no translation yet
+  const tr =
+    lang === defaultLang ? undefined : ((await getCollection(TRANSLATIONS[collection])).find(t => t.id === entry.id) as Translation<C> | undefined);
   const data = localizeLinks(overlay(entry.data, tr?.data), lang);
   // TS can't follow the generic through the spread; the shape is Localized<C> by construction
   return { ...entry, data, lang, text: tr?.body?.trim() ? tr : entry } as Localized<C>;
@@ -96,15 +98,40 @@ export async function getSection<K extends SectionKind>(kind: K, lang: Lang = de
   return (await localize(entry, 'sections', lang)) as Section<K>;
 }
 
+/* the list's order of states within a year: built first, then on site, in planning, in design, competitions */
+const STATUS_RANK: Record<CollectionEntry<'projects'>['data']['status'], number> = {
+  concluido: 0,
+  'em-obra': 1,
+  'em-licenciamento': 2,
+  'em-projecto': 3,
+  concurso: 4
+};
+
 /**
- * Projects in display order.
+ * Chronological order for the list: latest delivery first, then by state (completed before under construction
+ * before planning…), then latest start; projects with no delivery year yet go last, newest start first.
+ * @param a Project data.
+ * @param b Project data.
+ * @returns Sort comparison.
+ */
+const byDelivery = (a: CollectionEntry<'projects'>['data'], b: CollectionEntry<'projects'>['data']): number =>
+  (b.end ?? -Infinity) - (a.end ?? -Infinity) ||
+  STATUS_RANK[a.status] - STATUS_RANK[b.status] ||
+  (b.start ?? -Infinity) - (a.start ?? -Infinity) ||
+  a.name.localeCompare(b.name, 'pt');
+
+/**
+ * Projects. Featured ones come in their `order` (cards on the home page and in the menu); all of them come in the
+ * list's chronological order.
  * @param lang Language.
- * @param featuredOnly Only the projects marked `featured`.
+ * @param featuredOnly Only the projects marked `featured`, in `order`.
  * @returns Sorted project entries.
  */
 export async function getProjects(lang: Lang = defaultLang, featuredOnly = false): Promise<Project[]> {
   const all = await getCollection('projects', p => !featuredOnly || p.data.featured);
-  const sorted = all.sort((a, b) => a.data.order - b.data.order);
+  const sorted = featuredOnly
+    ? all.sort((a, b) => (a.data.order ?? Infinity) - (b.data.order ?? Infinity) || byDelivery(a.data, b.data))
+    : all.sort((a, b) => byDelivery(a.data, b.data));
   return Promise.all(sorted.map(p => localize(p, 'projects', lang)));
 }
 
@@ -132,8 +159,29 @@ export const projectUrl = (project: Project): string => projectPath(project.id, 
  */
 export function projectFacts(project: Project): string {
   const ui = useUi(project.lang);
-  const { typology, location, status } = project.data;
-  return [ui.typology[typology], location, ui.status[status]].join(' · ');
+  const { typology, location } = project.data;
+  return [ui.typology[typology], location, projectStatus(project)].join(' · ');
+}
+
+/**
+ * The state, with a competition's placing: "Concurso, 3.º lugar".
+ * @param project Project entry.
+ * @returns The state in the project's language.
+ */
+export function projectStatus(project: Project): string {
+  const { status, result } = project.data;
+  return [useUi(project.lang).status[status], result].filter(Boolean).join(', ');
+}
+
+/**
+ * The years: "2019–2025", "2022" (started and delivered the same year), "Desde 2021" (no delivery yet), or empty.
+ * @param project Project entry.
+ * @returns The years in the project's language.
+ */
+export function projectYears(project: Project): string {
+  const { start, end } = project.data;
+  if (end === undefined) return start === undefined ? '' : useUi(project.lang).projects.since.replace('{year}', String(start));
+  return start === undefined || start === end ? String(end) : `${start}–${end}`;
 }
 
 /**

@@ -5,12 +5,14 @@ const pt = {
   meta: { htmlLang: 'pt-PT', ogLocale: 'pt_PT' },
   /* how this language is offered in the header pill (on pages in the other language) */
   language: { code: 'PT', name: 'Versão em português' },
-  wordmark: 'boost',
+  wordmark: 'BOOST',
   aria: {
     search: 'Procurar',
     menu: 'Abrir menu',
     close: 'Fechar',
-    home: 'BOOST, página inicial'
+    home: 'BOOST, página inicial',
+    previous: 'Anterior',
+    next: 'Seguinte'
   },
   search: {
     placeholder: 'Procurar',
@@ -20,8 +22,13 @@ const pt = {
   },
   projects: {
     heading: 'Projectos',
+    /* the cards on the home page, the carousel on the list and the other projects at the end of a project */
+    featured: 'Projectos em destaque',
     view: 'Ver projecto',
-    viewAll: 'Ver projectos'
+    viewAll: 'Ver projectos',
+    /* the list page: the link to it, and the years of a project still under way */
+    all: 'Todos os projectos',
+    since: 'Desde {year}'
   },
   contactForm: {
     intro: 'Ou envie-nos uma mensagem.',
@@ -60,13 +67,16 @@ const pt = {
     turismo: 'Turismo',
     escritorios: 'Escritórios',
     reabilitacao: 'Reabilitação',
-    cultura: 'Cultura'
+    cultura: 'Cultura',
+    equipamentos: 'Equipamentos',
+    comercio: 'Comércio'
   } satisfies Record<Typology, string>,
   status: {
     'em-projecto': 'Em projecto',
     'em-licenciamento': 'Em licenciamento',
     'em-obra': 'Em obra',
-    concluido: 'Concluído'
+    concluido: 'Concluído',
+    concurso: 'Concurso'
   } satisfies Record<Status, string>
 };
 
@@ -75,12 +85,14 @@ export type UiStrings = typeof pt;
 const en: UiStrings = {
   meta: { htmlLang: 'en-GB', ogLocale: 'en_GB' },
   language: { code: 'EN', name: 'English version' },
-  wordmark: 'boost',
+  wordmark: 'BOOST',
   aria: {
     search: 'Search',
     menu: 'Open menu',
     close: 'Close',
-    home: 'BOOST, home page'
+    home: 'BOOST, home page',
+    previous: 'Previous',
+    next: 'Next'
   },
   search: {
     placeholder: 'Search',
@@ -90,8 +102,11 @@ const en: UiStrings = {
   },
   projects: {
     heading: 'Projects',
+    featured: 'Featured projects',
     view: 'View project',
-    viewAll: 'View projects'
+    viewAll: 'View projects',
+    all: 'All projects',
+    since: 'Since {year}'
   },
   contactForm: {
     intro: 'Or send us a message.',
@@ -128,13 +143,16 @@ const en: UiStrings = {
     turismo: 'Tourism',
     escritorios: 'Offices',
     reabilitacao: 'Refurbishment',
-    cultura: 'Culture'
+    cultura: 'Culture',
+    equipamentos: 'Public buildings',
+    comercio: 'Retail'
   },
   status: {
     'em-projecto': 'In design',
     'em-licenciamento': 'In planning',
     'em-obra': 'Under construction',
-    concluido: 'Completed'
+    concluido: 'Completed',
+    concurso: 'Competition'
   }
 };
 

@@ -2,7 +2,7 @@ import { defineCollection } from 'astro:content';
 import type { SchemaContext } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { STATUSES, TYPOLOGIES } from './lib/vocabulary';
+import { STATUSES, TYPOLOGIES, YEAR_MAX, YEAR_MIN } from './lib/vocabulary';
 
 type Image = SchemaContext['image'];
 
@@ -30,6 +30,9 @@ const link = z.object({
     .transform(href => href || null)
 });
 
+/* a project's start or delivery year */
+const year = z.number().int().min(YEAR_MIN).max(YEAR_MAX);
+
 /* a statement set on several lines, one block per line */
 const lines = z.array(z.string()).min(1);
 
@@ -45,24 +48,32 @@ const site = defineCollection({
   })
 });
 
-/* body = paragraphs after the lead */
+/* body = paragraphs after the lead. Every project has a page and a line in the list (/projectos/); the featured ones
+   are also cards on the home page and in the menu, in `order`, and need a title for the card. start/end are years;
+   no end = still under way. result: a competition's placing ("3.º lugar"). */
 const projects = defineCollection({
   loader: entries('projects'),
   schema: ({ image }) =>
-    z.object({
-      name: z.string(),
-      title: z.string(),
-      typology: z.enum(TYPOLOGIES),
-      location: z.string(),
-      status: z.enum(STATUSES),
-      featured: z.boolean().default(false),
-      order: z.number().int(),
-      cover: photo(image),
-      gallery: z.array(photo(image)).default([]),
-      credits: z.string().optional(),
-      lead: z.string(),
-      description: z.string().optional()
-    })
+    z
+      .object({
+        name: z.string(),
+        title: z.string().optional(),
+        typology: z.enum(TYPOLOGIES),
+        location: z.string(),
+        status: z.enum(STATUSES),
+        result: z.string().optional(),
+        start: year.optional(),
+        end: year.optional(),
+        featured: z.boolean().default(false),
+        order: z.number().int().optional(),
+        cover: photo(image),
+        gallery: z.array(photo(image)).default([]),
+        credits: z.string().optional(),
+        lead: z.string(),
+        description: z.string().optional()
+      })
+      .refine(p => !p.featured || p.title, { message: 'a featured project needs a title (its card shows it)', path: ['title'] })
+      .refine(p => p.start === undefined || p.end === undefined || p.end >= p.start, { message: 'delivery before start', path: ['end'] })
 });
 
 /* body = biography paragraphs */
@@ -117,6 +128,13 @@ const sections = defineCollection({
         title: z.string(),
         lead: z.string(),
         image: photo(image)
+      }),
+      /* not a home section: the heading, introduction and search-engine description of the list page */
+      z.object({
+        kind: z.literal('projects'),
+        title: z.string(),
+        lead: z.string().optional(),
+        description: z.string().optional()
       })
     ])
 });
@@ -141,6 +159,7 @@ const projectsEn = defineCollection({
     name: z.string().optional(),
     title: z.string().optional(),
     location: z.string().optional(),
+    result: z.string().optional(),
     cover: photoText.optional(),
     gallery: z.array(photoText).optional(),
     credits: z.string().optional(),
@@ -166,6 +185,7 @@ const sectionsEn = defineCollection({
     headingLines: lines.optional(),
     motto: z.string().optional(),
     lead: z.string().optional(),
+    description: z.string().optional(),
     image: photoText.optional(),
     images: z.array(photoText).optional(),
     links: z.array(linkText).optional(),

@@ -1,0 +1,61 @@
+---
+/**
+ * The featured projects in their `order`, as a row of 4:3 cards that scrolls sideways: three in view from 1024 px,
+ * two from 768 px, one and a bit below. Swipe or scroll the row; from 768 px two arrows step one card at a time.
+ */
+import { langOf, useUi } from '../../i18n/ui';
+import { getProjects } from '../../lib/content';
+import ProjectCard from '../ui/ProjectCard.astro';
+import Icon from '../ui/Icon.astro';
+import '../../styles/components/featured-carousel.css';
+
+const lang = langOf(Astro.currentLocale);
+const ui = useUi(lang);
+const projects = await getProjects(lang, true);
+---
+
+<section class="pj-carrossel" aria-labelledby="pj-carrossel-titulo">
+  <div class="pj-carrossel-cab">
+    <h2 class="h3" id="pj-carrossel-titulo">{ui.projects.featured}</h2>
+    <div class="pj-carrossel-setas">
+      <button type="button" class="pj-carrossel-seta pj-carrossel-seta--ant" aria-label={ui.aria.previous} disabled>
+        <Icon name="seta" size={20} />
+      </button>
+      <button type="button" class="pj-carrossel-seta" aria-label={ui.aria.next}><Icon name="seta" size={20} /></button>
+    </div>
+  </div>
+  <ul class="pj-carrossel-faixa">
+    {
+      projects.map(project => (
+        <li class="pj-carrossel-item">
+          <ProjectCard project={project} ratio={4 / 3} sizes="(min-width: 1440px) 456px, (min-width: 1024px) 32vw, (min-width: 768px) 48vw, 85vw" />
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<script>
+  /* The arrows scroll the row by one card and grey out at either end. */
+  import { reducedMotion } from '../../scripts/core';
+
+  document.querySelectorAll<HTMLElement>('.pj-carrossel').forEach(root => {
+    const strip = root.querySelector<HTMLElement>('.pj-carrossel-faixa');
+    const [prev, next] = root.querySelectorAll<HTMLButtonElement>('.pj-carrossel-seta');
+    if (!strip || !prev || !next) return;
+    const step = (): number => {
+      const item = strip.firstElementChild as HTMLElement | null;
+      return item ? item.offsetWidth + parseFloat(getComputedStyle(strip).columnGap || '0') : strip.clientWidth;
+    };
+    const update = (): void => {
+      prev.disabled = strip.scrollLeft <= 1;
+      next.disabled = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 1;
+    };
+    const go = (dir: number): void => strip.scrollBy({ left: dir * step(), behavior: reducedMotion ? 'auto' : 'smooth' });
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    strip.addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
+  });
+</script>

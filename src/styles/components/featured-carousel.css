@@ -1,0 +1,43 @@
+/* ===================================================================== featured carousel (list page) */
+/* heading and arrows on one line, then a sideways-scrolling row of 4:3 cards that snap to the left edge */
+.pj-carrossel { display: flex; flex-direction: column; gap: 24px; margin-bottom: 64px; }
+.pj-carrossel-cab { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.pj-carrossel-setas { display: none; gap: 8px; }
+.pj-carrossel-seta {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: var(--g3);
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity .3s ease;
+}
+.pj-carrossel-seta[disabled] { opacity: .3; cursor: default; }
+.pj-carrossel-seta--ant svg { rotate: 180deg; }
+.pj-carrossel-faixa {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.pj-carrossel-faixa::-webkit-scrollbar { display: none; }
+.pj-carrossel-item { flex: 0 0 85%; scroll-snap-align: start; }
+@media (min-width: 768px) {
+  .pj-carrossel-setas { display: flex; }
+  .pj-carrossel-faixa { gap: 24px; }
+  .pj-carrossel-item { flex-basis: calc((100% - 24px) / 2); }
+}
+@media (min-width: 1024px) {
+  .pj-carrossel { margin-bottom: 100px; }
+  .pj-carrossel-item { flex-basis: calc((100% - 48px) / 3); }
+}
