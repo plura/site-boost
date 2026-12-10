@@ -1,14 +1,14 @@
 ---
 /**
- * Document title, description, canonical, hreflang, Open Graph and robots tags for one page.
+ * Document title, description, canonical, hreflang, Open Graph and robots tags for one page, and its structured data.
  * The OG image is cropped to 1200×630 at build time.
  */
 import type { ImageMetadata } from 'astro';
 import { getImage } from 'astro:assets';
 import { ROBOTS_NOINDEX } from 'astro:env/server';
 import { defaultLang, langOf, useUi, languages, type Lang } from '../../i18n/ui';
-import { homeUrl } from '../../i18n/routes';
-import { getSite } from '../../lib/content';
+import { homeUrl, projectsPath } from '../../i18n/routes';
+import { getSite, projectStatus, type Project } from '../../lib/content';
 
 interface Props {
   /** Full document title, already formatted. */
@@ -23,27 +23,34 @@ interface Props {
   type?: 'website' | 'article';
   /** This page in every language (root-relative paths). */
   alternates?: Record<Lang, string>;
+  /** The project this page shows, for its structured data. */
+  project?: Project;
 }
 
-const { title, description, image, imageAlt, type = 'website', alternates } = Astro.props;
+const { title, description, image, imageAlt, type = 'website', alternates, project } = Astro.props;
 const lang = langOf(Astro.currentLocale);
+const ui = useUi(lang);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = image ? await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg' }) : null;
 const ogUrl = og ? new URL(og.src, Astro.site).href : null;
 const others = (Object.keys(languages) as Lang[]).filter(l => l !== lang);
 const absolute = (path: string): string => new URL(path, Astro.site).href;
 
-/* The studio as structured data, on the home pages only (where Google looks for it). */
-const site = Astro.url.pathname === homeUrl(lang) ? await getSite(lang) : null;
+/* Structured data. The studio is one entity in both languages (one @id); the home pages describe it, and each
+   project page names it as the author of the project, with a breadcrumb through the list of projects. */
+const isHome = Astro.url.pathname === homeUrl(lang);
+const site = isHome || project ? await getSite(lang) : null;
+const studioId = `${absolute(homeUrl(defaultLang))}#boost`;
 const postal = site?.contact.address.match(/^(.+),\s*(\d{4}-\d{3})\s+(.+)$/);
 const studio = site && {
-  '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
+  '@id': studioId,
   name: site.name,
   description: site.seo.description,
   url: absolute(homeUrl(lang)),
   logo: absolute('/apple-touch-icon.png'),
-  image: ogUrl ?? undefined,
+  // the home page photo; a project page's photo is the project's, not the studio's
+  image: isHome ? (ogUrl ?? undefined) : undefined,
   email: site.contact.email,
   telephone: site.contact.phone.replace(/\s+/g, ''),
   address: postal
@@ -52,6 +59,41 @@ const studio = site && {
   hasMap: site.contact.mapUrl,
   sameAs: site.social.map(profile => profile.href)
 };
+/**
+ * A project's years as an ISO 8601 interval: "2019/2025", "2023" (one year), "2021/.." (still under way).
+ * @param start Start year.
+ * @param end Delivery year.
+ * @returns The interval, or undefined with no years.
+ */
+const years = (start?: number, end?: number): string | undefined =>
+  start === undefined ? end?.toString() : start === end ? String(end) : `${start}/${end ?? '..'}`;
+const work = site &&
+  project && {
+    '@type': 'CreativeWork',
+    '@id': `${canonical.href}#project`,
+    name: project.data.name,
+    alternativeHeadline: project.data.title,
+    description,
+    url: canonical.href,
+    inLanguage: ui.meta.htmlLang,
+    image: ogUrl ?? undefined,
+    genre: ui.typology[project.data.typology],
+    creativeWorkStatus: projectStatus(project),
+    temporalCoverage: years(project.data.start, project.data.end),
+    locationCreated: { '@type': 'Place', name: project.data.location },
+    creator: { '@id': studioId }
+  };
+const breadcrumb = site &&
+  project && {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: site.name, item: absolute(homeUrl(lang)) },
+      { '@type': 'ListItem', position: 2, name: ui.projects.heading, item: absolute(projectsPath(lang)) },
+      { '@type': 'ListItem', position: 3, name: project.data.name, item: canonical.href }
+    ]
+  };
+const graph = work && breadcrumb ? [work, studio, breadcrumb] : isHome && studio ? [studio] : null;
+const structured = graph && JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 ---
 
 <title>{title}</title>
@@ -78,4 +120,4 @@ const studio = site && {
 {ogUrl && <meta property="og:image:height" content="630" />}
 {ogUrl && imageAlt && <meta property="og:image:alt" content={imageAlt} />}
 <meta name="twitter:card" content={ogUrl ? 'summary_large_image' : 'summary'} />
-{studio && <script type="application/ld+json" is:inline set:html={JSON.stringify(studio).replace(/</g, '\\u003c')} />}
+{structured && <script type="application/ld+json" is:inline set:html={structured} />}

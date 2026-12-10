@@ -77,13 +77,13 @@ Cada entrada abre com as duas línguas lado a lado.
 - **Início** e **Entrega:** só o ano. A lista mostra «2019–2025», um só ano quando começa e acaba no mesmo, e «Desde 2021» enquanto não há entrega.
 - **Em destaque:** o projecto aparece como cartão na página inicial, no carrossel da lista de projectos e no menu, e nos «outros projectos» no fim de cada página de projecto. Todos os projectos, em destaque ou não, têm página própria e aparecem na lista e na pesquisa. O filtro *Em destaque*, no topo da área, mostra só esses.
 - **Ordem:** só conta nos projectos em destaque; os números mais baixos aparecem primeiro.
+- **Descrição para motores de pesquisa:** opcional, até 160 caracteres. Na sua falta, usa-se o início da introdução. Convém escrevê-la: é o texto que aparece nos resultados do Google, nas pré-visualizações dos links e no resumo do site para ferramentas de IA (`/llms.txt`). Deve dizer o que é o projecto, onde fica e o que a BOOST fez.
 
 ## Lista de projectos
 
 A página `/projectos/` abre com um carrossel dos projectos em destaque e mostra depois todos os projectos, um por linha: fotografia, nome, tipologia, anos, estado e o início da descrição. A ordem é automática: a entrega mais recente no topo; no mesmo ano, concluídos, depois em obra, em licenciamento, em projecto e concursos; os projectos ainda sem entrega ficam no fim. Para mudar a posição de um projecto, mudar-lhe as datas ou o estado.
 
-Na área **Lista de projectos** editam-se o título da página, a introdução e a descrição para os motores de pesquisa.
-- **Descrição para motores de pesquisa:** opcional, até 160 caracteres. Na sua falta, usa-se o início da introdução.
+Na área **Lista de projectos** editam-se o título da página, a introdução e a descrição para os motores de pesquisa (opcional, até 160 caracteres; na sua falta, usa-se a introdução).
 
 ## Página inicial
 
