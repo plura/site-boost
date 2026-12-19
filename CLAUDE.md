@@ -18,6 +18,7 @@ The site is the source of truth. The design is the client's: do not change it wi
 - Images go through `astro:assets` (AVIF/WebP, responsive sizes, lazy loading). Every image has alt text.
 - Fonts are self-hosted in `public/fonts/`. Lenis comes from npm.
 - CSS is split per component and keeps the prototype's class prefixes: `bst-` site-wide, `hm-` home, `pj-` project (`v2-` marks the prototype's second-round additions).
+- `CF_ANALYTICS_TOKEN` (production only) turns on Cloudflare Web Analytics (`components/layout/Analytics.astro`); unset, no beacon.
 - `ROBOTS_NOINDEX` (default true) controls `<meta name="robots" content="noindex">`; `SITE_URL` sets canonical and OG URLs.
 
 ## Client scripts

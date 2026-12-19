@@ -21,6 +21,8 @@ O protótipo (github.com/onenotzero/website) foi reconstruído em Astro como sit
 
 - **Menos movimento para quem o pede.** Quem tem activa a opção «reduzir movimento» do sistema (Windows, macOS, iOS, Android) vê o site sem scroll suave, sem cursor próprio, sem cortina nem fotografia a crescer entre páginas, sem fotografias a mudar sozinhas e sem efeitos ao fazer scroll. O conteúdo e o design são os mesmos.
 
+- **Estatísticas de visitas**, com o Cloudflare Web Analytics: páginas vistas, origem das visitas e velocidade real das páginas. Sem cookies e sem identificar visitantes, por isso sem aviso de consentimento. Vêem-se na conta Cloudflare do estúdio.
+
 ## Alterado a pedido do estúdio
 
 - **Método** tem outra fotografia entre a introdução e os parágrafos: a escada em madeira, em vez do interior revestido a madeira.
@@ -32,6 +34,7 @@ O protótipo (github.com/onenotzero/website) foi reconstruído em Astro como sit
 - **As fotografias são optimizadas automaticamente.** Os originais ficam guardados; o site serve AVIF/WebP no tamanho que cada ecrã precisa, em vez dos 11 MB de JPEG.
 - **Todas as fotografias têm descrição** (para leitores de ecrã e motores de pesquisa), escrita a partir do inventário de fotografias.
 - **Cada página tem título, descrição e imagem de pré-visualização próprios.** A descrição de um projecto vem do primeiro parágrafo, salvo se for escrita uma à parte.
+- **Os motores de pesquisa e as ferramentas de IA recebem os dados do estúdio e de cada projecto de forma estruturada** (schema.org): o estúdio na página inicial e, em cada projecto, o nome, o local, a tipologia, o estado e o estúdio como autor. O ficheiro `/llms.txt` resume o estúdio e lista todos os projectos, em português e em inglês, com a descrição de cada um.
 - **O site lê-se sem JavaScript.** O protótipo mostrava uma página em branco.
 - **Os textos alteram-se no editor de conteúdo** e ficam guardados em ficheiros markdown no repositório, em vez de serem importados do Google Doc.
 - **Os ficheiros das fotografias mudaram de nome** e estão agrupados por projecto; o ficheiro `docs/photo-names.md` faz a correspondência entre cada nome novo e o original.

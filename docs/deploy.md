@@ -24,6 +24,7 @@ Variáveis de construção (Settings → Build → Variables and secrets):
 | `SITE_URL` | `https://booststudio.pt` em produção; nas pré-visualizações pode ficar vazio (usa `localhost`) |
 | `ROBOTS_NOINDEX` | `false` em produção; nas pré-visualizações fica vazio, que equivale a `true` (o `robots.txt` só indica o `sitemap.xml` com `false`) |
 | `NODE_VERSION` | `24`, se a construção não ler o `.nvmrc` |
+| `CF_ANALYTICS_TOKEN` | só em produção: o *token* do site no Cloudflare Web Analytics (ver «Estatísticas»); sem ele o site não conta visitas |
 | `TURNSTILE_SITE_KEY` | chave pública do Turnstile (ver abaixo); sem ela fica a chave de teste, que aceita tudo |
 
 ## Formulário de contacto
@@ -44,6 +45,17 @@ Como a resposta automática vai para o endereço que for escrito, cada IP só po
 4. O destinatário (`CONTACT_TO`) e o remetente (`CONTACT_FROM`, no domínio verificado) estão em `wrangler.jsonc`. Mudar o e-mail em `src/content/site/` não muda o destinatário.
 
 Sem os segredos o formulário responde com erro e indica o e-mail do estúdio. Para o testar localmente: copiar `.dev.vars.example` para `.dev.vars` e correr `npm run preview:worker` (http://localhost:8787); as mensagens aparecem no terminal em vez de serem enviadas.
+
+## Estatísticas
+
+O site usa o [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/) (gratuito): páginas vistas, de onde vêm as visitas, países, e a velocidade real das páginas (Core Web Vitals). Não usa cookies nem identifica visitantes, por isso não precisa de aviso de consentimento; convém referi-lo na política de privacidade.
+
+1. Cloudflare → Analytics & Logs → Web Analytics → Add a site → `booststudio.pt`, com a instalação manual (sem injecção automática, para as visitas não contarem a dobrar).
+2. Copiar o `token` do excerto de código mostrado para a variável de construção `CF_ANALYTICS_TOKEN` (ambiente de produção) e publicar de novo.
+
+- As pré-visualizações e as construções locais ficam sem a variável e não contam visitas.
+- O código está em `src/components/layout/Analytics.astro`. Só carrega quando a página é mostrada: as páginas preparadas em segundo plano (*speculation rules*) e nunca abertas não contam.
+- As pesquisas no Google que trazem visitas vêem-se na Search Console, não aqui.
 
 ## Editor de conteúdo (/admin)
 
