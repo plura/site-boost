@@ -24,6 +24,7 @@ const { name, cover } = project.data;
   image={cover.src}
   imageAlt={cover.alt}
   alternates={alternates(l => projectPath(project.id, l))}
+  project={project}
 >
   <div class="pj">
     <ProjectHero project={project} />
