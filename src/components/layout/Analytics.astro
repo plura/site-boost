@@ -1,0 +1,28 @@
+---
+/**
+ * Cloudflare Web Analytics: page views, referrers and real-user Core Web Vitals, without cookies.
+ * Renders nothing unless CF_ANALYTICS_TOKEN is set (production only), so previews and local builds are not counted.
+ * The beacon is added when the visitor arrives, so a page prerendered in the background and never shown is not a view.
+ */
+import { CF_ANALYTICS_TOKEN } from 'astro:env/client';
+
+const token = CF_ANALYTICS_TOKEN;
+---
+
+{
+  token && (
+    <script is:inline define:vars={{ token }}>
+      (function () {
+        function load() {
+          var script = document.createElement('script');
+          script.defer = true;
+          script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+          script.setAttribute('data-cf-beacon', JSON.stringify({ token: token }));
+          document.head.appendChild(script);
+        }
+        if (document.prerendering) document.addEventListener('prerenderingchange', load, { once: true });
+        else load();
+      })();
+    </script>
+  )
+}

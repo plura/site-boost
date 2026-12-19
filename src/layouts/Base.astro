@@ -20,6 +20,7 @@ import Cursor from '../components/layout/Cursor.astro';
 import Footer from '../components/layout/Footer.astro';
 import Band from '../components/layout/Band.astro';
 import Curtain from '../components/layout/Curtain.astro';
+import Analytics from '../components/layout/Analytics.astro';
 
 interface Props {
   /** Full document title. */
@@ -92,5 +93,6 @@ const ui = useUi(langOf(Astro.currentLocale));
       <Band />
     </div>
     <Curtain />
+    <Analytics />
   </body>
 </html>

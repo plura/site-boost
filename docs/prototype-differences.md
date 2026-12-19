@@ -21,6 +21,8 @@ O protótipo (github.com/onenotzero/website) foi reconstruído em Astro como sit
 
 - **Menos movimento para quem o pede.** Quem tem activa a opção «reduzir movimento» do sistema (Windows, macOS, iOS, Android) vê o site sem scroll suave, sem cursor próprio, sem cortina nem fotografia a crescer entre páginas, sem fotografias a mudar sozinhas e sem efeitos ao fazer scroll. O conteúdo e o design são os mesmos.
 
+- **Estatísticas de visitas**, com o Cloudflare Web Analytics: páginas vistas, origem das visitas e velocidade real das páginas. Sem cookies e sem identificar visitantes, por isso sem aviso de consentimento. Vêem-se na conta Cloudflare do estúdio.
+
 ## Alterado a pedido do estúdio
 
 - **Método** tem outra fotografia entre a introdução e os parágrafos: a escada em madeira, em vez do interior revestido a madeira.
